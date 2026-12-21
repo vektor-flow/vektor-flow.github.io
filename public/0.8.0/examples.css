@@ -13,3 +13,11 @@
 }
 .program .vf-frame > .world-playback { position: absolute; inset: auto 0 0; z-index: 4; }
 .program .world-playback > .vf-plot-toolbar { justify-content: center; }
+.program .source-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); background: #0d1117; }
+.program .numbers {
+  height: 0; min-height: 100%; box-sizing: border-box; padding: 16px 10px;
+  overflow: hidden; white-space: pre; text-align: right; user-select: none;
+  color: #9198a1; border-right: 1px solid #30363d;
+  font: 400 16px/24px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.program figcaption { overflow-wrap: anywhere; }

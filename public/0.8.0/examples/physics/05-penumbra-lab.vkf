@@ -1,0 +1,37 @@
+# Penumbra lab · 2D
+# Drag the lamp toward either slit and move the mirror. Watch the finite-source shadow widen with distance.
+physics: .physics
+:.math
+
+ground_x: [-3.4,3.4]
+ground_y: [-2,2]
+wall_x: [[-1,-1],[-1,-1],[1,1],[1,1]]
+wall_y: [[-2,-0.3],[0.3,2],[-2,-0.7],[0.7,2]]
+mirror_x: [-0.85,0.85]
+mirror_y: [-1.6,-1.6]
+lamp_x: [0.15]
+lamp_y: [0.52]
+tile: (kind: "checker", scale: [12,8], a_color: [0.22,0.28,0.35,1], b_color: [0.24,0.3,0.37,1])
+
+penumbra_lab():
+    obj: .ui.object
+    obj.add(x: ground_x_u, y: ground_y_v, color: [0.48,0.53,0.61,1], texture: tile, receives_lighting: true, show_shadows: false, pickable: false)
+    obj.add(x: wall_x_iu, y: wall_y_iu, w: 0.07, w_unit: "world", color: [0.48,0.53,0.61,1], show_shadows: true)
+    obj.add(x: mirror_x_u, y: mirror_y_u, w: 0.06, w_unit: "world", color: [0.57,0.89,1,1], reflectivity: 0.85, show_shadows: true, draggable: true, selectable: true, id: "mirror")
+    obj.add(x: lamp_x_i, y: lamp_y_i, s: 0.15, s_unit: "world", color: [1,0.65,0.19,1], emissivity: 1, show_glare: true, show_shadows: false, draggable: true, selectable: true, id: "lamp")
+    obj
+
+world: physics.World()
+world.add_object(penumbra_lab)
+
+view: world.add_view(
+    x_lim: [-4,4],
+    y_lim: [-2.5,2.5],
+    modes: (x: "extend", y: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.show()

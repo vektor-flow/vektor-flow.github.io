@@ -1,0 +1,6 @@
+sym: .symbolic
+:.math
+x: sym.Z
+
+view: .ui.viewport
+view.plot(y: x ^ 2, -5 < x < 5, selectable: true)

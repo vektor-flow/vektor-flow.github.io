@@ -1,0 +1,7 @@
+view: .ui.viewport
+x: [1, 2, 3]
+y: [1, 3, 2]
+
+view.add(x: x_i, y: y_i, s: 7, color: [0.18, 0.65, 0.95, 1], text: "A", anchor: [0, 1])
+view.push(axis_type: "box", grid_mode: "lines", x_lim: [0, 4], y_lim: [0, 4])
+view.show()

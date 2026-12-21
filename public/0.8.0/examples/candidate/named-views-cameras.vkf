@@ -1,0 +1,22 @@
+:.math
+
+plot_view: .ui.viewport
+angle: [0..128] / 12
+radius: [1, 1.4]
+height: angle / 7
+x: cos(angle_u) * radius_i
+y: sin(angle_u) * radius_i
+names: ["Overhead", "Oblique"]
+
+plot_view.add(x: x_ui, y: y_ui, z: height_u, view_name: names_i, view_title: "Helix")
+eyes: [[0, 0, 7], [5, -6, 4]]
+up_vectors: [[0, 1, 0], [0, 0, 1]]
+fields_of_view: [45, 50]
+plot_view.push(camera: (
+    view_name: names_i,
+    pos: eyes_ip,
+    target: [0, 0, 1],
+    up: up_vectors_ip,
+    fov: fields_of_view_i
+), labels: (x: '$x$', y: '$y$', z: '$z$'))
+plot_view.show(initial_view: "Oblique")

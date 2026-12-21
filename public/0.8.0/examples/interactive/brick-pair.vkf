@@ -1,0 +1,22 @@
+:.math
+brick(c: [num:3], roughness: num=0.85):
+    obj: .ui.object
+    x: [-0.145,0.145]
+    y: [-0.070,0.070]
+    z: [-0.035,0.035]
+    obj.add(show_shadows: true, x: x_u, y: y_v, z: z_w, color: c, roughness: roughness)
+    obj
+
+pair(c: [num:3]):
+    obj: .ui.object
+    obj.add_object(brick, p: [0,0,0], c: c)
+    obj.add_object(brick, p: [0.15,0,0.08], c: c)
+    obj
+
+positions: [[0.0,0,0],[0.3,0,0],[0.6,0,0]]
+clay: [0.68,0.30,0.19]
+camera: (pos: [0.95,-2,0.65], target: [0.375,0,0.04], up: [0,0,1])
+view: .ui.viewport
+view.add_object(pair, p: positions_ip, c: clay)
+view.push(camera: (pos: camera.pos, target: camera.target, up: camera.up, projection: "perspective", fov: 36), axis_type: "box", show_axes: false, show_coordinates: false)
+view.show()

@@ -1,0 +1,9 @@
+:.math
+bend(v: num): 1 - v * v
+view: .ui.viewport
+u: [0..40] / 40
+size: 1 + 4 * u
+view.add(x: u_i, y: sin(2 * pi * u)_i, s: size_i, s_unit: "data", color: "steelblue")
+view.add(x: u_u, y: (cos(2 * pi * u) - 2)_u, w: size_u, w_unit: "data", color: "tomato")
+view.push(lims: (s: [1, 5], w: [1, 5]), scales: (s: bend, w: bend), maps: (s: [2, 14], w: [1, 10]), axis_type: "box")
+view.show()

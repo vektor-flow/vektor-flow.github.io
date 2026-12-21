@@ -1,0 +1,6 @@
+:.math
+view: .ui.viewport
+u: [0..60] / 60
+view.add(x: (10 ^ (2 * u))_u, y: (sin(2 * pi * u))_u, z: (4 * u ^ 2)_u, w: 2)
+view.push(lims: (x: [1, 100], z: [0, 4]), scales: (x: "log", z: "sqrt"), x_label: '$x$', y_label: '$y$', z_label: '$z$')
+view.show()

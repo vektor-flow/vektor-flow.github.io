@@ -1,0 +1,13 @@
+:.math
+viewport: .ui.viewport
+u:[0..63]/64*2*pi
+v:[0..31]/32*2*pi
+ring:2+0.7*cos(v)
+tube:0.7*sin(v)
+one:0*u+1
+x:cos(u)_U*ring_V
+y:sin(u)_U*ring_V
+z:one_U*tube_V
+viewport.add(x:x,y:y,z:z,interpolation:"linear",roughness:0.5,color:[0.4,0.7,0.5,1])
+viewport.push()
+viewport.show()

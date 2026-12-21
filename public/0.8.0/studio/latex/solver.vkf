@@ -1,0 +1,13 @@
+# VKF integ_x builds the primitive symbolically and evaluates upper minus lower.
+f(x:num) -> num:
+    3*x^2 + 2*x + 1
+g(x:num) -> num:
+    x^2 - 1
+h(x:num) -> num:
+    4*x^3 + 3*x^2
+F: integ_x(f)
+G: integ_x(g)
+H: integ_x(h)
+:: F(2, 0)
+:: G(3, 0)
+:: H(2, 0)

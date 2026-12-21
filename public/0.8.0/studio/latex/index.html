@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaTeX motion · Vektor Flow</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M16 2 29 9v14l-13 7L3 23V9Z M3 9l13 7 13-7M16 16v14M9 6l14 7v7l-7 4-7-4v-7l7-4 7 4"/></svg><strong>Vektor Flow</strong><span>LaTeX motion</span></div>
+  <div class="modes">
+  <button id="heat" aria-pressed="true" title="Local activation temperature"><i></i>Heat map</button>
+  <button id="trace" aria-pressed="false" title="Colour each sample by its starting position"><i></i>Trace ink</button></div>
+  <select id="wave-color" aria-label="Wave colour sampling" hidden>
+    <option value="continuous">Continuous</option>
+    <option value="glyph">Glyph mean</option>
+  </select>
+</header>
+<main>
+  <nav aria-label="Studies"></nav>
+  <div id="studies" role="group" aria-label="2D examples" hidden>
+    <a href="?part=6&study=polygons">Polygons</a>
+    <a href="?part=6&study=graphs">Graphs</a>
+    <a href="?part=6&study=fields">UV colour maps</a>
+  </div>
+  <div id="editor">
+    <label>From<input type="text" id="from" aria-label="From TeX" maxlength="240" autocomplete="off" spellcheck="false"><img alt="" hidden></label>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    <label>To<input type="text" id="to" aria-label="To TeX" placeholder="Leave empty for smoke" title="Clear to evaporate. Type a new label to gather the smoke." maxlength="240" autocomplete="off" spellcheck="false"><img alt="" hidden></label>
+    <output id="feedback" aria-live="polite"></output>
+  </div>
+  <section id="stage">
+    <div id="plot" class="vkf-output" hidden></div>
+    <canvas aria-label="Interpolating typeset ink"></canvas>
+    <output id="message">Preparing ink…</output>
+    <div id="scale"><span>Cold</span><i></i><span>Hot</span><b id="mode"></b></div>
+    <div id="origin" hidden>Starting position <span>Left</span><i></i><span>Right</span></div>
+  </section>
+  <section id="deck">
+    <div id="steps" aria-label="Choose a state"></div>
+    <div id="controls">
+      <button id="prev" aria-label="Previous state" title="Previous state (←)"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button id="play" aria-label="Pause" title="Play or pause (space)"><svg viewBox="0 0 24 24"><path id="icon"/></svg></button>
+      <button id="next" aria-label="Next state" title="Next state (→)"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <input id="time" type="range" min="0" max="1" value="0" step=".001" aria-label="Transition progress">
+      <output id="clock"></output>
+      <select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </div>
+    <div id="info"><span id="pair"></span>
+      <select id="timing" aria-label="Transition easing"><option value="ease">Quadratic</option><option value="linear">Linear</option></select>
+      <button id="source">VKF source ↗</button><button hidden id="solver">VKF symbolic solver ↗</button></div>
+  </section>
+</main>
+<dialog>
+  <button id="close" aria-label="Close">×</button>
+  <h2>VKF symbolic integration</h2>
+  <p>VKF builds each antiderivative with <code>integ_x</code>. The bounds are upper first. The computed values supply the destination digits.</p>
+  <pre></pre>
+  <p id="results"></p>
+</dialog>
+<dialog id="program"><button id="dismiss" aria-label="Close source">×</button><h2>VKF views</h2><pre></pre>
+  <div id="wave-editor" hidden>
+    <textarea aria-label="Wave source" spellcheck="false" wrap="off"></textarea>
+    <output id="diagnostic" role="alert"></output>
+    <div><button id="reset-wave">Reset source</button><button id="run-wave">Run VKF</button></div>
+  </div>
+</dialog>
+<script type="module" src="player.mjs?v=flat2"></script>
+</html>

@@ -1,0 +1,10 @@
+:.math
+
+plot_view: .ui.viewport
+domain: [0..128] / 24
+response: sin(domain)
+plot_view.add(x: domain_u, y: response_u, color: [0.18, 0.65, 0.95, 1])
+source_view: plot_view.push(view_name: "Overview", titles: (view: "Full domain",), labels: (x: '$x$', y: '$f(x)$'))
+detail_view: source_view.add_view(view_name: "Detail", x_lim: [1, 3], titles: (view: "Detail",))
+tail_view: detail_view.add_view(view_name: "Tail", x_lim: [3, 5], titles: (view: "End of domain",))
+plot_view.show(views: ["Detail", "Overview", "Tail"], initial_view: "Detail", window_title: "Shared curve")

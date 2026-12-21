@@ -1,0 +1,7 @@
+# A single LaTeX string anchored in the scene.
+report: '$$\begin{array}{l}\textbf{01}\quad\textbf{Circular waves}\\[5pt]\text{A radial profile travels outwards from the origin.}\\\text{The amplitude falls to half its peak at a fixed radius.}\\[6pt]\displaystyle r=\sqrt{x^2+y^2},\qquad A(r)=\frac{1}{1+0.12r^2}\\[7pt]\displaystyle z(r,t)=A(r)\cos\left(3r-\frac{\pi t}{2}\right)\\[8pt]\textbf{Period and speed}\\[3pt]\text{Following one crest keeps its phase constant.}\\[4pt]\displaystyle 3\,\frac{dr}{dt}-\frac{\pi}{2}=0,\qquad v=\frac{\pi}{6}\\[6pt]\displaystyle T=4,\qquad \lambda=vT=\frac{2\pi}{3}\\[8pt]\textbf{Half amplitude}\\[3pt]\displaystyle A(r)=\frac{1}{2},\qquad r=\frac{5}{\sqrt3}\\[6pt]\text{The colours in the wave plot encode signed displacement.}\\\text{A crest and a trough therefore have opposite colours.}\end{array}$$'
+
+view: .ui.viewport
+view.add(x: [0]_i, y: [0]_i, color: [0,0,0,0], text: report, anchor: [0.5,0.5])
+view.push(show_axes: false, show_coordinates: false, lims: (x: [-1,1], y: [-1,1]))
+view.show()

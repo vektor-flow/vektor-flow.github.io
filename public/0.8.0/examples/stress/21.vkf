@@ -1,0 +1,17 @@
+:.math
+
+viewport: .ui.viewport
+x: 0.6 * ([0..40] / 5 - 4)
+y: x
+r: sqrt(x_u ^ 2 + y_v ^ 2)
+z: 0.6 * cos(2 * r_uv / 0.6)
+viewport.add(x: x_u, y: y_v, z: z_uv, color: [0.72, 0.92, 1, 1])
+tetra: [[-0.18, -0.104, 0], [0.18, -0.104, 0], [0, 0.208, 0], [0, 0, 0.25]]
+source: tetra_up + [-1.12, 0, 1.68]_p
+faces: [[0, 2, 1], [0, 1, 3], [1, 2, 3], [2, 0, 3]]
+viewport.add(p: source_up, faces: faces_fm, color: [1, 0.92, 0.78, 1], emissivity: 1, show_glare: true, show_shadows: true)
+blocker: source_up + [2.15, 0, -1.04]_p
+viewport.add(p: blocker_up, faces: faces_fm, color: [0.78, 0.23, 0.1, 1], show_shadows: true)
+settings: viewport.push(camera: (pos: [1, -6, 5.4], target: [0.15, 0, 0.42], up: [0, 0, 1], projection: "orthographic", ortho_scale: 3.48), axis_type: "cross", grid_mode: "none")
+settings.set(background_color: [0.13, 0.17, 0.22, 1])
+viewport.show()

@@ -1,0 +1,302 @@
+:.math
+v: .ui.viewport
+x: ([0..320]/160-1)*pi
+t: ([0..319]/160-1)*pi
+blue: [0.21,0.78,1,1]
+amber: [1,0.66,0.24,1]
+mint: [0.25,0.91,0.7,1]
+legendY: [1.53,1.53]
+keyF: [-3.4,-3.13]
+keyG: [0.24,0.51]
+keyP: [0.24,0.51]
+rowP: [-2.23,-2.23]
+unit: [0,1]
+side: [-1,1]
+h: ([0..80]/40-1)
+cap: sqrt(1-h*h)
+diamond: 1-abs(h)
+round: sqrt(sqrt(1-h*h*h*h))
+shade: [0.09,0.42,0.64,0.52]
+coral: [0.97,0.34,0.32,1]
+violet: [0.57,0.42,0.97,1]
+rose: [1,0.38,0.67,1]
+gold: [0.98,0.77,0.19,1]
+ribbon: [0.65,0.22,0.46,0.7]
+baseline: [-3.4,-3.13]
+rowH: [2.19,2.19]
+
+# Unit circle
+v.add(x:x_u, y:(cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(t)))_U, y:(-2.85+0.94*(sin(t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.81+0.43*h)_u, y:(0*h-3.05)_u+(0.4*cap)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.77+0.41*h)_u, y:(0*h-3.05)_u+(0.6098*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.0*round)_u*side_v, y:(-3.18+0*h)_u+(0.20*round)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos x}{6}-1.42$$')
+v.push(view_name:"Unit circle", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Ellipse
+v.add(x:x_u, y:(0.6*cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(0.6*cos(t)))_U, y:(-2.85+0.94*(sin(t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(0.6*cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.894+0.57*h)_u, y:(0*h-3.05)_u+(0.2439*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.719+0.4*h)_u, y:(0*h-3.05)_u+(0.3475*round)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{3}{5}\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(3*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(3*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.05039999999999999*diamond)_u*side_v, y:(-3.18+0*h)_u+(0.20*diamond)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 3x\cos x}{6}-1.42$$')
+v.push(view_name:"Ellipse", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Figure eight
+v.add(x:x_u, y:(sin(2*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(sin(2*t)))_U, y:(-2.85+0.94*(sin(t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(sin(2*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.901+0.53*h)_u, y:(0*h-3.05)_u+(0.4717*diamond)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.614+0.52*h)_u, y:(0*h-3.05)_u+(0.3308*cap)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\sin 2x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(4*x)*cos(2*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(4*x)*cos(2*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.0546*cap)_u*side_v, y:(-3.18+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 4x\cos 2x}{6}-1.42$$')
+v.push(view_name:"Figure eight", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Lissajous
+v.add(x:x_u, y:(sin(3*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(2*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(sin(3*t)))_U, y:(-2.85+0.94*(sin(2*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(sin(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.824+0.42*h)_u, y:(0*h-3.05)_u+(0.4095*cap)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.551+0.56*h)_u, y:(0*h-3.05)_u+(0.2482*round)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\sin 3x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin 2x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(5*x)*cos(2*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(5*x)*cos(2*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.008400000000000001*round)_u*side_v, y:(-3.18+0*h)_u+(0.20*round)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 5x\cos 2x}{6}-1.42$$')
+v.push(view_name:"Lissajous", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Three to two
+v.add(x:x_u, y:(cos(3*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(2*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(3*t)))_U, y:(-2.85+0.94*(sin(2*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.734+0.49*h)_u, y:(0*h-3.05)_u+(0.5102*diamond)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.588+0.42*h)_u, y:(0*h-3.05)_u+(0.5952*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\cos 3x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin 2x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(3*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(-0.0456*diamond)_u*side_v, y:(-3.18+0*h)_u+(0.20*diamond)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos 3x}{6}-1.42$$')
+v.push(view_name:"Three to two", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Quadrature
+v.add(x:x_u, y:(cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(2*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(t)))_U, y:(-2.85+0.94*(sin(2*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.714+0.5*h)_u, y:(0*h-3.05)_u+(0.278*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(3.051+0.39*h)_u, y:(0*h-3.05)_u+(0.3564*round)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin 2x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(3*x)*cos(3*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(3*x)*cos(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(-0.0576*cap)_u*side_v, y:(-3.18+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 3x\cos 3x}{6}-1.42$$')
+v.push(view_name:"Quadrature", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Limaçon
+v.add(x:x_u, y:((0.7+0.35*cos(x))*cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:((0.7+0.35*cos(x))*sin(x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*((0.7+0.35*cos(t))*cos(t)))_U, y:(-2.85+0.94*((0.7+0.35*cos(t))*sin(t)))_U, color:mint, w:1)
+v.add(x:x_u, y:((0.7+0.35*cos(x))*cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.782+0.38*h)_u, y:(0*h-3.05)_u+(0.4526*cap)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.766+0.53*h)_u, y:(0*h-3.05)_u+(0.4717*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=(0.7+0.35\cos x)\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=(0.7+0.35\cos x)\sin x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(4*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(4*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(-0.016800000000000002*round)_u*side_v, y:(-3.18+0*h)_u+(0.20*round)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 4x\cos x}{6}-1.42$$')
+v.push(view_name:"Limaçon", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Petals
+v.add(x:x_u, y:(cos(2*x)*cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:(cos(2*x)*sin(x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(2*t)*cos(t)))_U, y:(-2.85+0.94*(cos(2*t)*sin(t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(2*x)*cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.876+0.48*h)_u, y:(0*h-3.05)_u+(0.2896*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.743+0.45*h)_u, y:(0*h-3.05)_u+(0.3822*cap)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\cos 2x\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\cos 2x\sin x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(5*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(5*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.0396*diamond)_u*side_v, y:(-3.18+0*h)_u+(0.20*diamond)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 5x\cos x}{6}-1.42$$')
+v.push(view_name:"Petals", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Ripple
+v.add(x:x_u, y:((0.8+0.2*cos(5*x))*cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:((0.8+0.2*cos(5*x))*sin(x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*((0.8+0.2*cos(5*t))*cos(t)))_U, y:(-2.85+0.94*((0.8+0.2*cos(5*t))*sin(t)))_U, color:mint, w:1)
+v.add(x:x_u, y:((0.8+0.2*cos(5*x))*cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.909+0.56*h)_u, y:(0*h-3.05)_u+(0.4464*diamond)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.644+0.47*h)_u, y:(0*h-3.05)_u+(0.366*cap)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=(0.8+0.2\cos 5x)\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=(0.8+0.2\cos 5x)\sin x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(2*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(2*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.059399999999999994*cap)_u*side_v, y:(-3.18+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos 2x}{6}-1.42$$')
+v.push(view_name:"Ripple", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Diamond
+v.add(x:x_u, y:(cos(x)/(abs(cos(x))+abs(sin(x))))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(x)/(abs(cos(x))+abs(sin(x))))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(t)/(abs(cos(t))+abs(sin(t)))))_U, y:(-2.85+0.94*(sin(t)/(abs(cos(t))+abs(sin(t)))))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(x)/(abs(cos(x))+abs(sin(x))))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.851+0.47*h)_u, y:(0*h-3.05)_u+(0.2957*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.56+0.51*h)_u, y:(0*h-3.05)_u+(0.2725*round)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{\cos x}{|\cos x|+|\sin x|}$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\frac{\sin x}{|\cos x|+|\sin x|}$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(3*x)*cos(2*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(3*x)*cos(2*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(0.024599999999999997*round)_u*side_v, y:(-3.18+0*h)_u+(0.20*round)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 3x\cos 2x}{6}-1.42$$')
+v.push(view_name:"Diamond", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Rounded square
+v.add(x:x_u, y:(0.9*cos(x)-0.1*cos(3*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(0.9*sin(x)+0.1*sin(3*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(0.9*cos(t)-0.1*cos(3*t)))_U, y:(-2.85+0.94*(0.9*sin(t)+0.1*sin(3*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(0.9*cos(x)-0.1*cos(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.756+0.54*h)_u, y:(0*h-3.05)_u+(0.463*diamond)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.568+0.41*h)_u, y:(0*h-3.05)_u+(0.6098*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=0.9\cos x-0.1\cos 3x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=0.9\sin x+0.1\sin 3x$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(4*x)*cos(3*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(4*x)*cos(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(-0.0324*diamond)_u*side_v, y:(-3.18+0*h)_u+(0.20*diamond)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 4x\cos 3x}{6}-1.42$$')
+v.push(view_name:"Rounded square", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Tilted ellipse
+v.add(x:x_u, y:(cos(x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(x+pi/4))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(t)))_U, y:(-2.85+0.94*(sin(t+pi/4)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.71+0.39*h)_u, y:(0*h-3.05)_u+(0.441*cap)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.66+0.49*h)_u, y:(0*h-3.05)_u+(0.351*cap)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\cos x$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\sin(x+\frac{\pi}{4})$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(5*x)*cos(3*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(5*x)*cos(3*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.76+0.20*h)_u+(-0.06*cap)_u*side_v, y:(-3.18+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 5x\cos 3x}{6}-1.42$$')
+v.push(view_name:"Tilted ellipse", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Wave packet
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(4*x)/(1+x*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(4*t)/(1+t*t)))_U, y:(-2.85+0.94*(sin(4*t)/(1+t*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.49+0.43*h)_u+(0*round)_u*side_v, y:(-3.26+0*h)_u+(0.245*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(3.05+0.245*h)_u+(0*diamond)_u*side_v, y:(-2.86+0*h)_u+(0.43*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{\cos 4x}{1+x^2}$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\frac{\sin 4x}{1+x^2}$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.78+0.23*h)_u+(0*cap)_u*side_v, y:(-3.25+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos x}{6}-1.42$$')
+v.push(view_name:"Wave packet", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Drift
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(4*x)/(1+x*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(4*t)/(1+t*t)))_U, y:(-2.85+0.94*(sin(4*t)/(1+t*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.95+0.43*h)_u+(0*round)_u*side_v, y:(-2.94+0*h)_u+(0.245*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.61+0.245*h)_u+(0*diamond)_u*side_v, y:(-3.2+0*h)_u+(0.43*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{\cos 4x}{1+x^2}$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\frac{\sin 4x}{1+x^2}$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.78+0.23*h)_u+(0*cap)_u*side_v, y:(-2.89+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos x}{6}-1.42$$')
+v.push(view_name:"Drift", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Quarter turn
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(4*x)/(1+x*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(4*t)/(1+t*t)))_U, y:(-2.85+0.94*(sin(4*t)/(1+t*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.95+0*h)_u+(-0.245*round)_u*side_v, y:(-2.94+0.43*h)_u+(0*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.61+0*h)_u+(-0.43*diamond)_u*side_v, y:(-3.2+0.245*h)_u+(0*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{\cos 4x}{1+x^2}$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\frac{\sin 4x}{1+x^2}$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.78+0.23*h)_u+(0*cap)_u*side_v, y:(-2.89+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos x}{6}-1.42$$')
+v.push(view_name:"Quarter turn", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Simple shear
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(4*x)/(1+x*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(4*t)/(1+t*t)))_U, y:(-2.85+0.94*(sin(4*t)/(1+t*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.95+0.215*h)_u+(-0.245*round)_u*side_v, y:(-2.94+0.43*h)_u+(0*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.61+0*h)_u+(-0.43*diamond)_u*side_v, y:(-3.2+0.245*h)_u+(0.215*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{\cos 4x}{1+x^2}$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\frac{\sin 4x}{1+x^2}$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.78+0.23*h)_u+(0*cap)_u*side_v, y:(-2.89+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos x}{6}-1.42$$')
+v.push(view_name:"Simple shear", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+# Elastic stretch
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u, color:blue, w:1)
+v.add(x:x_u, y:(sin(4*x)/(1+x*x))_u, color:amber, w:1)
+v.add(x:(-1.72+0.94*(cos(4*t)/(1+t*t)))_U, y:(-2.85+0.94*(sin(4*t)/(1+t*t)))_U, color:mint, w:1)
+v.add(x:x_u, y:(cos(4*x)/(1+x*x))_u*unit_v, z:(0*x)_u*unit_v, color:shade)
+v.add(x:(0.95+0.301*h)_u+(-0.343*round)_u*side_v, y:(-2.94+0.43*h)_u+(0*round)_u*side_v, z:(0*h)_u*side_v, color:coral)
+v.add(x:(2.61+0*h)_u+(-0.43*diamond)_u*side_v, y:(-3.2+0.343*h)_u+(0.301*diamond)_u*side_v, z:(0*h)_u*side_v, color:violet)
+v.add(x:keyF_u, y:legendY_u, color:blue, w:1, text:'$$f(x)=\frac{\cos 4x}{1+x^2}$$')
+v.add(x:keyG_u, y:legendY_u, color:amber, w:1, text:'$$g(x)=\frac{\sin 4x}{1+x^2}$$')
+v.add(x:keyP_u, y:rowP_u, color:mint, w:1, text:'$$\gamma(t)=(f(t),g(t))$$')
+v.add(x:x_u, y:(-1.42+1/6*sin(2*x)*cos(1*x))_u, color:rose, w:1)
+v.add(x:x_u, y:(-1.42+0*x)_u+(1/6*sin(2*x)*cos(1*x))_u*unit_v, z:(0*x)_u*unit_v, color:ribbon)
+v.add(x:(1.78+0.23*h)_u+(0*cap)_u*side_v, y:(-2.89+0*h)_u+(0.23*cap)_u*side_v, z:(0*h)_u*side_v, color:gold)
+v.add(x:baseline_u, y:rowH_u, color:rose, w:1, text:'$$h(x)=\frac{\sin 2x\cos x}{6}-1.42$$')
+v.push(view_name:"Elastic stretch", x_lim:[-3.65,3.65], y_lim:[-4.08,2.91], x_label:'$x$', y_label:'$y$')
+
+back: "previous-view"
+forward: "next-view"
+v.show(transition:"morph", duration:4, previous_button:back, next_button:forward)

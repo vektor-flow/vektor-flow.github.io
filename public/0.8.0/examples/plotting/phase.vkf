@@ -1,0 +1,12 @@
+:.math
+
+# Cyclic color follows the parameter around a closed epitrochoid.
+a: [0..1439] * pi / 720
+x: cos(5 * a) - 0.62 * cos(17 * a)
+y: sin(5 * a) - 0.62 * sin(17 * a)
+
+view: .ui.viewport
+view.add(x: x_U, y: y_U, c: a_u, w: 4)
+view.push(axis_type: "box", c_lim: [0,2*pi], c_map: "twilight",
+    labels: (x: '$x$', y: '$y$', c: "Phase (rad)"), colorbar_position: "right")
+view.show()

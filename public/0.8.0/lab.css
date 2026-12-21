@@ -1,0 +1,43 @@
+@import url("editor/prism-vektorflow.css");
+:root{color-scheme:dark;--line:#34404c;--paper:#121922}
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;color:#ebeff5;background:var(--paper);font:14px system-ui,sans-serif}
+header,.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+select,button{font:inherit;font-weight:550;cursor:pointer;color:inherit;background:#1a2530;padding:7px 10px;border:1px solid #405161;border-radius:6px;max-width:100%}
+button:disabled{opacity:.45}button:hover,select:hover{border-color:#95b9c9}
+#picker{width:clamp(220px,39vw,540px)}#expand,.bar>:nth-child(2){margin-left:auto}
+#count,.bar{font-size:12px;color:#b1bfcc;font-variant-numeric:tabular-nums}.bar{min-height:48px;padding:8px 12px}
+#execute{background:#a3efd7;color:#0b241e;border-color:transparent}.bar a{overflow-wrap:anywhere;color:inherit;text-decoration:none}
+#status{color:#a3efd7;max-height:70px;overflow:auto;max-width:83%;overflow-wrap:anywhere}#status[data-error]{color:#ffb99b}
+main{display:grid;grid-template-columns:37% minmax(0,1fr);flex:1;min-height:0}
+main.expanded{grid-template-columns:100%}main.expanded aside{display:none}
+aside,section{display:flex;flex-direction:column;min-width:0;min-height:0}
+aside{border-right:1px solid var(--line)}
+#stage,.editor{position:relative;min-height:0;flex:1}#stage{background:#171819}
+#plot,.editor pre,.editor textarea{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0}
+.editor pre,.editor textarea,.editor code{font:13px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font-variant-ligatures:none}
+.editor pre,.editor textarea{overflow:auto;padding:16px;scrollbar-gutter:stable;background:transparent}
+.editor textarea{resize:none;color:transparent;caret-color:white;outline-offset:-2px}
+.editor textarea::selection{background:#5285cc66}
+@media(max-width:770px){header{gap:4px;padding:6px}#count{display:none}#picker{flex:1;min-width:42%}#group{max-width:23%}button,select{font-size:12px;padding:6px}main:not(.expanded){grid-template-columns:100%;grid-template-rows:35% minmax(0,1fr)}aside{border-bottom:1px solid var(--line)}.bar{padding:5px 8px;min-height:36px}.editor pre,.editor textarea{padding:10px}}
+.vkf-output{flex:1;min-height:0;min-width:0;isolation:isolate;display:flex}
+.vkf-output .readme-example-viewport{flex:1;min-width:0;display:flex}
+.vkf-output .readme-example-viewport[hidden]{display:none}
+.vkf-output .readme-example-retained-layer{position:relative;width:100%;height:100%;flex:1;overflow:hidden}
+.vkf-output .readme-example-retained-layer>.vf-frame{inset:0;width:100%;height:100%;min-width:0;min-height:0}
+.vkf-output .readme-example-retained-layer .vf-frame__body{padding:0;background-color:#fff;color:#171819;color-scheme:light}
+:root[data-theme="dark"] .vkf-output .readme-example-retained-layer .vf-frame__body{background-color:#171819;color:#eeeeeb;color-scheme:dark}
+.vkf-output .readme-example-retained-layer canvas{touch-action:none}
+.vkf-output .vf-plot-host[data-toolbar-inset="true"]:is([data-toolbar-dock="top"],[data-toolbar-dock="bottom"])>.vf-plot-toolbar:not([data-placement],[data-dragging]){left:50%;translate:-50% 0}
+.vkf-output .vf-plot-host[data-toolbar-inset="false"]:is([data-toolbar-dock="top"],[data-toolbar-dock="bottom"])>.vf-plot-toolbar{justify-content:center}
+#plot .vf-geom-canvas:focus{outline:none}
+
+#preview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;background:#171819}
+@media(max-width:540px){
+  header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+  #group{grid-column:1/3;grid-row:1;max-width:100%;width:100%}
+  #expand{grid-column:3;grid-row:1}
+  #prev,#next,#picker{grid-row:2}
+  #picker{width:100%;min-width:0}#next,#prev{padding-inline:10px}
+  #count{display:none}
+}

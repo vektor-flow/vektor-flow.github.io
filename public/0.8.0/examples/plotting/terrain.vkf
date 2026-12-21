@@ -1,0 +1,14 @@
+:.math
+
+x: [0..48] / 6 - 4
+y: x
+r: sqrt((x_u + 0.5)^2 + (y_v - 0.3)^2)
+ridge: 2.8 * exp(-0.55 * r^2) - 1.6 * exp(-5 * r^2)
+z: ridge_uv + 0.18 * sin(3 * x_u) * cos(4 * y_v) + 0.12 * x_u
+
+view: .ui.viewport
+view.add(x: x_u, y: y_v, z: z_uv, c: z_uv)
+view.push(axis_type: "box", c_map: "terrain", c_lim: [-0.6,2.2],
+    labels: (x: '$x$', y: '$y$', z: '$z$', c: "Elevation"), colorbar_position: "right",
+    camera: (pos: [7,-13,9], target: [0,0,0.6]))
+view.show()

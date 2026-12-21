@@ -1,0 +1,15 @@
+:.math
+viewport: .ui.viewport
+ta:[0..20]/10
+tb:[10..30]/10
+i:[1..20]
+x:cos(ta_t+0.3*i_i)
+y:sin(ta_t+0.3*i_i)
+z:0*x_ti
+x2:0.5*cos(tb_t+0.3*i_i)
+y2:0.5*sin(tb_t+0.3*i_i)
+z2:0*x2_ti
+viewport.add(x:x_ti,y:y_ti,z:z_ti,s:8,t:ta,color:[0.12,0.47,0.71,1])
+viewport.add(x:x2_ti,y:y2_ti,z:z2_ti,s:8,t:tb,color:[0.84,0.15,0.16,1])
+viewport.push(t_mode:"mirror")
+viewport.show()

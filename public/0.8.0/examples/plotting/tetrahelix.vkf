@@ -1,0 +1,19 @@
+:.math
+
+# Consecutive groups of four vertices form regular tetrahedra.
+# Each cell shares a triangular face with the next cell.
+i: [0..23]
+a: acos(-2 / 3)
+r: 3 * sqrt(3) / 10
+points: i >> [($-11.5)/sqrt(10), r * sin($*a), r * cos($*a)]
+cells: [0..20] >> [$,$+1,$+2,$+3]
+facets: [0..20] >> [$,$+1,$+3]
+struts: [0..20] >> [$,$+3]
+
+view: .ui.viewport
+view.add(p: points_up, volumes: cells_im, faces: facets_fm,
+    show_edges: true, show_vertices: true, color: [0.54,0.45,0.99,1])
+view.add(p: points_ip, edge: struts_em, w: 3, color: [0.13,0.9,0.72,1])
+view.push(show_axes: false, modes: (x: "extend", y: "extend", z: "extend"),
+    camera: (pos: [5,-10,5], target: [0,0,0]))
+view.show()

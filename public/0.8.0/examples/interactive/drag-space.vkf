@@ -1,0 +1,17 @@
+# Drag the amber point or the blue face. Select the fixed mint line.
+# Ctrl-drag to rotate, then move the point in the new view.
+marker_x: [1.4]
+marker_y: [0.6]
+marker_z: [1.6]
+corners: [[-2.0, -1.0, 0.0], [-0.5, -1.0, 0.0], [-1.25, 0.0, 1.6]]
+face: [[0, 1, 2]]
+guide_x: [-2.0, 0.0, 2.0]
+guide_y: [1.0, 1.0, 1.0]
+guide_z: [-1.0, -0.5, -1.0]
+
+view: .ui.viewport
+view.add(x: guide_x_u, y: guide_y_u, z: guide_z_u, w: 6, color: [0.23, 0.83, 0.68, 1], selectable: true, draggable: false)
+view.add(p: corners_up, faces: face_fm, color: [0.24, 0.6, 1, 1], selectable: true, draggable: true)
+view.add(x: marker_x_i, y: marker_y_i, z: marker_z_i, s: 14, color: [1, 0.64, 0.14, 1], selectable: true, draggable: true)
+view.push(camera: (pos: [5, -8, 5], target: [0, 0, 0], projection: "orthographic", ortho_scale: 4.2), tick_spacing: 120, tick_hints: [1,2,5], axis_type: "cross", lims: (x: [-3, 3], y: [-3, 3], z: [-2, 3]))
+view.show()

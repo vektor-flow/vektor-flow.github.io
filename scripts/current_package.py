@@ -311,6 +311,10 @@ def verify_current_review_site(preview, release):
     actual = {p.relative_to(root).as_posix(): identity(p) for p in root.rglob('*') if p.is_file() and 'downloads' in p.relative_to(root).parts}
     allowed = dict(baseline['files'])
     allowed.update(download_delta)
+    if (root/'0.8.0').is_dir():
+        current = read(Path(__file__).with_name('release-080-downloads.json'))
+        need(all(Path(k).parent == Path('0.8.0/downloads') for k in current), 'release downloads escape version directory')
+        allowed.update(current)
     need(actual == allowed, 'review iteration changed unqualified downloads')
     if release.get('scoped_release'):
         scope = release['scoped_release']

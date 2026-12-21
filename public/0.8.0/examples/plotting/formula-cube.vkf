@@ -1,0 +1,16 @@
+# Ctrl-drag to read the six faces.
+p: [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]
+faces: [[0,1,2],[0,2,3]]
+ink(s: str):
+    (kind: "latex", text: s)
+
+view: .ui.viewport
+view.add(p: [p[0],p[1],p[5],p[4]]_up, faces: faces_fm, color: [0.09,0.27,0.52,1], texture: ink('$a^2+b^2=c^2$'))
+view.add(p: [p[1],p[2],p[6],p[5]]_up, faces: faces_fm, color: [0.04,0.42,0.42,1], texture: ink('$e^{i\pi}+1=0$'))
+view.add(p: [p[2],p[3],p[7],p[6]]_up, faces: faces_fm, color: [0.45,0.16,0.33,1], texture: ink('$E=mc^2$'))
+view.add(p: [p[3],p[0],p[4],p[7]]_up, faces: faces_fm, color: [0.55,0.25,0.10,1], texture: ink('$V=\frac{4\pi r^3}{3}$'))
+view.add(p: [p[4],p[5],p[6],p[7]]_up, faces: faces_fm, color: [0.30,0.21,0.54,1], texture: ink('$\int_0^1 x^2\,dx=\frac13$'))
+view.add(p: [p[3],p[2],p[1],p[0]]_up, faces: faces_fm, color: [0.21,0.36,0.18,1], texture: ink('$F=ma$'))
+view.push(show_axes: false, show_coordinates: false, modes: (x: "extend", y: "extend", z: "extend"),
+    camera: (pos: [3.4,-5.7,3.2], target: [0,0,0], up: [0,0,1], fov: 34))
+view.show()

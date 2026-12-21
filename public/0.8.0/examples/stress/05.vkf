@@ -1,0 +1,17 @@
+:.math
+view: .ui.viewport
+x: [0..400] / 40
+phase: [0..4]
+y: sin(x_u + phase_i)
+colors: [
+    [0.0, 0.4, 1.0, 1],
+    [0.2, 0.4, 0.8, 1],
+    [0.4, 0.4, 0.6, 1],
+    [0.6, 0.4, 0.4, 1],
+    [0.8, 0.4, 0.2, 1]
+]
+legends: ["phase 0", "phase 1", "phase 2", "phase 3", "phase 4"]
+
+view.add(x: x_u, y: y_ui, w: 2, c: colors_ic, legend: legends_i)
+view.push(axis_type: "box", grid_mode: "dots", title: "Five layers")
+view.show()

@@ -1,0 +1,13 @@
+:.math
+
+view: .ui.viewport
+t: [0, 1, 2]
+u: [0..80] / 80
+x: 0 * t_t + 2 * u_u
+y: sin(t_t + 4 * pi * u_u)
+p: [[0, 0], [1, 1], [2, 0]]
+sample: [1, 10, 100]
+view.add(p: p_tp, c: sample_t, s: sample_t, s_unit: "data", t: t)
+view.add(x: x_tu, y: y_tu, w: sample_t, w_unit: "data", t: t, color: "steelblue")
+view.push(tick_side: "inner", tick_length: 6, edge_ticks: true, lims: (x: [0, 2], y: [-1.25, 1.25], t: [0, 2]), modes: (x: "clamp", t: "mirror"), scales: (c: "log", s: "log", w: "log"), maps: (c: "viridis", s: [4, 9, 15], w: [1, 3, 5]), colorbar_position: "bottom", axis_type: "cross", grid_mode: "lines")
+view.show()

@@ -1,0 +1,10 @@
+math: .math
+t: [0..8] / 4
+u: [0..128] / 8 - 8
+a: 0.75 + 0.75 * t
+x: 0 * t_t + u_u
+y: a_t * math.sin(2 * u_u)
+view: .ui.viewport
+view.add(x: x_tu, y: y_tu, t: t, c: [0.18, 0.65, 0.95, 1])
+view.push(axis_type: "cross", grid_mode: "lines", x_lim: [-8, 8], y_lim: [-2.5, 2.5], x_label: '$x$', y_label: "Amplitude sweep", t_mode: "mirror")
+view.show()

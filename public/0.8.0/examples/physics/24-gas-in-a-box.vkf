@@ -1,0 +1,30 @@
+# Gas in a box · 3D
+# Colliding gas. Temperature scales the initial speeds. The walls reflect particles.
+:.math
+temperature: 300
+speed: sqrt(temperature / 300)
+physics: .physics
+radius: 0.075
+particles: [0..15]
+positions: particles >> [($ % 4 - 1.5),0.7 * (($ % 3) - 1),0.5 * ($ // 4 - 1.5)]
+velocity: particles >> [speed * cos(2.4 * $),speed * sin(2.4 * $),speed * cos(1.7 * $)]
+
+world: physics.World(laws: [physics.rigid_collisions])
+x_bounds: [-2,2]
+y_bounds: [-1.5,1.5]
+z_bounds: [-1,1]
+world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
+world.add(p: positions_ip, v: velocity_ip, radius: radius, control: (kind: "grab",))
+
+view: world.add_view(
+    camera: (pos: [5,-9,5], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 29.37),
+    embedding: (s: radius, c: [1,0.65,0.19,1]),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
+view.show()

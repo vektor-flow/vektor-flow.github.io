@@ -1,0 +1,10 @@
+:.math
+
+u: [0..1000] / 100 - 5
+k: [1..40]
+y: sin(u_u * (1 + 0.05 * k_i)) * (0.05 * k_i)
+
+viewport: .ui.viewport
+viewport.add(x: u_u, y: y_ui, w: 1, c: k_i)
+viewport.push(c_lim: [1, 40], c_map: "viridis", c_label: "Series", colorbar_position: "right")
+viewport.show()

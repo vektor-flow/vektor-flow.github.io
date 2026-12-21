@@ -1,0 +1,7 @@
+:.math
+
+view: .ui.viewport
+u: [0..40] / 40
+view.add(x: u_u, y: sin(2 * pi * u)_u, c: u_u, s: 8)
+view.push(tick_side: "none", edge_ticks: true, c_lim: [0, 1], c_map: "viridis", show_colorbar: false, axis_type: "box")
+view.show()

@@ -1,0 +1,11 @@
+:.math
+
+view: .ui.viewport
+u: 1 + [0..120] / 12
+phase: [0, 2]
+names: ["Wide", "Detail"]
+ranges: [[1, 11], [3, 8]]
+signal: sin(u_u + phase_i)
+view.add(x: u_u, y: signal_ui, view_name: names_i, x_lim: ranges_ic, w: 2)
+view.push(scales: (x: "log", y: "symlog"), axis_type: "box", grid_mode: "dots", labels: (x: '$u$', y: '$y$'))
+view.show(initial_view: "Detail")

@@ -1,0 +1,14 @@
+:.math
+
+plot_view: .ui.viewport
+domain: ([0..128] - 64) / 16
+response: sin(domain)
+headings: (view: "Sine response", window: "Signal inspector")
+plot_view.plot(
+    x: domain_u,
+    y: response_u,
+    w: 2,
+    grid_mode: "dots",
+    titles: headings,
+    labels: (x: '$x$', y: '$f(x)$')
+)

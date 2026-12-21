@@ -1,0 +1,11 @@
+:.math
+viewport: .ui.viewport
+u:[0..39]/40*2*pi
+v:[..20]/20*pi
+one:0*u+1
+x:cos(u)_U*sin(v)_v
+y:sin(u)_U*sin(v)_v
+z:one_U*cos(v)_v
+viewport.add(id:"sphere",x:x,y:y,z:z,interpolation:"linear",roughness:0.3,color:[0.9,0.5,0.2,1])
+viewport.push()
+viewport.show()

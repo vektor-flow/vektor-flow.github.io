@@ -1,0 +1,27 @@
+:.math
+brick(pigment: [num:3], seed: num=47, variation: num=0.15):
+    obj: .ui.object
+    x: [-0.145,0.145]
+    y: [-0.070,0.070]
+    z: [-0.035,0.035]
+    key: seed % 1013
+    factor: 1 + variation * (((key*key % 1013)*key % 1013) / 506 - 1)
+    obj.add(show_shadows: true, x: x_u, y: y_v, z: z_w, c: (factor * pigment_c)_ic, texture: masonry, roughness: 0.85)
+    obj
+
+# Seed 47 gives 47, 48, 49, ... in placement order. Set variation: 0 for exact colors.
+positions: [0..47] >> [(($ % 8) + 0.5 * (($ // 8) % 2)) * 0.30, 0, ($ // 8) * 0.08]
+masonry: (kind: "brick", joint: 0.01)
+clay: [0.68,0.30,0.19]
+camera: (pos: [2.3,-4.5,1.5], target: [1.125,0,0.2], up: [0,0,1])
+physics: .physics
+world: physics.World()
+world.add_object(brick, p: positions_ip, pigment: clay, seed: 47)
+
+view: world.add_view(
+    camera: (pos: camera.pos, target: camera.target, up: camera.up, projection: "perspective", fov: 36),
+    axis_type: "box",
+    show_axes: false,
+    show_coordinates: false
+)
+view.show()

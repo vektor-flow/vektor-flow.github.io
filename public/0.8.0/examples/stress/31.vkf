@@ -1,0 +1,11 @@
+:.math
+viewport: .ui.viewport
+t:[0..40]/40*2*pi
+i:[1..20]
+win:viewport.add_window(pos:[0.03,0.04],size:[0.94,0.92],title:"Orbit",toolbar:"bottom")
+x:cos(t_t+0.3*i_i)
+y:sin(t_t+0.3*i_i)
+z:0*x_ti
+win.add(x:x_ti,y:y_ti,z:z_ti,s:8,t:t,color:[0.1,0.4,0.8,1])
+win.push()
+viewport.show()

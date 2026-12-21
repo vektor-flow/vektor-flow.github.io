@@ -1,0 +1,23 @@
+:.math
+
+# Twelve tetrahedra share the polar edge. Alternate the equatorial radius.
+vertex(i: int):
+    i == 12? @: [0,0,1.35]
+    i == 13? @: [0,0,-1.35]
+    a: i * pi / 6
+    r: 2 - 0.8 * (i % 2)
+    [r * cos(a), r * sin(a), 0.22 * cos(3 * a)]
+
+points: [0..13] >> vertex(int($))
+ring: [0..11]
+cells: ring >> [12,13,$,($+1)%12]
+facets: [0..5] >> [12,2*$,2*$+1]
+rim: ring >> [$,($+1)%12]
+
+view: .ui.viewport
+view.add(p: points_up, volumes: cells_im, faces: facets_fm,
+    show_edges: true, show_vertices: true, color: [0.12,0.74,0.87,1])
+view.add(p: points_ip, edge: rim_em, w: 4, color: [1,0.58,0.16,1])
+view.push(show_axes: false, modes: (x: "extend", y: "extend", z: "extend"),
+    camera: (pos: [3,-6,5], target: [0,0,0]))
+view.show()

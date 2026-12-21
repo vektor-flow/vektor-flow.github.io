@@ -1,0 +1,20 @@
+:.math
+
+# One closed curve per harmonic. Scroll the selector to see all twenty.
+names: [
+    "Mode 01", "Mode 02", "Mode 03", "Mode 04", "Mode 05",
+    "Mode 06", "Mode 07", "Mode 08", "Mode 09", "Mode 10",
+    "Mode 11", "Mode 12", "Mode 13", "Mode 14", "Mode 15",
+    "Mode 16", "Mode 17", "Mode 18", "Mode 19", "Mode 20"
+]
+k: [1..20]
+a: [0..239] * pi / 120
+r: 1 + 0.32 * cos(a_U * k_i)
+x: r_Ui * cos(a_U)
+y: r_Ui * sin(a_U)
+
+view: .ui.viewport
+view.add(x: x_Ui, y: y_Ui, c: r_Ui, w: 3, view_name: names_i)
+view.push(axis_type: "box", lims: (x: [-1.6,1.6], y: [-1.6,1.6], c: [0.68,1.32]),
+    c_map: "plasma", labels: (x: '$x$', y: '$y$', c: "Radius"))
+view.show(initial_view: "Mode 05")

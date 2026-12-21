@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View transitions · Vektor Flow</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="blend.css">
+<header><svg width="30" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 2 29 9v14l-13 7-13-7V9Zm0 28V16L3 9m13 7 13-7M10 5l13 7v7"/></svg><strong>Vektor Flow</strong><span> / </span>Interpolation studio <small>VKF 0.8.0</small><nav><button id="inspect" aria-controls="properties" aria-pressed="true">Plots</button><button id="edit" aria-controls="left" aria-pressed="false">Source</button></nav></header><link rel="stylesheet" href="studio.css"><div id="gallery"><button data-step="-1" aria-label="Previous example">‹</button><select aria-label="Example"></select><button data-step="1" aria-label="Next example">›</button><output hidden id="temperature"></output></div>
+<main>
+<section id="properties" aria-label="Transition plots">
+<div class="tools">
+<div class="pair"><label>From<select id="transition"></select></label><label>To<select id="destination"></select></label></div>
+<div class="filters"><select id="group" aria-label="Parameter group"></select>
+<input type="search" placeholder="Find a parameter" aria-label="Filter parameters"></div>
+<div class="legend"><span>Measured</span><span>Target</span><b>0 → 1</b><output id="count" role="status">Loading…</output></div>
+</div>
+<div class="tracePane"><div id="charts"></div></div>
+<details><summary>How to read the plots</summary>
+Embedding plots use retained VKF vertex samples. Pixel plots measure the rendered projection. Each row scales its observed range including zero. Click to seek. Time uses quadratic ease-in-out.</details>
+</section>
+<section id="left" hidden>
+<div class="bar"><b>views.vkf</b><button id="reset">Reset</button><button id="run" title="Ctrl or Cmd + Enter">▶ Run</button></div>
+<div class="editor"><pre id="lines"></pre><pre id="mirror" aria-hidden="true"><code id="source" class="language-vektorflow"></code></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="VKF program"></textarea></div>
+<div id="status" role="status">Loading program…</div>
+</section>
+<section id="right">
+<div id="plot" class="vkf-output" aria-label="VKF plot"></div>
+<div class="transport"><div id="caption"></div><footer class="controls">
+<button id="previous-view" aria-label="Previous View" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<button id="play" aria-label="Play" disabled>▶</button>
+<input id="time" type="range" aria-label="Transition time" min="0" max="1" step="0.001" value="0" disabled>
+<output id="fps" title="Completed VKF frames per second, rolling 30 intervals">– fps</output><output id="clock">0.00 s</output>
+<progress hidden id="steps" aria-label="View position"></progress>
+<button id="next-view" aria-label="Next View" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</footer></div>
+</section>
+</main>
+<script data-manual src="../vendor/prism/prism-core-1.30.0.min.js"></script>
+<script type="module" src="blend.mjs"></script>
+</html>

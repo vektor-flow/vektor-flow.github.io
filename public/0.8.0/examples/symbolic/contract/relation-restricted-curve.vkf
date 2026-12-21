@@ -1,0 +1,6 @@
+sym: .symbolic
+:.math
+
+x: sym.R
+view: .ui.viewport
+view.plot(y: x ^ 2 - 1, -1 < x, x <= 2)

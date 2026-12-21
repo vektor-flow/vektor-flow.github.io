@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VKF live examples</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lab.css">
+<header>
+<select id="group" aria-label="Collection"></select>
+<button id="prev" aria-label="Previous example">←</button>
+<select id="picker" aria-label="Program"></select>
+<button id="next" aria-label="Next example">→</button>
+<output id="count"></output>
+<button id="expand" aria-pressed="false">Hide code</button>
+</header>
+<main>
+<aside><div class="bar"><a id="file" download></a><button id="restore">Revert</button><button id="execute" title="Ctrl or Cmd + Enter">▶ Run</button></div>
+<div class="editor"><pre aria-hidden="true"><code id="source" class="language-vektorflow"></code></pre><textarea id="code" spellcheck="false" autocapitalize="off" aria-label="VKF program"></textarea></div></aside>
+<section><div class="bar"><output id="status" role="status"></output><button id="reset">Restart</button></div>
+<div id="stage"><img hidden id="preview" alt="Saved output of the original program"><div id="plot" class="vkf-output"></div></div></section>
+</main>
+<script data-manual src="vendor/prism/prism-core-1.30.0.min.js"></script>
+<script type="module" src="lab.mjs"></script>
+</html>

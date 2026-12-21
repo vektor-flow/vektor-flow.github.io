@@ -1,0 +1,148 @@
+#gallery {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #101b28;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 12px;
+}
+#gallery button {
+  padding: 1px 14px;
+  font-size: 23px;
+}
+#gallery select {
+  width: min(500px, 75%);
+  min-width: 0;
+  background: #162433;
+  color: #87eddb;
+  border: 1px solid #344757;
+  padding: 7px;
+  border-radius: 6px;
+  font: 600 14px system-ui;
+}
+main {
+  height: calc(100dvh - 110px);
+}
+#charts output {
+  display: block;
+  color: var(--accent);
+  font: 12px monospace;
+}
+@media (max-width: 740px) {
+  main {
+    height: calc(100dvh - 100px);
+  }
+  #gallery {
+    gap: 5px;
+  }
+  #gallery select {
+    font-size: 12px;
+  }
+}
+#properties .tools {
+  display: none !important;
+}
+#properties {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.tracePane {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 15px;
+  overflow: auto;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0;
+  color: #a6bacb;
+  font-size: 12px;
+}
+.summary strong {
+  font-size: 16px;
+  color: #edfaf9;
+}
+.summary button,
+.summary select {
+  font: 13px system-ui;
+  color: #80e1d1;
+  background: #192a38;
+  border: 1px solid #354554;
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+#curves {
+  height: clamp(175px, 31vh, 390px);
+  width: 100%;
+  flex: none;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(164px, 1fr));
+  gap: 4px 8px;
+  margin-top: 8px;
+}
+#metrics button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px;
+  font-size: 12px;
+  background: #142230;
+  border: 0;
+}
+#metrics button:hover {
+  background: #263c49;
+}
+#metrics b {
+  font: 12px monospace;
+}
+@media (max-width: 740px) {
+  main {
+    grid-template-rows: 42% 58%;
+  }
+  #curves {
+    height: 170px;
+  }
+  .tracePane {
+    padding: 6px;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#sets {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0;
+}
+#sets button {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  font-size: 13px;
+}
+#sets button[aria-pressed="true"] {
+  background: #75e3cc;
+  color: #10232b;
+}
+#raw {
+  accent-color: #75e3cc;
+}
+#fps{font:12px monospace;color:#85e6ce;min-width:8ch;text-align:right;white-space:nowrap}@media(max-width:500px){#clock{display:none}}
+
+/* The studio keeps its diagnostics and CSV data off the plot. */
+#properties .summary,#properties details,#properties #metrics,#properties #sets {display:none}
+#properties .tracePane {padding:0;overflow:hidden}
+#properties #curves {height:100%;width:100%;position:relative;overflow:hidden}
+#curves>* {pointer-events:none}
+#curves .vf-frame__body {background:#0e1822}
+#plot[data-renderer="pixels"] .vf-geom-canvas {visibility:hidden!important}
+#plot[data-renderer="pixels"] canvas[data-field] {background:#171819}
+#temperature {font:600 13px system-ui;color:#ffc676;white-space:nowrap;cursor:help}
+@media(max-width:740px){#gallery{gap:5px}#gallery a{font-size:11px!important}#temperature{font-size:11px}}

@@ -1,0 +1,11 @@
+:.math
+
+bend(x: num):
+    square: x * x
+    square + x
+
+view: .ui.viewport
+u: [0..40] / 10
+view.add(x: u_u, y: sin(u)_u)
+view.push(x_lim: [0, 4], x_scale: bend, x_label: '$x$', axis_type: "box")
+view.show()

@@ -1,0 +1,368 @@
+/* 0.7.5 reusable toolbar; all icons share a 24-unit grid and 1.75 stroke. */
+.vf-plot-toolbar{--vf-toolbar-bg:#fff;--vf-toolbar-fg:#25342f;--vf-toolbar-line:#dce3df;--vf-toolbar-hover:#edf3ef;--vf-toolbar-focus:#475569;display:flex;align-items:center;gap:12px;position:relative;z-index:3;isolation:isolate;flex:0 0 auto;width:100%;touch-action:manipulation;padding:2px 8px;border-bottom:1px solid var(--vf-toolbar-line);background:var(--vf-toolbar-bg);color:var(--vf-toolbar-fg);font:13px/1.4 "Vektor Flow CMR";color-scheme:light;min-height:44px;box-sizing:border-box;flex-wrap:wrap}
+.vf-plot-toolbar{-webkit-tap-highlight-color:transparent}
+.vf-plot-toolbar [hidden]{display:none!important}
+.vf-plot-toolbar__controls{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.vf-plot-toolbar__button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:var(--vf-toolbar-pitch,34px);min-height:34px;margin:0;padding:7px;border:1px solid transparent;border-radius:7px;background:transparent;color:inherit;cursor:pointer;line-height:1;box-shadow:none}
+.vf-plot-toolbar__button svg{display:block;width:20px;height:20px;flex:none;pointer-events:none}
+.vf-plot-toolbar:not([data-dragging]) .vf-plot-toolbar__button:hover:not(:disabled){background:var(--vf-toolbar-hover)}
+.vf-plot-toolbar__button:active:not(:disabled){border-color:var(--vf-toolbar-line)}
+.vf-plot-toolbar__button:focus-visible,.vf-plot-toolbar__speed:focus-visible{outline:2px solid var(--vf-toolbar-focus);outline-offset:2px}
+.vf-plot-toolbar__button:disabled{opacity:.3;cursor:default}
+.vf-plot-toolbar__capture{position:relative}
+.vf-plot-toolbar__menu{position:absolute;z-index:10;top:calc(100% + 6px);right:0;min-width:210px;padding:5px;border:1px solid var(--vf-toolbar-line);border-radius:10px;background:var(--vf-toolbar-bg);box-shadow:0 8px 24px #0002}
+.vf-plot-toolbar__menu .vf-plot-toolbar__button{display:flex;width:100%;justify-content:flex-start;min-height:38px;font:inherit;text-align:left;white-space:nowrap}
+.vf-plot-toolbar__speed{margin-left:5px;min-height:32px;padding:3px 7px;border:1px solid var(--vf-toolbar-line);border-radius:6px;background:var(--vf-toolbar-bg);color:inherit;font:inherit}
+.vf-plot-toolbar__coordinates{margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%;font-variant-numeric:tabular-nums;opacity:.75}
+.vf-plot-toolbar__status{width:100%;font-size:12px}.vf-plot-toolbar__status:empty{display:none}
+@media(prefers-color-scheme:dark){.vf-plot-toolbar{--vf-toolbar-bg:#151a20;--vf-toolbar-fg:#e2e9e5;--vf-toolbar-line:#343e46;--vf-toolbar-hover:#263039;--vf-toolbar-focus:#cbd5e1;color-scheme:dark}}
+[data-vf-theme=light] .vf-plot-toolbar,.vf-plot-toolbar[data-theme=light]{--vf-toolbar-bg:#fff;--vf-toolbar-fg:#25342f;--vf-toolbar-line:#dce3df;--vf-toolbar-hover:#edf3ef;--vf-toolbar-focus:#475569;color-scheme:light}
+[data-vf-theme=dark] .vf-plot-toolbar,.vf-plot-toolbar[data-theme=dark]{--vf-toolbar-bg:#151a20;--vf-toolbar-fg:#e2e9e5;--vf-toolbar-line:#343e46;--vf-toolbar-hover:#263039;--vf-toolbar-focus:#cbd5e1;color-scheme:dark}
+@media(pointer:coarse){.vf-plot-toolbar__button{min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:no-preference){.vf-plot-toolbar__button{transition:background-color .12s,border-color .12s}}
+
+/* Existing seed frame placement without borrowing its old icon/style classes. */
+.vf-frame--toolbar-bottom>.vf-plot-toolbar{order:3;border-bottom:0;border-top:1px solid var(--vf-toolbar-line)}
+.vf-frame--toolbar-left>.vf-plot-toolbar,.vf-frame--toolbar-right>.vf-plot-toolbar{grid-row:2;width:96px;min-width:96px;height:100%;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:6px 4px}
+.vf-frame--toolbar-left>.vf-plot-toolbar{grid-column:1;border-right:1px solid var(--vf-toolbar-line)}
+.vf-frame--toolbar-right>.vf-plot-toolbar{grid-column:2;border-left:1px solid var(--vf-toolbar-line)}
+.vf-frame--toolbar-left .vf-plot-toolbar__coordinates,.vf-frame--toolbar-right .vf-plot-toolbar__coordinates{max-width:100%;margin-left:0}
+.vf-frame--toolbar-left .vf-plot-toolbar__menu{left:0;right:auto}.vf-frame--toolbar-right .vf-plot-toolbar__menu{left:auto;right:0}
+.vf-plot-host{display:flex;flex-direction:column;min-height:0}.vf-plot-host>canvas{flex:1;min-height:0}
+
+/* Narrow plot chrome: one primary row; secondary details never reserve a row. */
+.vf-plot-toolbar__details{position:relative}
+.vf-plot-toolbar__details>summary{list-style:none;cursor:pointer}
+.vf-plot-toolbar__details>summary::-webkit-details-marker{display:none}
+.vf-plot-toolbar__detail-panel{position:absolute;right:0;top:calc(100% + 4px);z-index:11;min-width:170px;padding:10px;border:1px solid var(--vf-toolbar-line);border-radius:8px;background:var(--vf-toolbar-bg);box-shadow:0 6px 20px #0002}
+@media(max-width:480px){
+ .vf-plot-toolbar{gap:0;padding:2px 4px;min-height:44px;min-width:0;max-width:100%;flex-wrap:nowrap}
+ .vf-plot-toolbar__controls{flex:1 1 auto;min-width:0;width:100%;gap:2px;flex-wrap:nowrap}
+ .vf-plot-toolbar__controls>button[data-vf-toolbar-action=first],
+ .vf-plot-toolbar__controls>button[data-vf-toolbar-action=last]{display:none}
+ .vf-plot-toolbar__button{min-width:clamp(38px,10vw,44px);min-height:40px;padding:8px;box-sizing:border-box;flex:0 0 auto}
+ .vf-plot-toolbar__button svg{width:18px;height:18px}
+ .vf-plot-toolbar__capture{position:static;flex:0 0 auto}
+ .vf-plot-toolbar__menu{left:4px;right:4px;top:calc(100% + 3px);width:auto;min-width:0;max-width:calc(100% - 8px);max-height:min(55vh,240px);overflow-y:auto;box-sizing:border-box}
+ .vf-plot-toolbar__menu .vf-plot-toolbar__button{min-height:44px;white-space:normal;line-height:1.4;overflow-wrap:anywhere}
+ .vf-plot-toolbar__details{margin-left:auto;flex:0 0 auto}
+ .vf-plot-toolbar__details>summary{min-width:32px;padding:6px}
+ .vf-plot-toolbar__detail-panel{right:0;min-width:176px;max-width:calc(100vw - 40px);box-sizing:border-box}
+ .vf-plot-toolbar__detail-panel .vf-plot-toolbar__speed{margin:0 0 8px;min-height:40px;width:100%;max-width:none}
+ .vf-plot-toolbar__detail-panel .vf-plot-toolbar__coordinates{display:block;max-width:100%;margin:0;font-size:12px}
+ .vf-plot-toolbar__status:not(:empty){position:absolute;top:100%;left:4px;right:4px;width:auto;padding:6px;background:var(--vf-toolbar-bg);box-sizing:border-box}
+}
+
+.vf-plot-toolbar__details:not([open])>.vf-plot-toolbar__detail-panel{display:none}
+
+/* Signed live rate:81 positions, all nine integer native range ticks. */
+.vf-plot-toolbar__rate{display:grid;grid-template-columns:minmax(0,1fr) 46px;grid-template-rows:26px 11px;column-gap:6px;align-items:center;width:180px;min-width:150px;flex:0 0 auto;padding:0 4px;box-sizing:border-box}
+.vf-plot-toolbar__rate .vf-plot-toolbar__speed{grid-column:1;grid-row:1;width:100%;min-width:0;min-height:26px;max-width:none;margin:0;padding:0;border:0;background:transparent;accent-color:var(--vf-toolbar-focus)}
+.vf-plot-toolbar__rate-value{grid-column:2;grid-row:1;text-align:right;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+ .vf-plot-toolbar{flex-wrap:wrap}
+ .vf-plot-toolbar__controls{flex:1 1 100%}
+ .vf-plot-toolbar>.vf-plot-toolbar__rate{flex:1 1 100%;width:100%;max-width:100%;min-width:0;margin-top:2px;padding:0 5px;grid-template-rows:26px 11px}
+}
+
+/* The native canvas always occupies the complete actual plot frame. Floating
+ * chrome never contributes a row/column/padding to that frame. Explicit false
+ * is a true grid row/column outside the remaining plot frame. */
+@font-face{font-family:"Vektor Flow CMR";src:url('./fonts/vf-cmr10.otf') format('opentype');font-style:normal;font-weight:400;font-display:block}
+.vf-plot-host{--vf-plot-inset:8px;position:relative;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);overflow:hidden;min-width:0;padding:0}
+.vf-plot-frame{position:relative;min-width:0;min-height:0;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;overflow:hidden;grid-row:1;grid-column:1}
+.vf-plot-frame>canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.vf-plot-host[data-toolbar-inset=true]>.vf-plot-toolbar{position:absolute;width:max-content;max-width:calc(100% - 2 * var(--vf-plot-inset));min-height:0;border:1px solid var(--vf-toolbar-line);border-radius:11px;box-shadow:0 2px 9px #0002;margin:0;flex-wrap:wrap;padding:2px 4px;gap:4px}
+.vf-plot-host[data-toolbar-inset=true][data-toolbar-dock=top]>.vf-plot-toolbar{top:max(var(--vf-plot-inset),env(safe-area-inset-top));left:var(--vf-plot-inset)}
+.vf-plot-host[data-toolbar-inset=true][data-toolbar-dock=top]:has(> .vf-plot-title, > .vf-plot-frame > .vf-plot-title)>.vf-plot-toolbar:not([data-placement=floating]){top:calc(32px + max(var(--vf-plot-inset),env(safe-area-inset-top)))}
+.vf-plot-host[data-toolbar-inset=true][data-toolbar-dock=bottom]>.vf-plot-toolbar{bottom:max(var(--vf-plot-inset),env(safe-area-inset-bottom));left:var(--vf-plot-inset)}
+.vf-plot-host[data-toolbar-inset=true][data-toolbar-dock=left]>.vf-plot-toolbar{top:var(--vf-plot-inset);left:max(var(--vf-plot-inset),env(safe-area-inset-left))}
+.vf-plot-host[data-toolbar-inset=true][data-toolbar-dock=right]>.vf-plot-toolbar{top:var(--vf-plot-inset);right:max(var(--vf-plot-inset),env(safe-area-inset-right))}
+.vf-plot-toolbar,.vf-plot-toolbar :not(.katex, .katex *){font-family:"Vektor Flow CMR";font-style:normal;font-weight:400;font-synthesis:none}
+.vf-plot-toolbar button,.vf-plot-toolbar input,.vf-plot-toolbar output{font:inherit}
+.vf-plot-toolbar .vf-plot-toolbar__rate-value{
+ font-family:system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;
+ direction:ltr;
+ unicode-bidi:isolate;
+}
+.vf-plot-toolbar[data-font-status=pending]{visibility:hidden;pointer-events:none}
+.vf-plot-toolbar[data-font-status=FAIL] .vf-plot-toolbar__controls{visibility:hidden;pointer-events:none}
+.vf-plot-toolbar__controls{width:auto;flex:0 1 auto;max-width:100%}
+.vf-plot-host[data-toolbar-dock=bottom] .vf-plot-toolbar__menu{top:auto;bottom:calc(100% + 6px)}
+.vf-plot-host[data-toolbar-inset=false]>.vf-plot-toolbar{position:relative;inset:auto;width:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;min-width:0;box-sizing:border-box}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=top]{grid-template-rows:auto minmax(0,1fr)}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=top]>.vf-plot-toolbar{grid-row:1;grid-column:1}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=top]>.vf-plot-frame{grid-row:2;grid-column:1}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=bottom]{grid-template-rows:minmax(0,1fr) auto}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=bottom]>.vf-plot-toolbar{grid-row:2;grid-column:1}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=left]{grid-template-columns:auto minmax(0,1fr)}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=left]>.vf-plot-toolbar{grid-row:1;grid-column:1;height:100%}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=left]>.vf-plot-frame{grid-row:1;grid-column:2}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=right]{grid-template-columns:minmax(0,1fr) auto}
+.vf-plot-host[data-toolbar-inset=false][data-toolbar-dock=right]>.vf-plot-toolbar{grid-row:1;grid-column:2;height:100%}
+.vf-plot-native-coordinates{position:absolute;z-index:2;pointer-events:none;padding:0;margin:0;line-height:0;max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow:hidden;background:#fff;border-radius:5px;color:#000}
+.vf-plot-native-coordinates[data-coordinate-edge=right]{right:var(--vf-plot-inset,8px)}
+.vf-plot-native-coordinates[data-coordinate-edge=right][data-coordinate-align=top]{top:var(--vf-plot-inset,8px)}
+.vf-plot-native-coordinates[data-coordinate-edge=right][data-coordinate-align=bottom]{bottom:var(--vf-plot-inset,8px)}
+.vf-plot-native-coordinates[data-coordinate-edge=top]{top:var(--vf-plot-inset,8px)}
+.vf-plot-native-coordinates[data-coordinate-edge=top][data-coordinate-align=right]{right:var(--vf-plot-inset,8px)}
+.vf-plot-native-coordinates[data-coordinate-edge=top][data-coordinate-align=left]{left:var(--vf-plot-inset,8px)}
+.vf-plot-native-coordinates>canvas{display:block;width:100%;height:100%}
+@media(max-width:480px){
+ .vf-plot-host{--vf-plot-inset:6px}
+ .vf-plot-toolbar__controls{width:auto;flex:0 1 auto;flex-wrap:wrap}
+ .vf-plot-toolbar__button{min-width:var(--vf-toolbar-pitch,34px);min-height:40px;padding:6px}
+ .vf-plot-toolbar>.vf-plot-toolbar__rate{margin:0;grid-template-rows:26px 13px}
+ .vf-plot-toolbar__controls>.vf-plot-toolbar__rate{flex-basis:100%;width:100%;min-width:0;grid-template-columns:minmax(0,1fr) 46px;grid-template-rows:26px 13px}
+}
+
+/* The toolbar follows the pointer while its host keeps the plot layout stable. */
+.vf-plot-toolbar--draggable{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.vf-plot-toolbar--draggable input[type=range]{touch-action:pan-y}
+.vf-plot-toolbar--draggable .vf-plot-toolbar__button:disabled{pointer-events:none}
+.vf-plot-toolbar--draggable:focus-visible:not([data-dragging]){outline:2px solid var(--vf-toolbar-focus);outline-offset:-2px}
+.vf-plot-toolbar--draggable[data-dragging]{outline:none}
+.vf-plot-host[data-toolbar-inset=true]>.vf-plot-toolbar[data-placement=floating]{
+ top:var(--vf-placement-y);bottom:auto;left:var(--vf-placement-x);right:auto;
+ translate:calc(-1 * var(--vf-placement-x)) calc(-1 * var(--vf-placement-y))
+}
+.vf-plot-host[data-toolbar-drag-orientation]>.vf-plot-toolbar[data-dragging]{
+ position:absolute;inset:var(--vf-drag-top,0px) auto auto var(--vf-drag-left,0px);
+ width:max-content;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;
+ translate:none;cursor:grabbing;user-select:none;z-index:6
+}
+/* Use the height of a horizontal button for the width of the vertical stack. */
+.vf-plot-host{
+ --vf-toolbar-side-button:36px;
+}
+@media(pointer:coarse){
+ .vf-plot-host{--vf-toolbar-side-button:44px}
+}
+@media(max-width:480px){
+ .vf-plot-host{--vf-toolbar-side-button:40px}
+}
+.vf-plot-host[data-toolbar-inset]:is([data-toolbar-drag-orientation=vertical],:not([data-toolbar-drag-orientation]):is([data-toolbar-orientation=vertical],:not([data-toolbar-orientation]):is([data-toolbar-dock=left],[data-toolbar-dock=right])))>.vf-plot-toolbar{
+ width:max-content;
+ flex-direction:column;
+ flex-wrap:nowrap;
+ padding:4px 2px;
+ &:not([data-dragging]){padding-block:4px}
+ max-height:var(--vf-toolbar-side-max-height,calc(100% - 2 * var(--vf-plot-inset)));
+}
+.vf-plot-host[data-toolbar-inset=true]>.vf-plot-toolbar[data-dragging]{
+ max-width:calc(100% - 2 * var(--vf-plot-inset));
+}
+.vf-plot-host[data-toolbar-inset=false]{
+ --vf-toolbar-side-max-height:100%;
+}
+.vf-plot-host:is([data-toolbar-drag-orientation=vertical],:not([data-toolbar-drag-orientation]):is([data-toolbar-orientation=vertical],:not([data-toolbar-orientation]):is([data-toolbar-dock=left],[data-toolbar-dock=right]))){
+ & .vf-plot-toolbar__controls {
+  flex-direction:column;
+  flex-wrap:nowrap;
+  width:var(--vf-toolbar-side-button);
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-width:none;
+  touch-action:pan-y;
+ }
+ & :is(.vf-plot-toolbar__controls>button,.vf-plot-toolbar__capture>button) {
+  width:var(--vf-toolbar-side-button);
+  height:var(--vf-toolbar-pitch);
+  min-width:0;
+  padding-inline:0;
+ }
+ & .vf-plot-toolbar__capture {
+  position:static;
+  flex:none;
+ }
+ & .vf-plot-toolbar__menu {
+  top:0;
+  bottom:auto;
+  left:var(--vf-toolbar-menu-left,calc(100% + 4px));
+  right:var(--vf-toolbar-menu-right,auto);
+  width:210px;
+  min-width:0;
+  max-width:var(--vf-toolbar-menu-max,calc(100vw - var(--vf-toolbar-side-button) - 24px));
+  max-height:min(55vh,240px);
+  overflow-y:auto;
+  box-sizing:border-box;
+ }
+ & .vf-plot-toolbar__status:not(:empty) {
+  position:absolute;
+  top:auto;
+  bottom:0;
+  left:var(--vf-toolbar-menu-left,calc(100% + 4px));
+  right:var(--vf-toolbar-menu-right,auto);
+  width:max-content;
+  max-width:var(--vf-toolbar-menu-max,calc(100vw - var(--vf-toolbar-side-button) - 24px));
+  padding:6px;
+  border:1px solid var(--vf-toolbar-line);
+  border-radius:6px;
+  background:var(--vf-toolbar-bg);
+ }
+ & .vf-plot-toolbar__rate {
+  grid-template-columns:minmax(0,1fr) 12px;
+  grid-template-rows:108px 18px;
+  column-gap:0;
+  width:100%;
+  min-width:0;
+  flex:none;
+  padding:0;
+ }
+ & .vf-plot-toolbar__speed {
+  height:100%;
+  writing-mode:vertical-lr;
+  direction:rtl;
+  touch-action:none;
+ }
+ & .vf-plot-toolbar__rate-value {
+  grid-area:2 / 1 / 3 / -1;
+  text-align:center;
+ }
+}
+.vf-plot-host:not([data-toolbar-orientation])[data-toolbar-dock=right]>.vf-plot-toolbar,
+.vf-plot-toolbar[data-menu-side=left] {
+ --vf-toolbar-menu-left:auto;
+ --vf-toolbar-menu-right:calc(100% + 4px);
+}
+.vf-plot-toolbar[data-placement=floating] {
+ --vf-toolbar-menu-max:max(100px,calc(50vw - var(--vf-toolbar-side-button)));
+}
+
+/* Keep the plot marker below its sibling Capture toolbar and menu. */
+.vf-plot-host > .vf-plot-frame { isolation: isolate; }
+
+.vf-plot-toolbar__menu .vf-plot-toolbar__button span{font:400 14px system-ui,sans-serif}
+
+/* Reduce the toolbar profile while retaining usable touch targets. */
+.vf-plot-toolbar{min-height:22px}
+.vf-plot-host>.vf-plot-toolbar:not([data-dragging]){padding-block:1px}
+.vf-plot-toolbar__controls>.vf-plot-toolbar__button,
+.vf-plot-toolbar__capture>.vf-plot-toolbar__button{min-height:var(--vf-toolbar-side-button);padding-block:0}
+.vf-plot-toolbar__controls>.vf-plot-toolbar__button svg,
+.vf-plot-toolbar__capture>.vf-plot-toolbar__button svg{width:var(--vf-toolbar-icon);height:var(--vf-toolbar-icon)}
+.vf-plot-host{
+ --vf-toolbar-icon:clamp(18px,1.45vw,26px);
+ --vf-toolbar-pitch:clamp(36px,2.9vw,50px);
+ --vf-toolbar-side-button:calc(var(--vf-toolbar-icon) + 8px);
+}
+@media(pointer:coarse){
+ .vf-plot-toolbar__controls>.vf-plot-toolbar__button,
+ .vf-plot-toolbar__capture>.vf-plot-toolbar__button{min-height:24px}
+ .vf-plot-host{--vf-toolbar-side-button:32px;--vf-toolbar-pitch:44px}
+}
+
+/* A docked toolbar stays in the plot area beside an external colorbar. */
+.vf-plot-host[data-vf-colorbar-inline][data-toolbar-inset=true]:is([data-toolbar-dock=top],[data-toolbar-dock=bottom])>.vf-plot-toolbar:not([data-placement=floating]):not([data-dragging]) {
+  left:calc((100% - var(--vf-colorbar-inline-gutter)) / 2) !important;
+  right:auto !important;
+  translate:-50% 0;
+  max-width:calc(100% - var(--vf-colorbar-inline-gutter) - 2 * var(--vf-plot-inset));
+}
+.vf-plot-host[data-vf-colorbar-inline=left][data-toolbar-inset=true]:is([data-toolbar-dock=top],[data-toolbar-dock=bottom])>.vf-plot-toolbar:not([data-placement=floating]):not([data-dragging]) {
+  left:calc((100% + var(--vf-colorbar-inline-gutter)) / 2) !important;
+}
+
+.vf-plot-host > .vf-plot-playback-host {
+ position:absolute;inset:0;pointer-events:none;z-index:4;
+}
+.vf-plot-playback-host:not([data-toolbar-orientation=vertical],[data-toolbar-drag-orientation=vertical],[data-toolbar-dock=left],[data-toolbar-dock=right]) {
+ container:vf-playback / inline-size;
+}
+.vf-plot-playback-host > .vf-plot-toolbar {pointer-events:auto}
+.vf-plot-toolbar__playback {
+ display:grid;grid-template-columns:auto auto minmax(100px,1fr);
+ align-items:center;gap:2px;max-width:100%;
+}
+.vf-plot-toolbar__playback > .vf-plot-toolbar__time {grid-column:3;grid-row:1}
+.vf-plot-toolbar__playback > .vf-plot-toolbar__rate {
+ grid-column:3;display:grid;grid-template-columns:minmax(0,1fr) 52px;
+ grid-template-rows:26px;width:180px;min-width:0;
+}
+.vf-plot-toolbar__playback:has(> .vf-plot-toolbar__time[hidden]) > .vf-plot-toolbar__rate {grid-row:1}
+.vf-plot-toolbar__playback > .vf-plot-toolbar__time {
+ width:100%;margin:0;accent-color:var(--vf-toolbar-focus);
+}
+.vf-plot-toolbar__rate-value {position:relative;display:block;width:52px;height:20px}
+@container vf-playback (min-width: 500px) {
+ .vf-plot-toolbar__playback:has(> .vf-plot-toolbar__time:not([hidden])) {
+  grid-template-columns:auto auto minmax(150px,240px) auto;
+ }
+ .vf-plot-toolbar__playback > .vf-plot-toolbar__time:not([hidden]) ~ .vf-plot-toolbar__rate {
+  grid-column:4;grid-row:1;margin-inline-start:10px;
+ }
+}
+.vf-plot-playback-host:is([data-toolbar-orientation=vertical],[data-toolbar-drag-orientation=vertical],[data-toolbar-dock=left],[data-toolbar-dock=right]) .vf-plot-toolbar__playback {
+ grid-template-columns: minmax(0, 1fr);
+}
+.vf-plot-playback-host:is([data-toolbar-orientation=vertical],[data-toolbar-drag-orientation=vertical],[data-toolbar-dock=left],[data-toolbar-dock=right]) .vf-plot-toolbar__playback > :is(.vf-plot-toolbar__time,.vf-plot-toolbar__rate) {
+ grid-column:1;grid-row:auto;
+}
+.vf-plot-playback-host:is([data-toolbar-orientation=vertical],[data-toolbar-drag-orientation=vertical],[data-toolbar-dock=left],[data-toolbar-dock=right]) .vf-plot-toolbar__time {
+ writing-mode:vertical-lr;direction:rtl;height:96px;
+}
+.vf-plot-playback-host:is([data-toolbar-orientation=vertical],[data-toolbar-drag-orientation=vertical],[data-toolbar-dock=left],[data-toolbar-dock=right]) .vf-plot-toolbar__playback > .vf-plot-toolbar__rate {
+ grid-template-columns:52px;grid-template-rows:96px 20px;width:52px;
+}
+
+.vf-plot-host:has(> .vf-plot-title, > .vf-plot-frame > .vf-plot-title)
+ > .vf-plot-playback-host[data-toolbar-inset=true][data-toolbar-dock=top]
+ > .vf-plot-toolbar:not([data-placement=floating]):not([data-dragging]) {
+ top:calc(72px + max(var(--vf-plot-inset),env(safe-area-inset-top)));
+}
+
+.vf-plot-colorbar-host {position:absolute;inset:0;pointer-events:none;z-index:47}
+.vf-plot-colorbar-host[data-toolbar-inset=true] > .vf-plot-colorbar-grip {
+ display:block;width:min(88%,320px);height:94px;padding:0;border:0;
+ background:transparent;box-shadow:none;pointer-events:auto;cursor:grab;
+}
+.vf-plot-colorbar-host[data-toolbar-inset=true][data-toolbar-drag-orientation=horizontal] > .vf-plot-colorbar-grip[data-dragging] {
+ width:min(88%,320px);height:94px;
+}
+.vf-plot-host > .vf-plot-toolbar:not(.vf-plot-colorbar-grip),
+.vf-plot-host > .vf-plot-playback-host {z-index:48}
+.vf-plot-colorbar-scale {
+ position:absolute;z-index:4;pointer-events:auto;touch-action:none;cursor:grab;
+}
+.vf-plot-host > .vf-plot-frame:has(> .vf-plot-colorbar-host) {isolation:auto}
+.vf-plot-colorbar-host > [data-vf-plot-text-role] {z-index:1}
+.vf-plot-colorbar-grip:focus-visible {outline:2px solid var(--vf-toolbar-focus)}
+.vf-plot-colorbar-host[data-toolbar-inset=true][data-toolbar-dock=top] > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {top:var(--vf-plot-inset)}
+.vf-plot-colorbar-host[data-toolbar-inset=true][data-toolbar-dock=bottom] > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {bottom:var(--vf-plot-inset)}
+.vf-plot-colorbar-host[data-toolbar-inset=true][data-toolbar-dock=left] > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {left:var(--vf-plot-inset)}
+.vf-plot-colorbar-host[data-toolbar-inset=true][data-toolbar-dock=right] > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {right:var(--vf-plot-inset)}
+.vf-plot-colorbar-host[data-toolbar-inset=true]:is([data-toolbar-dock=left],[data-toolbar-dock=right]) > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {top:50%;translate:0 -50%}
+.vf-plot-colorbar-host[data-toolbar-inset=true]:is([data-toolbar-dock=top],[data-toolbar-dock=bottom]) > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {left:50%;translate:-50% 0}
+.vf-plot-colorbar-host[data-colorbar-alignment=left][data-toolbar-inset=true]:is([data-toolbar-dock=left],[data-toolbar-dock=right]) > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {top:var(--vf-plot-inset);translate:none}
+.vf-plot-colorbar-host[data-colorbar-alignment=right][data-toolbar-inset=true]:is([data-toolbar-dock=left],[data-toolbar-dock=right]) > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {top:auto;bottom:var(--vf-plot-inset);translate:none}
+.vf-plot-colorbar-host[data-colorbar-alignment=left][data-toolbar-inset=true]:is([data-toolbar-dock=top],[data-toolbar-dock=bottom]) > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {left:var(--vf-plot-inset);translate:none}
+.vf-plot-colorbar-host[data-colorbar-alignment=right][data-toolbar-inset=true]:is([data-toolbar-dock=top],[data-toolbar-dock=bottom]) > .vf-plot-colorbar-grip:not([data-dragging],[data-placement=floating]) {left:auto;right:var(--vf-plot-inset);translate:none}
+.vf-plot-colorbar-host[data-toolbar-inset=true]:is([data-toolbar-drag-orientation=vertical],
+  :not([data-toolbar-drag-orientation]):is([data-toolbar-orientation=vertical],
+  :not([data-toolbar-orientation]):is([data-toolbar-dock=left], [data-toolbar-dock=right])))
+  > .vf-plot-colorbar-grip {width:148px;height:min(70%,240px)}
+[data-vf-pointer-outside] [data-vf-plot-text-role="coordinate"],
+[data-vf-pointer-outside] [data-vf-coordinate] {display:none !important}
+/* Fixed playback occupies its own band outside the plot. */
+.vf-plot-host.vf-plot-fixed-chrome > .vf-plot-playback-host {
+ position:relative;inset:auto;grid-column:1 / -1;grid-row:3;min-width:0;
+}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=top]:has(> .vf-plot-playback-host) {
+ grid-template-rows:auto minmax(0,1fr) auto;
+}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=bottom]:has(> .vf-plot-playback-host) {
+ grid-template-rows:auto minmax(0,1fr) auto;
+}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=bottom] > .vf-plot-frame {grid-row:2}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=bottom] > .vf-plot-toolbar {grid-row:3}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=bottom] > .vf-plot-playback-host {grid-row:1}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=bottom]:not(:has(> .vf-plot-playback-host)) > .vf-plot-frame {grid-row:1}
+.vf-plot-host.vf-plot-fixed-chrome[data-toolbar-dock=bottom]:not(:has(> .vf-plot-playback-host)) > .vf-plot-toolbar {grid-row:2}
+.vf-plot-host.vf-plot-fixed-chrome > .vf-plot-playback-host > .vf-plot-toolbar {grid-area:1 / 1}
+.vf-plot-host.vf-plot-fixed-chrome > .vf-plot-toolbar,
+.vf-plot-host.vf-plot-fixed-chrome > .vf-plot-playback-host > .vf-plot-toolbar {
+ border:1px solid var(--vf-toolbar-line);border-radius:6px;justify-content:center;
+ margin:4px;width:auto;height:auto;
+}

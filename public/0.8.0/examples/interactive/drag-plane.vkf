@@ -1,0 +1,16 @@
+# Drag the amber point or the blue triangle.
+# Select the mint curve to see a fixed reference.
+:.math
+u: [0..160] / 20 - 4
+wave: sin(1.5 * u)
+triangle_x: [-3.0, -1.0, -2.0]
+triangle_y: [1.0, 1.0, 2.5]
+marker_x: [2.0]
+marker_y: [1.8]
+
+view: .ui.viewport
+view.add(x: u_u, y: wave_u, w: 5, color: [0.23, 0.83, 0.68, 1], selectable: true, draggable: false)
+view.add(x: triangle_x_U, y: triangle_y_U, w: 7, color: [0.24, 0.6, 1, 1], selectable: true, draggable: true)
+view.add(x: marker_x_i, y: marker_y_i, s: 14, color: [1, 0.64, 0.14, 1], selectable: true, draggable: true)
+view.push(tick_spacing: 120, axis_type: "box", x_lim: [-5, 5], y_lim: [-3, 3], grid_mode: "lines")
+view.show()

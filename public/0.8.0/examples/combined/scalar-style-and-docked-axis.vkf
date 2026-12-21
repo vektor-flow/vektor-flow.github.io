@@ -1,0 +1,13 @@
+:.math
+
+view: .ui.viewport
+u: [0..120] / 120
+frequency: 10 ^ (2 * u)
+signal: sin(4 * pi * u)
+width: 1 + 9 * u
+view.add(x: frequency_i, y: signal_i, c: frequency_i, s: width_i, s_unit: "data", legend: "Samples")
+view.add(x: frequency_u, y: (signal - 0.4)_u, w: width_u, w_unit: "data", color: "steelblue", legend: "Reference")
+sample_view: view.push(view_name: "Samples", tick_side: "outer", tick_length: 9, edge_ticks: true, x_edge_ticks: true, y_edge_ticks: false, c_edge_ticks: false, lims: (x: [1, 100], c: [1, 100], s: [1, 10], w: [1, 10]), scales: (x: "log", c: "log", w: "log"), maps: (c: ["navy", "gold", "tomato"], s: [3, 7, 12], w: [1, 4]), colorbar_position: "top", colorbar_alignment: "right", axis_type: "box", grid_mode: "dots", labels: (x: '$f$', y: '$s$', c: '$f$'))
+scale_bar: sample_view.colorbar
+scale_bar.set(tick_side: "inner", tick_length: 6, edge_ticks: true)
+view.show()

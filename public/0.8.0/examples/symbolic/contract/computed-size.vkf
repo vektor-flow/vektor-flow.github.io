@@ -1,0 +1,5 @@
+sym: .symbolic
+t: sym.R
+:.math
+view: .ui.viewport
+view.plot(p: [cos(pi * t), sin(pi * t)], s: 10 + 5 * cos(2 * pi * t))

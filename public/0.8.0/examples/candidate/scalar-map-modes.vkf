@@ -1,0 +1,9 @@
+:.math
+
+view: .ui.viewport
+u: [0..40] / 40
+sample: 2 * u - 0.5
+view.add(x: u_i, y: sin(2 * pi * u)_i, c: sample_i, s: sample_i, s_unit: "data")
+view.add(x: u_u, y: (cos(2 * pi * u) - 2)_u, w: sample_u, w_unit: "data", color: "steelblue")
+view.push(lims: (c: [0, 1], s: [0, 1], w: [0, 1]), modes: (c: "repeat", s: "discard", w: "extend"), maps: (c: ["navy", "gold", "tomato"], s: [2, 12], w: [3, 5]), axis_type: "box", c_label: '$c$')
+view.show()

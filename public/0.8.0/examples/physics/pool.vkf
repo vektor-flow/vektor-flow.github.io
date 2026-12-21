@@ -1,0 +1,30 @@
+# Water wheel · 2D
+# Drag the rim in a circle. Release to let the current turn the wheel.
+:.math
+physics: .physics
+volume: 9.6
+depth: volume / 8
+x: [0..128] / 16 - 4
+surface: x >> [$,0]
+velocity: x >> [1.6 * exp(-2 * ($ + 2.2) ^ 2),0]
+rotor: (blades: 12, radius: 1.18, height: 0.72, blade_length: 0.29, inertia: 96, damping: 1.8)
+world: physics.World(laws: [physics.shallow_water, physics.whitecaps])
+world.add(p: surface_ip, v: velocity_ip, depth: depth, drag: 0.045, paddle: rotor, omega: -2.6, control: (kind: "grab",))
+
+water: (kind: "water", base: [0.72,0.42,0.21], accent: [1,0.78,0.39])
+
+view: world.add_view(
+    embedding: (water: water,),
+    x_lim: [-4.25,4.25],
+    y_lim: [-1.45,2.2],
+    modes: (x: "extend", y: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.035,0.068,0.105,1]
+)
+bank: [-4,4]
+level: [-depth,-depth]
+view.add(x: bank_u, y: level_u, w: 6, color: [0.48,0.43,0.35,1], pickable: false)
+view.show()

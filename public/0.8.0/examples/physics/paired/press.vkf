@@ -1,0 +1,26 @@
+# Avalanche gate · 3D
+# Pull the blue gate sideways to release the suspended load.
+physics: .physics
+gate: [[-1.6,-0.16],[1.6,-0.16],[1.6,0.16],[-1.6,0.16]]
+beads: [0..59]
+positions: beads >> [0.52 * ($ % 5 - 2),0.53 * ($ // 5 % 4 - 1.5),0.54 * ($ // 20) + 0.52]
+world: physics.World(laws: [physics.gravity, physics.rigid_collisions])
+x_bounds: [-4,4]
+y_bounds: [-2,2]
+z_bounds: [-2.5,2.5]
+world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
+world.add(p: [0,0,0], v: [0,0,0], profile: gate, depth: 2.4, kinematic: 1, control: (kind: "grab",))
+world.add(p: positions_ip, v: [0,0,0], radius: 0.245, restitution: 0.6, restitution_threshold: 0.18, friction: 0.34, rolling: 0.018, control: (kind: "grab",))
+metal: (base: [0.05,0.18,0.46], accent: [0.17,0.74,0.9], frequency: 2)
+
+view: world.add_view(
+    camera: (pos: [5,-11,6], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 31.46),
+    embedding: (boundary: metal, s: 0.245, c: [1,0.58,0.15]),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false
+)
+view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
+view.show()

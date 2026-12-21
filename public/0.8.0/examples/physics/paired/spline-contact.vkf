@@ -1,0 +1,25 @@
+# Boulder chute · 3D
+# Drag the upper boulders or redirect one as it hits the deflector.
+physics: .physics
+shape: (axes: [0.55,0.42,0.39], roughness: 0.2, seed: 83)
+deflector: (axes: [1.32,1.1,0.82], roughness: 0.19, seed: 58)
+positions: [[-0.8,-0.2,1.6],[0.65,0.4,1.85],[0.14,-0.85,0.95]]
+world: physics.World(laws: [physics.gravity, physics.rigid_collisions])
+x_bounds: [-3,3]
+y_bounds: [-2,2]
+z_bounds: [-2.5,2.5]
+world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
+world.add(p: [0,0,-0.56], v: [0,0,0], dist: deflector, friction: 0.62, rolling: 0.08, kinematic: 1, control: (kind: "grab",))
+world.add(p: positions_ip, v: [0,0,0], dist: shape, friction: 0.5, static_friction: 0.64, rolling: 0.08, restitution_threshold: 0.2, restitution: 0.28, control: (kind: "grab",))
+
+view: world.add_view(
+    camera: (pos: [5,-10,5], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 30.16),
+    embedding: (boundary: (kind: "stone", species: "mixed", grain_scale: 0.28),),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false
+)
+view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
+view.show()

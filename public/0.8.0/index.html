@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vektor Flow 0.8.0 · Scientific programming</title>
+<meta name="description" content="Run and edit VKF examples, animate transitions between scientific views and typeset mathematics on 3D surfaces. Download Vektor Flow compilers for Linux, Windows and WebAssembly.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt="">Vektor Flow</a>
+<div class="links"><a href="#examples">Examples</a><a href="#motion">Transitions</a><a href="#latex">LaTeX</a><a href="#benchmarks">Benchmarks</a><a href="#docs">Docs</a></div>
+<a class="button" href="#downloads">Download <span>0.8.0</span> ↓</a></nav></header>
+<main>
+<section class="wrap" id="examples">
+<div class="intro">
+<div><p class="eyebrow">Scientific programming &nbsp; / &nbsp; VKF 0.8.0</p>
+<h1>Explore the model<span>.</span></h1></div>
+<p>Change an equation, rotate a volume or set a world in motion. Use the selector to explore <span id="example-total">the full gallery of</span> editable VKF programs.</p>
+</div>
+<div class="tabs" aria-label="Featured examples">
+<button data-file="plotting/twist.vkf">Twisted volume</button><button data-file="plotting/annulus.vkf">Closed surface</button>
+<button data-file="plotting/sliced.vkf">Implicit cut</button><button data-file="physics/pool.vkf">Water wheel</button><button data-file="physics/galaxy.vkf">Million-star disk</button>
+<button data-file="plotting/formula-cube.vkf">Typeset cube</button>
+</div>
+<div class="frame"><iframe title="Edit and run VKF examples" data-page="lab.html" allow="fullscreen"></iframe></div>
+<div class="caption"><span>Ctrl-drag to rotate 3D views. Scroll to zoom. Ctrl or ⌘ + Enter runs your edits.</span><a href="lab.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+</section>
+<section class="band" id="motion">
+<div class="wrap">
+<p class="eyebrow">01 &nbsp; / &nbsp; View interpolation</p>
+<h2>From one view to the next.</h2>
+<div class="prose"><p>Use <code>push</code> to save each view. A single <code>show</code> call connects the sequence. Set the duration in seconds and bind the two navigation controls by name.</p><pre><code>v.show(transition:"morph", duration:4,
+    previous_button:back, next_button:forward)</code></pre></div>
+<div class="tabs"><button data-motion="studio/">Mixed views</button><button data-motion="studio/?view=Translate">Geometry</button><button data-motion="studio/latex/?part=6&amp;study=graphs">Graphs</button><button data-motion="studio/latex/?part=6&amp;study=polygons">Polygons</button><button data-motion="studio/latex/?part=6&amp;study=fields">Fields</button></div>
+<div class="frame"><iframe title="Interpolated views and their VKF source" allow="fullscreen" data-page="studio/"></iframe></div>
+<div class="caption"><span>Use the arrows to change views. Drag the timeline to inspect an intermediate frame.</span><a href="studio/" target="_blank" rel="noopener">Open studio ↗</a></div>
+<p class="note">The studio opens with the VKF sequence in <b>Source</b>. <b>Plots</b> compares sampled geometry and projected pixel positions with the target path. A curve can move uniformly in world coordinates while its projection accelerates.</p>
+</div>
+</section>
+<section class="wrap" id="latex">
+<p class="eyebrow">02 &nbsp; / &nbsp; Mathematical typography</p>
+<h2>Put the maths in the scene.</h2>
+<div class="prose"><p>A formula can be a label at a data point, a report in a viewport or a texture on a curved surface. In the motion examples you can follow the same ink as the expression changes.</p>
+<pre><code>band: (kind: "latex", mapping: "cylinder",
+       text: '$e^{i\theta}=\cos\theta+i\sin\theta$')
+view.add(x: cos(a)_U, y: sin(a)_U,
+         z: z_v, texture: band)</code></pre></div>
+<div class="tabs"><button data-tex="studio/latex/?part=4">Integrals</button><button data-tex="studio/latex/?part=2">Factorisation</button><button data-tex="studio/latex/?part=7">Text waves</button><button data-tex="studio/latex/?part=5">Smoke</button><button data-tex="lab.html?example=plotting/article-report.vkf">Long article</button><button data-tex="lab.html?example=plotting/formula-cylinder.vkf">Cylinder</button><button data-tex="lab.html?example=plotting/formula-cube.vkf">Six faces</button></div>
+<div class="frame"><iframe title="Interactive mathematical typesetting examples" allow="fullscreen" data-page="studio/latex/?part=4"></iframe></div>
+<div class="caption"><span>Pause and scrub the transition, or open a surface and rotate it with Ctrl-drag.</span><a href="studio/latex/?part=4" target="_blank" rel="noopener">Open example ↗</a></div>
+<article class="lessons">
+<div><h3>Labels and reports</h3><p>Pass a string to <code>text</code> on a layer. Single dollar signs enclose inline mathematics. For a displayed derivation, use double dollar signs, an <code>array</code> and <code>\\</code> between rows. Write prose with <code>\text{…}</code>.</p>
+<p>The plucked-string article uses a transparent point to position a single block of text. Its anchor <code>[0.5,0.5]</code> places the centre of the block on that point. Zoom to read the derivation, then change the picking position in the explanation.</p></div>
+<div><h3>Flat and curved surfaces</h3><p>The cube supplies a formula to each pair of triangles. On the cylinder, <code>_U</code> closes the angular dimension, while <code>_v</code> leaves the height open. The texture follows the surface as the camera moves.</p>
+<p>Try replacing Euler’s identity with a longer expression. The band still occupies one revolution. Use the same camera angle before and after the edit to compare how much space each symbol gets.</p></div>
+<div><h3>Following the ink</h3><p>Factorisation moves typeset symbols between expressions. Trace ink colours samples by their starting position. Heat map shows where the motion is active. In Integrals, open the symbolic solver to inspect how VKF evaluates the bounds.</p>
+<p>Text waves samples colour along and across a label over time. Continuous sampling lets a gradient cross a letter. Glyph mean averages those values over each glyph so its fill remains uniform.</p></div>
+</article>
+<p class="note">The renderer supports mathematical notation and structured text. A full LaTeX document preamble, external packages and arbitrary macros are outside this example set. <a href="#typesetting">See the rendering timings ↓</a></p>
+</section>
+<section class="band" id="benchmarks"><div class="wrap">
+<p class="eyebrow">03 &nbsp; / &nbsp; Performance</p>
+<h2>Measure the same workload.</h2>
+<p class="lead">Each compiler was extracted from its download archive. The results include the SHA-256 of the archive and the compiler inside it.</p>
+<h3>Compiler startup and compilation</h3>
+<p>Median wall time in milliseconds over seven fresh processes after one warm-up. Timings include startup, reading VKF from standard input, compilation, writing JSON and process exit. The WASM command starts Node.js. The native hosts use Clang 19 with <code>-O1</code>. The browser build uses Emscripten with <code>-Os</code>. The Windows column comes from a Windows 11 VM on the Ubuntu host, so OS and virtualisation costs are included.</p>
+<div id="compile"></div>
+<h3>Numerical programs on Linux</h3>
+<p>Each row runs the same arithmetic in four languages. The two VKF columns show the WebAssembly programs emitted by the Linux and WASM compilers, both executed in Node.js. All three compilers produced identical module bytes for each of the four programs.</p>
+<div id="execution"></div>
+<p class="note">Median of nine calls after three warm-ups. Compilation and module setup are outside the timer. VKF includes the call and result conversion. The other implementations use local scalar variables for the small vectors and records. Every run checks the result against a reference value.</p>
+<h3 id="typesetting">LaTeX rendering</h3>
+<p>The first visit to a scene includes typesetting and texture setup. Reopening it can reuse cached glyphs and shaders. We show that first visit separately from the median of four repeats in the same browser session. Draw time ends when the renderer completes the frame with its labels. Total time also includes loading and compiling the VKF source.</p>
+<div id="tex"></div>
+<p id="machine" class="note"></p>
+<p><a href="benchmarks/results.json">Raw timing samples</a> &nbsp; · &nbsp; <a href="downloads/vkf-0.8.0-benchmarks.zip">Benchmark sources and instructions</a></p>
+</div></section>
+<section class="wrap" id="downloads"><p class="eyebrow">04 &nbsp; / &nbsp; Downloads</p>
+<h2>Vektor Flow 0.8.0</h2>
+<p class="lead">Choose a compiler host. All three builds share the same source revision, standard library and portable WebAssembly output target.</p>
+<div id="packages"></div>
+<div class="prose"><div><h3>Compile a program</h3><p>Extract an archive. From its directory, run the matching command in a terminal. On Windows, use Command Prompt. The CLI writes JSON with the typed program and WebAssembly module. Check <code>ok</code> for success.</p></div>
+<pre><code># Linux
+./vkf &lt; example.vkf
+# Windows
+vkf.exe &lt; example.vkf
+# WebAssembly with Node.js 22
+node vkf.mjs &lt; example.vkf</code></pre></div>
+<p>Plotting and interactive worlds use the browser runtime. A WebGPU-capable browser is required for live plots. Large simulations also depend on available GPU memory.</p>
+<p><a href="downloads/vkf-0.8.0-examples.zip">All example sources</a> &nbsp; · &nbsp; <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp; <a href="release.json">Release manifest</a></p>
+</section>
+</main>
+<footer id="docs"><div class="wrap"><h3>Documentation and earlier versions</h3>
+<p>The 0.7.5 documentation remains available for earlier projects. The examples above use the 0.8.0 compiler.</p>
+<p><a href="/preview/0.7.5/guide.html">Guide</a> &nbsp; · &nbsp; <a href="/preview/0.7.5/syntax.html">Syntax</a> &nbsp; · &nbsp; <a href="/preview/0.7.5/stdlib.html">Standard library</a> &nbsp; · &nbsp; <a href="/preview/0.7.5/reference.html">Reference</a> &nbsp; · &nbsp; <a href="/preview/0.7.5/">0.7.5 home</a></p></div></footer>
+<script type="module" src="site.mjs"></script>
+</body></html>

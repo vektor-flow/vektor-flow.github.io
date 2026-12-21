@@ -1,0 +1,9 @@
+:.math
+viewport: .ui.viewport
+x:[0..48]/6-4
+y:x
+r:sqrt(x_u^2+y_v^2)
+z:cos(3*r_uv)/(1+0.25*r_uv^2)
+viewport.add(x:x_u,y:y_v,z:z_uv,color:[0.25,0.67,0.86,1])
+viewport.push(axis_type: "open",grid_mode: "lines",x_label: '$x$',y_label: '$y$',z_label:"Height")
+viewport.show()

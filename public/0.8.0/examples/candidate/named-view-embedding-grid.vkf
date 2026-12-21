@@ -1,0 +1,11 @@
+:.math
+
+plot_view: .ui.viewport
+domain: [0..128] / 24
+response: sin(domain)
+names: [["Thin blue", "Thin orange"], ["Bold blue", "Bold orange"]]
+widths: [1, 4]
+colors: [[0.18, 0.65, 0.95, 1], [0.95, 0.49, 0.19, 1]]
+plot_view.add(x: domain_u, y: response_u, view_name: names_ij, w: widths_i, color: colors_jc)
+plot_view.push(axis_type: "open", grid_mode: "dots", labels: (x: '$x$', y: '$f(x)$'))
+plot_view.show(initial_view: "Bold blue")

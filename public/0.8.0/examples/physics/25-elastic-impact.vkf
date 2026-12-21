@@ -1,0 +1,44 @@
+# Elastic impact · 2D
+# Change the masses to compare the outgoing speeds. The walls return both bodies.
+physics: .physics
+radius: 0.23
+positions: [[-2.8,0.0],[0.46,0.0]]
+velocity: [[2,0],[0,0]]
+masses: [1,2]
+
+world: physics.World(laws: [physics.rigid_collisions])
+x_bounds: [-3.5,3.5]
+y_bounds: [-1,1]
+world.add_boundary(x: x_bounds, y: y_bounds)
+world.add(p: positions_ip, v: velocity_ip, mass: masses_i, radius: radius, control: (kind: "grab",))
+
+track: world.add_view(
+    embedding: (s: radius, c: [1,0.65,0.19,1]),
+    view_name: "Track",
+    modes: (x: "extend", y: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+impact: world.add_view(
+    view_name: "Impact",
+    embedding: (s: radius, c: [0.14,0.65,1,1]),
+    x_lim: [-1.6,1.6],
+    y_lim: [-1,1],
+    modes: (x: "extend", y: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+
+level: [y_bounds.0,y_bounds.0]
+track.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
+
+viewport: .ui.viewport
+viewport.push(track)
+viewport.push(impact)
+viewport.show()

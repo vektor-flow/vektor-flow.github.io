@@ -1,0 +1,12 @@
+:.math
+viewport: .ui.viewport
+t:[0..40]/40*2*pi
+i:[1..20]
+x:cos(t_t+0.3*i_i)
+y:sin(t_t+0.3*i_i)
+z:0*x_ti
+q:[0..99]/100*2*pi
+viewport.add(x:x_ti,y:y_ti,z:z_ti,s:8,t:t,color:[0.12,0.47,0.71,1])
+viewport.add(x:cos(q)_U,y:sin(q)_U,w:2,color:[0.5,0.5,0.5,1])
+viewport.push()
+viewport.show()

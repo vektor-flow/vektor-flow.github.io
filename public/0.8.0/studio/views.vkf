@@ -1,0 +1,173 @@
+:.math
+v: .ui.viewport
+u: [0..160] / 160 * 2 * pi
+blue: [0.18, 0.73, 1, 1]
+gold: [1, 0.62, 0.23, 1]
+mint: [0.19, 0.85, 0.65, 1]
+
+# 01–04 · Move one triangle, change one corner, then round the square
+triangleX: [-1,1,0]
+triangleY: [-1,-1,1]
+v.add(x:(triangleX-1.5)_U, y:triangleY_U, color:gold, w:4)
+v.push(view_name:"Translate", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"A",))
+v.add(x:triangleX_U, y:triangleY_U, color:gold, w:4)
+v.push(view_name:"Triangle", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"A",))
+squareX: [-1,1,1,-1]
+squareY: [-1,-1,1,1]
+v.add(x:squareX_U, y:squareY_U, color:mint, w:4)
+v.push(view_name:"Square", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"B",))
+# Circumcircle through all four vertices, starting at (-1,-1)
+loopAngle: [0..159] / 160 * 2 * pi
+thetaRound: loopAngle-3*pi/4
+v.add(x:(sqrt(2)*cos(thetaRound))_U, y:(sqrt(2)*sin(thetaRound))_U, color:blue, w:4)
+v.push(view_name:"Circle", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"O",))
+
+# 05–06 · Independent planar motion and an open counter
+v.add(x:(0.36*triangleX-2)_U, y:(0.36*triangleY-1)_U, color:gold, w:5)
+v.add(x:(0.36*cos(loopAngle)+2)_U, y:(0.36*sin(loopAngle)+1)_U, color:mint, w:5)
+v.push(view_name:"Motion", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"O",))
+v.add(x:(0.36*triangleX+1)_U, y:(0.36*triangleY-1)_U, color:gold, w:5)
+v.add(x:(0.36*cos(loopAngle)-1)_U, y:(0.36*sin(loopAngle)+1)_U, color:mint, w:5)
+v.push(view_name:"Counter", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$\bullet$$',))
+
+# 07–08 · Same ink and shapes, different order
+leftX: 0.45*squareX-1.6
+rightX: 0.45*squareX+1.6
+rowY: 0.45*squareY
+v.add(x:leftX_U, y:rowY_U, color:gold, w:3)
+v.add(x:rightX_U, y:rowY_U, color:mint, w:3)
+v.push(view_name:"EAST", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"EAST",))
+v.add(x:rightX_U, y:rowY_U, color:gold, w:3)
+v.add(x:leftX_U, y:rowY_U, color:mint, w:3)
+v.push(view_name:"SEAT", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:"SEAT",))
+
+# 09–10 · A first equation
+centerMark: [-0.08,0.08]
+baseLine: [-0.65,-0.65]
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$x+1=2$$')
+v.push(view_name:"Equation", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Solve for x",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$x=1$$')
+v.push(view_name:"Answer", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Solve for x",))
+
+# 11 · Three phase signals
+v.add(x:u_u, y:sin(2*u)_u, color:blue, w:2, text:"Phase A")
+v.add(x:u_u, y:sin(2*u+2*pi/3)_u, color:gold, w:2)
+v.add(x:u_u, y:sin(2*u+4*pi/3)_u, color:mint, w:2)
+v.push(view_name:"Three phase", x_label:"Time", y_label:"Signal",
+    titles:(view:'Phase offset $$2\pi/3$$',))
+
+# 12 · Closed planar curve
+v.add(x:sin(3*loopAngle)_U, y:cos(2*loopAngle)_U, color:mint, w:2, text:"Start")
+v.push(view_name:"Lissajous",
+    titles:(view:'Frequency ratio $$3:2$$',))
+
+# 13 · Five petals
+roseAngle: loopAngle/2
+petal: cos(5*roseAngle)
+v.add(x:(petal*cos(roseAngle))_U, y:(petal*sin(roseAngle))_U, color:mint, w:2, text:"First petal")
+v.push(view_name:"Five petals",
+    titles:(view:'Polar rose $$r=\cos(5u)$$',))
+
+# 14 · Harmonics
+h: sin(u)+sin(3*u)/3+sin(5*u)/5
+v.add(x:u_u, y:h_u, color:blue, w:2, text:"Sum")
+v.add(x:u_u, y:sin(u)_u, color:gold, w:2)
+v.push(view_name:"Harmonics", x_label:"Time", y_label:"Signal",
+    titles:(view:'Odd harmonics $$\sin u+\frac{\sin 3u}{3}+\frac{\sin 5u}{5}$$',))
+
+# 15–16 · TextWave in reading order
+mark: [-2.7,-2.5]
+row: [0.0,0.0]
+v.add(x:mark_u, y:(row+(1.15))_u, color:blue, w:4, text:'$$\bullet$$')
+v.add(x:mark_u, y:(row+(0.4))_u, color:gold, w:4, text:'$$\bullet$$')
+v.add(x:mark_u, y:(row+(-0.65))_u, color:mint, w:4, text:'$$\bullet$$')
+v.push(view_name:"Text wave", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:'$$x(t)=(1-t)x_0+t x_1$$',))
+v.add(x:mark_u, y:(row+(1.15))_u, color:blue, w:4, text:'$$\bullet$$  Translate   $$x(t)=x_0+vt$$')
+v.add(x:mark_u, y:(row+(0.4))_u, color:gold, w:4, text:'$$\bullet$$  Divide   $$A_1+A_2=A$$')
+v.add(x:mark_u, y:(row+(-0.65))_u, color:mint, w:4, text:'$$\bullet$$  Rejoin   $$V_1+V_2=V$$')
+v.push(view_name:"Revealed", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:'$$x(t)=(1-t)x_0+t x_1$$',))
+# 17–19 · Completing the square
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$ax^2+bx+c=0$$')
+v.push(view_name:"Quadratic", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:'Quadratic equation',))
+v.add(x:centerMark_u, y:baseLine_u, color:gold, w:4, text:'$$(x+\frac{b}{2a})^2=\frac{b^2-4ac}{4a^2}$$')
+v.push(view_name:"Complete square", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:'Complete the square',))
+v.add(x:centerMark_u, y:baseLine_u, color:mint, w:4, text:'$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$')
+v.push(view_name:"Roots", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:'Two roots',))
+
+# 20–22 · Two half disks, then two equal-area disks, then a reunion
+arc: [0..32]*pi/32
+strip: [-1,1]
+halfX: sin(arc/2)
+halfY: cos(arc/2)
+diskX: 1.5-cos(arc)/sqrt(2)
+diskY: sin(arc)/sqrt(2)
+v.add(x:(-1*halfX)_u, y:halfY_u*strip_v, z:(0*halfY)_u*strip_v, color:mint)
+v.add(x:(1*halfX)_u, y:halfY_u*strip_v, z:(0*halfY)_u*strip_v, color:mint)
+v.push(view_name:"Area", x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$A=\pi r^2=2\pi(r/\sqrt{2})^2$$',))
+v.add(x:(-1*diskX)_u, y:diskY_u*strip_v, z:(0*diskY)_u*strip_v, color:mint)
+v.add(x:(1*diskX)_u, y:diskY_u*strip_v, z:(0*diskY)_u*strip_v, color:mint)
+v.push(view_name:"Area split", x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$A=\pi r^2=2\pi(r/\sqrt{2})^2$$',))
+v.add(x:(-1*halfX)_u, y:halfY_u*strip_v, z:(0*halfY)_u*strip_v, color:mint)
+v.add(x:(1*halfX)_u, y:halfY_u*strip_v, z:(0*halfY)_u*strip_v, color:mint)
+v.push(view_name:"Area merge", x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$A=\pi r^2=2\pi(r/\sqrt{2})^2$$',))
+
+# Geometry · changing eccentricity and winding
+v.add(x:(1.8*cos(thetaRound))_U, y:(0.7*sin(thetaRound))_U, color:blue, w:4)
+v.push(view_name:"Ellipse", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$x=a\cos t,\quad y=b\sin t$$',))
+v.add(x:(1.5*cos(thetaRound))_U, y:(1.5*sin(thetaRound))_U, color:gold, w:4)
+v.push(view_name:"Unit shape", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$x^2+y^2=r^2$$',))
+lobes: 1.4+0.4*cos(5*thetaRound)
+v.add(x:(lobes*cos(thetaRound))_U, y:(lobes*sin(thetaRound))_U, color:mint, w:4)
+v.push(view_name:"Five lobes", show_axes:false, x_lim:[-3,3], y_lim:[-3,3], titles:(view:'$$r=1.4+0.4\cos(5t)$$',))
+
+# LaTeX · distributivity, factoring, calculus and fractions
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$a(b+c+d)$$')
+v.push(view_name:"Product", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Distribute",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$ab+ac+ad$$')
+v.push(view_name:"Sum", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Distribute",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$x^2-y^2$$')
+v.push(view_name:"Difference", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Factor",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$(x-y)(x+y)$$')
+v.push(view_name:"Factors", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Factor",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$(x+3)^2$$')
+v.push(view_name:"Binomial", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Expand",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$x^2+6x+9$$')
+v.push(view_name:"Expanded", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Expand",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$\frac{d}{dx}x^n$$')
+v.push(view_name:"Power rule", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Differentiate",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$nx^{n-1}$$')
+v.push(view_name:"Derivative", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Differentiate",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$\int_0^1 x^2\,dx$$')
+v.push(view_name:"Integral", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Integrate",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$\left[\frac{x^3}{3}\right]_0^1$$')
+v.push(view_name:"Primitive", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Integrate",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$\frac{1}{3}$$')
+v.push(view_name:"Value", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Integrate",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$\frac{1}{a}+\frac{1}{b}$$')
+v.push(view_name:"Fractions", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Add fractions",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$\frac{a+b}{ab}$$')
+v.push(view_name:"Common denominator", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Add fractions",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$a^2+b^2=c^2$$')
+v.push(view_name:"Squares", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Pythagoras",))
+v.add(x:centerMark_u, y:baseLine_u, color:blue, w:4, text:'$$c=\sqrt{a^2+b^2}$$')
+v.push(view_name:"Hypotenuse", show_axes:false, x_lim:[-3,3], y_lim:[-2,2], titles:(view:"Pythagoras",))
+graphX: (u-pi)*0.75
+v.add(x:graphX_u, y:(0.75*graphX)_u, color:mint, w:3)
+v.push(view_name:"Line", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=0.75x$$',))
+v.add(x:graphX_u, y:(0.4*graphX*graphX)_u, color:mint, w:3)
+v.push(view_name:"Parabola", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=0.4x^2$$',))
+v.add(x:graphX_u, y:(0.18*graphX*graphX*graphX)_u, color:mint, w:3)
+v.push(view_name:"Cubic", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=0.18x^3$$',))
+v.add(x:graphX_u, y:(sin(graphX))_u, color:mint, w:3)
+v.push(view_name:"Sine", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=\sin x$$',))
+v.add(x:graphX_u, y:(cos(graphX))_u, color:mint, w:3)
+v.push(view_name:"Cosine", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=\cos x$$',))
+v.add(x:graphX_u, y:(cos(2*graphX))_u, color:mint, w:3)
+v.push(view_name:"Double frequency", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=\cos(2x)$$',))
+v.add(x:graphX_u, y:(cos(2*graphX)*exp(-graphX*graphX))_u, color:mint, w:3)
+v.push(view_name:"Envelope", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=e^{-x^2}\cos(2x)$$',))
+v.add(x:graphX_u, y:(exp(-graphX*graphX))_u, color:mint, w:3)
+v.push(view_name:"Gaussian", x_lim:[-2.5,2.5], y_lim:[-2.5,2.5], titles:(view:'$$y=e^{-x^2}$$',))
+back: "previous-view"
+forward: "next-view"
+v.show(transition:"morph", duration:4, previous_button:back, next_button:forward)

@@ -1,0 +1,12 @@
+:.math
+view: .ui.viewport
+x: [0..600] / 100
+view.add(x: x_u, y: sin(x)_u, w: 2, color: "steelblue")
+view.push(view_name: "mirror", x_mode: "mirror", x_lim: [0, 2], axis_type: "box", x_label: '$x$', y_label: '$\sin x$')
+view.add(x: x_u, y: sin(x)_u, w: 2, color: "seagreen")
+view.push(view_name: "repeat", x_mode: "repeat", x_lim: [0, 2], axis_type: "box", x_label: '$x$', y_label: '$\sin x$')
+view.add(x: x_u, y: sin(x)_u, w: 2, color: "crimson")
+view.push(view_name: "clamp", x_mode: "clamp", x_lim: [0, 2], axis_type: "box", x_label: '$x$', y_label: '$\sin x$')
+view.add(x: x_u, y: sin(x)_u, w: 2, color: "purple")
+view.push(view_name: "discard", x_mode: "discard", x_lim: [0, 2], axis_type: "box", x_label: '$x$', y_label: '$\sin x$')
+view.show(initial_view: "mirror")

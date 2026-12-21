@@ -1,0 +1,16 @@
+:.math
+
+# Sweep the divergence angle through the golden angle.
+t: [0..12] / 3
+i: [1..320]
+a: (pi * (3 - sqrt(5)) + 0.004 * (t_t - 2)) * i_i
+r: sqrt(i / 320)
+x: cos(a_ti) * r_i
+y: sin(a_ti) * r_i
+
+view: .ui.viewport
+view.add(t: t, x: x_ti, y: y_ti, c: r_i, s: 7)
+view.push(axis_type: "box", t_mode: "mirror", c_map: "inferno",
+    lims: (x: [-1.05,1.05], y: [-1.05,1.05], c: [0,1]),
+    labels: (x: '$x$', y: '$y$', c: "Radius"), colorbar_position: "right")
+view.show()

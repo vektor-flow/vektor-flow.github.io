@@ -1,0 +1,7 @@
+sym: .symbolic
+x: sym.R
+y: sym.R
+t: sym.R
+:.math
+view: .ui.viewport
+view.plot(x ^ 2 + y ^ 2 = 1 + cos(pi * t) / 4)

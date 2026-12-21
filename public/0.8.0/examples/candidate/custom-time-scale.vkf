@@ -1,0 +1,10 @@
+:.math
+bend(t: num): 1 - t * t
+view: .ui.viewport
+t: [1, 2, 4]
+u: [0..40] / 40
+x: 0 * t_t + u_u
+y: sin(t_t + 2 * pi * u_u)
+view.add(x: x_tu, y: y_tu, t: t, w: 2)
+view.push(t_lim: [1, 4], t_scale: bend, t_mode: "mirror", axis_type: "box", x_lim: [0, 1], y_lim: [-1.25, 1.25])
+view.show()

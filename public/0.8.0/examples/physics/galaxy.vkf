@@ -1,0 +1,22 @@
+# A million equal-mass stars. Right-drag to zoom. Ctrl-drag to rotate.
+# The static Plummer halo is centered on the initial disk.
+physics: .physics
+disk: (count: 1000000, radius: 5, height: 0.22, seed: 725, disk_mu: 12, mu: 0.6, softening: 0.32, halo_mu: 22, halo_scale: 4.5, grid: 32, refine_above: 64, pair_range: 0.003, pair_softening: 0.0012)
+world: physics.World(laws: [physics.self_gravity])
+world.add(p: [0,0,0], fields: disk)
+density: (low: [0.27,0.52,1], mid: [0.28,0.96,0.92], high: [1,0.69,0.27])
+
+view: world.add_view(
+    camera: (pos: [4,-8,10], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 43),
+    embedding: (density: density,),
+    x_lim: [-5,5],
+    y_lim: [-5,5],
+    z_lim: [-5,5],
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    show_axes: false,
+    grid_mode: "none",
+    show_coordinates: false,
+    background_color: [0.006,0.01,0.027,1]
+)
+view.show()

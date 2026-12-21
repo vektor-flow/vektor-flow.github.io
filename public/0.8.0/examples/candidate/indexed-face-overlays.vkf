@@ -1,0 +1,12 @@
+plot_view: .ui.viewport
+corners: [[-1.0, -1.0, 0.0], [1.0, -1.0, 0.0], [-1.0, 1.0, 0.0], [1.0, 1.0, 0.6]]
+triangles: [[0, 1, 2], [2, 1, 3]]
+plot_view.add(
+    p: corners_up,
+    faces: triangles_fm,
+    color: [0.18, 0.65, 0.95, 1],
+    show_edges: true,
+    show_vertices: true
+)
+plot_view.push(camera: (pos: [3, -4, 5], target: [0, 0, 0]), labels: (x: '$x$', y: '$y$', z: '$z$'))
+plot_view.show()

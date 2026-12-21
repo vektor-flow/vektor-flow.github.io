@@ -1,0 +1,19 @@
+:.math
+
+# Sample a travelling radial wave on a square lattice.
+t: [0..12] / 3
+i: [0..840]
+u: (i % 29) / 3.5 - 4
+v: (i // 29) / 3.5 - 4
+r: sqrt(u^2 + v^2)
+x: 0 * t_t + u_i
+y: 0 * t_t + v_i
+z: cos(pi * t_t / 2 - 3 * r_i) / (1 + 0.12 * r_i^2)
+
+view: .ui.viewport
+view.add(x: x_ti, y: y_ti, z: z_ti, t: t, c: z_ti, s: 5)
+view.push(axis_type: "box", t_mode: "repeat", c_map: "coolwarm",
+    lims: (x: [-4.25,4.25], y: [-4.25,4.25], z: [-1,1], c: [-1,1]), colorbar_position: "right",
+    labels: (x: '$x$', y: '$y$', z: '$z$', c: "Displacement"),
+    camera: (pos: [8,-12,8], target: [0,0,0]))
+view.show()

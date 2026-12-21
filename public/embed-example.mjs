@@ -6,7 +6,7 @@ const output = document.querySelector('#result');
 const status = document.querySelector('#status');
 const sourceView = document.querySelector('#source');
 try {
-  const response = await fetch('./current-compiler-release.json');
+  const response = await fetch('./legacy-0.7.2-compiler-release.json');
   if (!response.ok) throw new Error('The compiler manifest could not be loaded');
   const release = await response.json();
   if (release.release_version !== '0.7.2' || release.status !== 'verified-examples') throw new Error('The expected 0.7.2 preview is unavailable');

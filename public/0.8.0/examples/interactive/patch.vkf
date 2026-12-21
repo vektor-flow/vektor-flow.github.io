@@ -1,0 +1,6 @@
+sym: .symbolic
+x: sym.R
+y: sym.R
+:.math
+view: .ui.viewport
+view.plot(z: cos(2 * x) * sin(2 * y) / 2, -1 < x <= 1, -1 <= y < 1, c: exp(-x^2 - y^2))

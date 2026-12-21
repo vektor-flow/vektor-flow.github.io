@@ -1,0 +1,9 @@
+:.math
+viewport: .ui.viewport
+x:[0..40]/5-4
+y:x
+r:sqrt(x_u^2+y_v^2)
+z:cos(2*r_uv)
+viewport.add(x:x_u,y:y_v,z:z_uv,color:[0.2,0.6,0.9,1],transparency:0.5,reflectivity:0.3,roughness:0.2)
+viewport.push()
+viewport.show()

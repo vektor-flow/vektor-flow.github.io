@@ -1,0 +1,18 @@
+v: .ui.viewport
+point: [0,0]
+ink: [1,1,1,1]
+
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\mathrm{FLOW}$$')
+v.push(view_name:"Text 1", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\mathrm{FORM}$$')
+v.push(view_name:"Text 2", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\mathrm{FIELD}$$')
+v.push(view_name:"Text 3", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\mathrm{VECTOR}$$')
+v.push(view_name:"Text 4", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\mathrm{VEKTOR\ FLOW}$$')
+v.push(view_name:"Text 5", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+
+back: "prev"
+forward: "next"
+v.show(transition:"morph", duration:2.3, previous_button:back, next_button:forward)

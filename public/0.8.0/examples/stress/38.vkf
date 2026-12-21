@@ -1,0 +1,27 @@
+:.math
+
+# Pause the 4x slow-motion playback to compare the two projectiles at the same instant.
+t: [0..115] / 25
+seconds: t / 4
+g: 9.81
+drag: 0.8
+vx: 6
+vy: 4
+height: 2
+
+vacuum_x(time: num): vx * time
+vacuum_y(time: num): height + vy * time - g * time ^ 2 / 2
+decay(time: num): (1 - exp(-drag * time)) / drag
+drag_x(time: num): vx * decay(time)
+drag_y(time: num): height + (vy + g / drag) * decay(time) - g * time / drag
+
+fraction: [0..40] / 40
+path_time: seconds_t * fraction_u
+
+viewport: .ui.viewport
+plot_view: viewport.add_panel(pos: [0, 0], size: [1, 1], toolbar: "bottom")
+plot_view.add(x: vacuum_x(path_time_tu), y: vacuum_y(path_time_tu), t: t, w: 3, color: "dodgerblue")
+plot_view.add(x: drag_x(path_time_tu), y: drag_y(path_time_tu), t: t, w: 3, color: "darkorange")
+plot_view.push(title: "Air drag (orange)", x_lim: [-0.3, 7.3], y_lim: [-1.4, 3.2],
+    x_label: "Distance (m)", y_label: "Height (m)", axis_type: "box", grid_mode: "lines", t_mode: "clamp")
+viewport.show()

@@ -1,0 +1,7 @@
+:.math
+viewport: .ui.viewport
+x:[0..300]/300*0.000000004
+y:0.000000001*sin(2000000000*x)
+viewport.add(x:x_u,y:y_u,w:2)
+viewport.push(axis_type: "open",grid_mode: "none",x_label:"time (s)",y_label:"amplitude (m)")
+viewport.show()

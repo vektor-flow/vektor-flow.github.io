@@ -1,0 +1,19 @@
+:.math
+brick(c: [num:3], seed: num=47, variation: num=0.15):
+    obj: .ui.object
+    x: [-0.145,0.145]
+    y: [-0.070,0.070]
+    z: [-0.035,0.035]
+    key: seed % 1013
+    factor: 1 + variation * (((key*key % 1013)*key % 1013) / 506 - 1)
+    obj.add(show_shadows: true, x: x_u, y: y_v, z: z_w, c: (factor * c_c)_ic, texture: masonry, roughness: 0.85)
+    obj
+
+positions: [[0,0,0],[0.3,0,0],[0.6,0,0]]
+masonry: (kind: "brick", joint: 0.01)
+colors: [[0.68,0.3,0.19],[0.84,0.55,0.27],[0.68,0.3,0.19]]
+camera: (pos: [0.7,-1.7,0.55], target: [0.3,0,0], up: [0,0,1])
+view: .ui.viewport
+view.add_object(brick, p: positions_ip, c: colors_ic, seed: [47,48,49])
+view.push(camera: (pos: camera.pos, target: camera.target, up: camera.up, projection: "perspective", fov: 36), axis_type: "box", show_axes: false, show_coordinates: false)
+view.show()

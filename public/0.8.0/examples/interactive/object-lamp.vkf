@@ -1,0 +1,13 @@
+lamp(c: [num:3], radius: num=10):
+    obj: .ui.object
+    center: [0,0,0]
+    obj.add(p: center, s: radius, color: c, emissivity: 1, show_glare: true)
+    obj
+
+colors: [[1,0.3,0.1],[0.3,0.6,1],[1,0.3,0.1]]
+positions: [[0,0,1],[1,0,1]]
+time: [0,1,2]
+view: .ui.viewport
+view.add_object(lamp, p: positions_ip, c: colors_tc, t: time)
+view.push(t_mode: "repeat")
+view.show()

@@ -1,0 +1,6 @@
+sym: .symbolic
+u: sym.R
+t: sym.R
+:.math
+view: .ui.viewport
+view.plot(p: [u, sin(u - pi * t)], w: 0.1 + 0.075 * cos(2 * u + pi * t), w_unit: "world")

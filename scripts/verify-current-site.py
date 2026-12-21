@@ -27,7 +27,7 @@ game=json.loads((root/'previews/math-life/SOURCE.json').read_text())
 for name,digest in {**game['sourceFiles'],**game['dependencies']}.items():
  assert hashlib.sha256((root/name).read_bytes()).hexdigest()==digest,name
 
-release=json.loads((root/'current-compiler-release.json').read_text());assert release['release_version']=='0.7.2'
+release=json.loads((root/'legacy-0.7.2-compiler-release.json').read_text());assert release['release_version']=='0.7.2'
 expected={'compiler.mjs':'42764129b194a05c08300cf0c464cab0e1e3bb449b8d297021fe164b828dc8b4','compiler.wasm':'2455d249026f0c9d1250920c52640a421e4d99746665ddbeb176102c2a1b07b5','compiler.data':'4eb831acbca4482cfce252d5a846c6de83bd322fd1c5b9b2a7206fbbff0ca995'}
 for name,digest in expected.items():assert hashlib.sha256((root/'playground/canonical'/name).read_bytes()).hexdigest()==digest,name
 preview=root/'preview/0.7.5'
@@ -87,7 +87,7 @@ if preview.exists():
 for p in root.rglob('*'):
  if not p.is_file():continue
  rel=str(p.relative_to(root))
- if rel.startswith('preview/0.7.5/'):continue
+ if rel.startswith(('preview/0.7.5/','0.8.0/')):continue
  assert not rel.startswith(('runtimes/','previews/0.','releases/','generated/','reference/','downloads/current/','playground/artifacts/')),rel
  if p.suffix=='.wasm':assert rel in {'playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
  if p.suffix=='.html':
@@ -107,6 +107,9 @@ for p in root.rglob('*.html'):
   assert dest.is_relative_to(root.resolve()),(p,href)
   if dest.is_dir():dest/= 'index.html'
   assert dest.is_file(),(str(p.relative_to(root)),href)
+if (root/'0.8.0').is_dir():
+ import runpy
+ runpy.run_path(str(Path(__file__).with_name('verify-release.py')),run_name='__main__')
 # User-authorized main-address preview routing. Keep all binary/retirement guards above.
 import importlib.util,sys
 sys.dont_write_bytecode=True
@@ -114,7 +117,7 @@ spec=importlib.util.spec_from_file_location('latest_preview',Path(__file__).with
 routing=importlib.util.module_from_spec(spec);spec.loader.exec_module(routing)
 for path,content in routing.generated().items():
  assert path.read_text()==content,'Run update-latest-preview.py: '+str(path)
- assert '/preview/' in content
+ assert '/preview/' in content or '/0.8.0/' in content
 assert 'noindex' in (root/'404.html').read_text()
 print('PASS historical compiler bytes, asset retirement, latest-preview entry routing and local page dependencies')
 

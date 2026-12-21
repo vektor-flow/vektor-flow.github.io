@@ -1,0 +1,11 @@
+:.math
+
+view: .ui.viewport
+u: 1 + [0..120] / 12
+phase: [0, 2, 4]
+signal: sin(u_u + phase_i)
+colors: [[0.18, 0.65, 0.95, 1], [0.92, 0.43, 0.22, 1], [0.3, 0.8, 0.5, 1]]
+names: ["Lead", "Middle", "Lag"]
+view.add(x: u_u, y: signal_ui, c: colors_ic, legend: names_i, w: 2)
+view.push(tick_side: "both", tick_length: 4, edge_ticks: true, lims: (x: [1, 11], y: [-1.1, 1.1]), scales: (x: "log", y: "symlog"), axis_type: "open", grid_mode: "lines", legend_position: "top", labels: (x: '$u$', y: '$y$'))
+view.show()

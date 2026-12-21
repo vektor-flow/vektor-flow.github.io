@@ -1,0 +1,27 @@
+# A double well. Pull a bead across the central ridge and release it.
+physics: .physics
+well(body: (p: [num:2], v: [num:2]), dt: num):
+    x: body.p.0
+    force: [x * (4 - x * x),-6 * body.p.1]
+    @: (v: (body.v + force * dt) / (1 + 0.26 * dt),)
+
+world: physics.World(laws: [well, physics.rigid_collisions])
+x_bounds: [-4,4]
+y_bounds: [-2.5,2.5]
+world.add_boundary(x: x_bounds, y: y_bounds)
+row: [0..23]
+centers: row >> [0.39 * ($ % 8 - 3.5),0.38 * ($ // 8 - 1)]
+world.add(p: centers_ip, v: [0,0], radius: 0.165, restitution: 0.76, friction: 0.24, control: (kind: "grab",))
+
+view: world.add_view(
+    embedding: (s: 0.165, c: [0.99,0.68,0.17]),
+    modes: (x: "extend", y: "extend"),
+    axis_type: "open",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.018,0.034,0.065,1]
+)
+level: [y_bounds.0,y_bounds.0]
+view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
+view.show()

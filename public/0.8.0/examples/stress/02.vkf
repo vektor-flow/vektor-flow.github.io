@@ -1,0 +1,13 @@
+math: .math
+x: [0..480] / 40
+phase: [0, 2.094395102393195, 4.188790204786391]
+y: math.sin(x_u + phase_i)
+colors: [
+    [0.18, 0.65, 0.95, 1],
+    [0.92, 0.43, 0.22, 1],
+    [0.33, 0.77, 0.46, 1]
+]
+view: .ui.viewport
+view.add(x: x_u, y: y_ui, c: colors_ic)
+view.push(axis_type: "open", grid_mode: "dots", x_label: "Time", y_label: "Signal")
+view.show()

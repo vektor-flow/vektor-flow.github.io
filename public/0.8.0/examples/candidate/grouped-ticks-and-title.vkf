@@ -1,0 +1,17 @@
+:.math
+
+plot_view: .ui.viewport
+domain: ([0..128] - 64) / 16
+response: sin(domain)
+ranges: (x: [-4, 4], y: [-2, 2])
+plot_view.add(x: domain_u, y: response_u, w: 2, color: [0.18, 0.65, 0.95, 1])
+plot_view.push(
+    axis_type: "open",
+    grid_mode: "lines",
+    limits: ranges,
+    labels: (x: '$x$', y: '$f(x)$'),
+    ticks: (x: [-3, 0, 3], y: [-1, 0, 1]),
+    tick_labels: (x: ['$-3$', '$0$', '$3$'], y: ['$-1$', '$0$', '$1$']),
+    titles: (view: "Sine with explicit ticks",)
+)
+plot_view.show()

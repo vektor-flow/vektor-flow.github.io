@@ -1,0 +1,13 @@
+:.math
+
+plot_view: .ui.viewport
+domain: [0..128] / 32
+phase: [0, 1]
+profiles: sin(domain_u + phase_i)
+names: ["Phase zero", "Phase one"]
+titles: ["Unshifted sine", "Sine shifted by one radian"]
+plot_view.add(x: domain_u, y: profiles_ui, view_name: names_i, view_title: titles_i)
+reference: domain * 0
+plot_view.add(x: domain_u, y: reference_u, view_name: "Phase one", color: [0.85, 0.6, 0.2, 1])
+plot_view.push(axis_type: "open", grid_mode: "dots", labels: (x: '$x$', y: '$f(x)$'))
+plot_view.show(views: ["Phase one", "Phase zero"], initial_view: "Phase zero", show_selector: true, window_title: "Comparing phase shifts")

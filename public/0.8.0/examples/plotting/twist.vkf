@@ -1,0 +1,18 @@
+:.math
+
+# Rotate each rectangular cross section along the height.
+u: [0..8] / 4 - 1
+v: [0..4] / 4 - 0.5
+w: [0..40] / 10 - 2
+a: pi * w / 4
+x: u_u * cos(a_w) - v_v * sin(a_w)
+y: u_u * sin(a_w) + v_v * cos(a_w)
+
+view: .ui.viewport
+view.add(x: x_uwv, y: y_uwv, z: w_w, c: w_w)
+# Trace the outer edge along the twisted height.
+view.add(x: (cos(a) - 0.5*sin(a))_u, y: (sin(a) + 0.5*cos(a))_u, z: w_u, w: 3, color: [1,0.82,0.43,1])
+view.push(show_axes: false, modes: (x: "extend", y: "extend", z: "extend"), lims: (x: [-1.25,1.25], y: [-1.25,1.25], z: [-2,2]), c_map: "magma", c_lim: [-2,2],
+    labels: (c: "Height",), colorbar_position: "right",
+    camera: (pos: [5,-8,4], target: [0,0,0]))
+view.show()

@@ -1,0 +1,63 @@
+:.math
+v: .ui.viewport
+s: [0..32]/32
+h: [-2..4]/4
+time: [0..40]/10
+q: time/4
+paper: [0.94,0.97,1,1]
+mint: [0.18,1,0.79,1]
+blue: [0.27,0.63,1,1]
+gold: [1,0.71,0.26,1]
+rose: [1,0.38,0.59,1]
+places: [[0.0,0.0,0.0],[1.75,0.0,-1.75]]
+
+# A soft front travelling along three fixed baselines.
+lines: ['Start with  $f(x)=x^3-3x$', 'Take the derivative  $f^{\prime}(x)=3x^2-3$', 'The slope vanishes at  $x=\pm 1$']
+delay: [0,0.24,0.48]
+phase: (q_t-delay_i-0.40*s_j)/0.12
+gate: (1+abs(phase_tij)-abs(phase_tij-1))/2
+alpha: 0.5-0.5*cos(pi*gate_tij)
+crest: 4*alpha_tij*(1-alpha_tij)
+light: paper_c*(1-crest_tij)+mint_c*crest_tij
+v.add(p:places_pi, text:lines_i, text_along:s_j, c:light_ctij, alpha:alpha_tij, t:time)
+v.push(view_name:"Reveal")
+
+# A moving colour band with a constant coverage mask.
+spectrum: ['One turn around the unit circle', '$$e^{i\theta}=\cos\theta+i\sin\theta$$', 'At half a turn  $e^{i\pi}+1=0$']
+band: 0.5+0.5*cos(2*pi*(s_u-q_t))
+tint: blue_c*(1-band_ut)+gold_c*band_ut
+v.add(p:places_pi, text:spectrum_i, text_along:s_u, c:tint_cut, t:time)
+v.push(view_name:"Spectrum")
+
+# A diagonal wave in baseline coordinates. Heights are in em.
+motion: ['The integral adds up the area', '$$\int_0^1 x^2\,dx=\frac{1}{3}$$', 'Double the height and get  $\frac{2}{3}$']
+ripple: 0.5+0.5*sin(2*pi*(1.4*s_j+0.35*h_k-q_t))
+shine: 0.46+0.54*ripple_jkt
+wash: mint_c*(1-ripple_jkt)+blue_c*ripple_jkt
+v.add(p:places_pi, text:motion_i, text_along:s_j, text_normal:h_k, c:wash_cjkt, alpha:shine_jkt, t:time)
+v.push(view_name:"Diagonal")
+
+# Two opposite waves meet in the centre.
+pairs: ['Two waves travel in opposite directions', '$$\sin(x+t)+\sin(x-t)$$', 'Together they form  $2\sin x\cos t$']
+left: cos(2*pi*(s_u+q_t))
+right: cos(2*pi*(s_u-q_t))
+sum: 0.5+0.25*(left_ut+right_ut)
+mix: rose_c*(1-sum_ut)+gold_c*sum_ut
+power: 0.42+0.58*sum_ut
+v.add(p:places_pi, text:pairs_i, text_along:s_u, c:mix_cut, alpha:power_ut, t:time)
+v.push(view_name:"Interference")
+
+# u and v belong to the anchor grid. j and k belong to the text.
+grid: [[[-4.5,4.5],[-4.5,4.5]],[[1.25,1.25],[-1.25,-1.25]]]
+laws: [['Area  $A=\pi r^2$', 'Length  $L=2\pi r$'],['Speed  $v=r\omega$', 'Period  $T=2\pi/\omega$']]
+lag: [[0.0,0.25],[0.75,0.5]]
+a: [0..12]/12
+b: [-1,0,1]
+pulse: 0.5+0.5*cos(2*pi*(a_j+0.25*b_k+lag_uv-q_t))
+glow: blue_c*(1-pulse_jkuvt)+mint_c*pulse_jkuvt
+v.add(p:grid_puv, text:laws_uv, text_along:a_j, text_normal:b_k, c:glow_cjkuvt, t:time)
+v.push(view_name:"Grid")
+
+back: "prev"
+forward: "next"
+v.show(transition:"morph", duration:4, previous_button:back, next_button:forward)

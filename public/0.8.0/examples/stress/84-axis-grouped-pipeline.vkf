@@ -1,0 +1,6 @@
+:.math
+view: .ui.viewport
+x: 10 ^ ([0..300] / 100)
+view.add(x: x_u, y: (lg(x) - 1)_u, w: 2)
+view.push(lims: (x: [1, 1000], y: [-0.5, 1.5]), modes: (x: "clamp", y: "discard"), scales: (x: "log", y: "linear"), axis_type: "box", x_label: '$x$', y_label: '$\lg x - 1$')
+view.show()

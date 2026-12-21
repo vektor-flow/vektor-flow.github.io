@@ -1,0 +1,7 @@
+:.math
+view: .ui.viewport
+u: [0..40] / 40
+c: 10 ^ (3 * u)
+view.add(x: u_u, y: sin(2 * pi * u)_u, z: cos(2 * pi * u)_u, c: c_u, w: 3)
+view.push(c_lim: [1, 1000], c_scale: "log", c_map: "viridis", c_label: '$c$', colorbar_position: "left", colorbar_alignment: "center")
+view.show()

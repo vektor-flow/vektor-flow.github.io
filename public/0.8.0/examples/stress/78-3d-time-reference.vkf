@@ -1,0 +1,12 @@
+math: .math
+u: [0..400] / 400
+t: [0..16] / 16
+phase: 6.283185307179586 * t_t + 12.566370614359172 * u_i
+x: 0 * t_t + 1 * (2 * u_i - 1)
+y: 1 * math.sin(phase_ti)
+z: 1 * math.cos(phase_ti)
+
+view: .ui.viewport
+view.add(x: x_ti, y: y_ti, z: z_ti, s: 6, t: t, color: [0.12, 0.47, 0.71, 1])
+view.push(axis_type: "cross", grid_mode: "lines", x_label: "Position", y_label: "Signal")
+view.show()

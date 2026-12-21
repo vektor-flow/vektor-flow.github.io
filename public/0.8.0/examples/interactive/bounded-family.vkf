@@ -1,0 +1,6 @@
+sym: .symbolic
+:.math
+x: sym.R
+v: sym.Z
+view: .ui.viewport
+view.plot(y: x ^ 3 - 4x+v + 1, -1 < x, x < 4, -2 <= v < 3)

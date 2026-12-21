@@ -1,0 +1,28 @@
+# Crossed fields · Drag the charge and release it to change its orbit.
+# SI units, E along y, B along z. Two half electric kicks around a magnetic rotation.
+physics: .physics
+lorentz(body: (v: [num:2]), fields: (charge_over_mass: num, electric: num, magnetic: num), dt: num):
+    half: fields.charge_over_mass * dt / 2
+    t: fields.magnetic * half
+    s: 2 * t / (1 + t * t)
+    x: body.v.0
+    y: body.v.1 + fields.electric * half
+    @: (v: [x + s * (y - t * x),y - s * (x + t * y) + fields.electric * half],)
+
+world: physics.World(laws: [lorentz])
+x_bounds: [-4,4]
+y_bounds: [-2.5,2.5]
+world.add_boundary(x: x_bounds, y: y_bounds)
+world.add(p: [-2,1.3], v: [2.8,0], radius: 0.14, fields: (charge_over_mass: 1, electric: 0.35, magnetic: 2), control: (kind: "grab",))
+
+view: world.add_view(
+    embedding: (s: 0.14, c: [0.12,0.84,0.94]),
+    modes: (x: "extend", y: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false
+)
+level: [y_bounds.0,y_bounds.0]
+view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
+view.show()

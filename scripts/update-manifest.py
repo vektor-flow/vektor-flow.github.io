@@ -1,7 +1,8 @@
 from pathlib import Path
 import json,hashlib
 preview=Path(__file__).resolve().parents[1]/'public/preview/0.7.5'
-if preview.exists():
+# Freeze earlier distributions once a newer release owns the root routes.
+if preview.exists() and not (preview.parents[1]/'0.8.0').exists():
  p=preview/'preview-manifest.json';m=json.loads(p.read_text())
  compiler=json.loads((preview/'current-compiler-release.json').read_text())
  m['publication']=compiler['publication_status']

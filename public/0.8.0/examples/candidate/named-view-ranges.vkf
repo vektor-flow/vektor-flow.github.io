@@ -1,0 +1,11 @@
+:.math
+
+plot_view: .ui.viewport
+domain: [0..128] / 24
+response: sin(domain)
+names: ["Centered", "Raised"]
+y_ranges: [[-1.5, 1.5], [-0.5, 2.5]]
+plot_view.add(x: domain_u, y: response_u, view_name: names_i)
+plot_view.add(x: domain_u, y: response_u + 0.25, view_name: names_i, x_lim: [0, 5], y_lim: y_ranges_ic)
+plot_view.push(axis_type: "open", grid_mode: "dots", labels: (x: '$x$', y: '$f(x)$'))
+plot_view.show()

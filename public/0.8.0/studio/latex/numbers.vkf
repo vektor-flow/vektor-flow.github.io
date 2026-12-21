@@ -1,0 +1,30 @@
+v: .ui.viewport
+point: [0,0]
+ink: [1,1,1,1]
+
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$0$$')
+v.push(view_name:"Numbers 1", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$1$$')
+v.push(view_name:"Numbers 2", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$2$$')
+v.push(view_name:"Numbers 3", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$3$$')
+v.push(view_name:"Numbers 4", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$4$$')
+v.push(view_name:"Numbers 5", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$5$$')
+v.push(view_name:"Numbers 6", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$6$$')
+v.push(view_name:"Numbers 7", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$7$$')
+v.push(view_name:"Numbers 8", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$8$$')
+v.push(view_name:"Numbers 9", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$9$$')
+v.push(view_name:"Numbers 10", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$10$$')
+v.push(view_name:"Numbers 11", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+
+back: "prev"
+forward: "next"
+v.show(transition:"morph", duration:1.9, previous_button:back, next_button:forward)

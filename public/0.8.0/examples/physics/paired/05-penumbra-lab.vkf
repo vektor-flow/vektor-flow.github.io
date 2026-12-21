@@ -1,0 +1,29 @@
+# Penumbra lab · 3D
+# Drag the lamp and the screen. Compare the shadow edge at the foot of the screen and farther away.
+physics: .physics
+faces: [[0,1,2],[2,1,3]]
+floor: [[-3,-2,0],[3,-2,0],[-3,2,0],[3,2,0]]
+tile: (kind: "checker", scale: [8,6], joint: 0.008, pattern: [[1,0],[0,1]], colors: (a: [0.72,0.78,0.84,1], b: [0.92,0.94,1,1]))
+screen: [[-0.45,0.65,0],[-0.45,-0.65,0],[-0.45,0.65,1.3],[-0.45,-0.65,1.3]]
+lamp: [[-2.1,0.2,2.1]]
+
+penumbra_lab():
+    obj: .ui.object
+    obj.add(p: floor_up, faces: faces_fm, color: [0.58,0.66,0.72,1], texture: tile, receives_lighting: true, pickable: false)
+    obj.add(p: screen_up, faces: faces_fm, color: [0.17,0.88,0.67,1], show_shadows: true, draggable: true, selectable: true, id: "screen")
+    obj.add(p: lamp_ip, s: 0.32, s_unit: "world", color: [1,0.78,0.4,1], emissivity: 1, show_glare: true, show_shadows: false, draggable: true, selectable: true, id: "lamp")
+    obj
+
+world: physics.World()
+world.add_object(penumbra_lab)
+
+view: world.add_view(
+    camera: (pos: [-4,-7,10], target: [0,0,0.6], up: [0,0,1], projection: "perspective", fov: 31.13),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.show()

@@ -1,0 +1,33 @@
+# Fountain · 3D
+# A ring of nozzles launches parcels at equal speed. The jets return to nozzle height under gravity.
+:.math
+
+gravity: 9.81
+speed: 6
+flight: 2 * speed / gravity
+parcel: [0..239]
+azimuth: 2 * pi * (parcel % 12) / 12
+ages: (parcel // 12) * flight / 20
+positions: azimuth >> [0.14 * cos($),0.14 * sin($),0]
+velocity: azimuth >> [1.65 * cos($),1.65 * sin($),speed]
+gravity_field: [0,0,-gravity]
+angle: [0..80] * pi / 40
+rim: 0.14 + 1.65 * flight
+base: 0 * angle
+
+physics: .physics
+world: physics.World()
+world.add(p: positions_ip, v: velocity_ip, a: gravity_field, lifetime: flight, age: ages_i)
+
+view: world.add_view(
+    camera: (pos: [5,-9,5], target: [0,0,0.6], up: [0,0,1], projection: "perspective", fov: 30.0),
+    embedding: (marker: (s: 0.04, s_unit: "world", receives_lighting: true, color: [0.57,0.89,1,1]),),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.add(x: (rim * cos(angle))_u, y: (rim * sin(angle))_u, z: base_u, color: [0.14,0.65,1,1], w: 5)
+view.show()

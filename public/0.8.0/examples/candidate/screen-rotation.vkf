@@ -1,0 +1,8 @@
+:.math
+view: .ui.viewport
+u: [0..80] / 80
+view.add(x: u_u, y: sin(2 * pi * u)_u, z: cos(2 * pi * u)_u, w: 2)
+view.add(x: [36, 56, 76]_u, y: [36, 56, 36]_u, z: [0, 24, 0]_u, units: (x: "screen", y: "screen", z: "screen"), screen_rotation: "view", w: 3, color: "steelblue")
+view.add(x: [96, 116, 136]_u, y: [36, 56, 36]_u, z: [0, 24, 0]_u, units: (x: "screen", y: "screen", z: "screen"), screen_rotation: "fixed", w: 3, color: "tomato")
+view.push(axis_type: "box", x_label: '$x$', y_label: '$y$', z_label: '$z$')
+view.show()

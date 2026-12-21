@@ -1,0 +1,30 @@
+# Moving point shadow · 3D
+# A lamp travels above the box. Drag the mirror to redirect its light.
+faces: [[0,1,2],[2,1,3]]
+floor: [[-3,-2,0],[3,-2,0],[-3,2,0],[3,2,0]]
+tile: (kind: "checker", scale: [8,6], joint: 0.008, pattern: [[1,0],[0,1]], colors: (a: [0.72,0.78,0.84,1], b: [0.92,0.94,1,1]))
+screen: [[-0.45,0.65,0],[-0.45,-0.65,0],[-0.45,0.65,1.3],[-0.45,-0.65,1.3]]
+mirror: [[-2.5,1.7,0],[-0.5,1.7,0],[-2.5,1.7,1.8],[-0.5,1.7,1.8]]
+travel: [[-2.5,-1.5,2.25],[-0.75,1.25,3.2]]
+
+physics: .physics
+world: physics.World()
+world.add(p: [-0.85,-0.45,2.45], v: [-0.35,0.7,0.25], bounds: travel, id: "lamp")
+
+view: world.add_view(
+    camera: (pos: [-4,-7,10], target: [0,0,0.6], up: [0,0,1], projection: "perspective", fov: 31.13),
+    embedding: (marker: (s: 0.16, s_unit: "world", color: [1,0.78,0.4,1], emissivity: 1, show_glare: true, show_shadows: true),),
+    x_lim: [-3,3],
+    y_lim: [-2,2],
+    z_lim: [0,1.9],
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.add(p: floor_up, faces: faces_fm, color: [0.58,0.66,0.72,1], texture: tile, receives_lighting: true, pickable: false)
+view.add(p: screen_up, faces: faces_fm, color: [0.17,0.88,0.67,1], show_shadows: true, id: "screen")
+view.add(p: mirror_up, faces: faces_fm, color: [0.88,0.94,1,1], reflectivity: 0.9, draggable: true, selectable: true, id: "mirror")
+view.show()

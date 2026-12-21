@@ -1,0 +1,32 @@
+# Thermal plume · 3D
+# Buoyancy lifts tracers. Linear drag brings their horizontal speed toward the wind speed.
+:.math
+
+drag: 1.4
+buoyancy: 1.6
+wind: 0.64
+lifetime: 4
+parcel: [0..239]
+ages: (parcel // 4) * lifetime / 60
+angle: 2.4 * parcel
+positions: angle >> [-1.3 + 0.05 * cos($),0.05 * sin($),-1.8]
+velocity: angle >> [wind + 0.64 * cos($),0.64 * sin($),0]
+field: [wind * drag,0,buoyancy]
+source: [[-1.3,0,-1.8]]
+
+physics: .physics
+world: physics.World()
+world.add(p: positions_ip, v: velocity_ip, a: field, drag: drag, lifetime: lifetime, age: ages_i)
+
+view: world.add_view(
+    camera: (pos: [5,-9,5], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 29.37),
+    embedding: (marker: (s: 0.04, s_unit: "world", receives_lighting: false, color: [1,0.65,0.19,1]),),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.add(p: source_ic, color: [1,0.34,0.24,1], s: 0.12, s_unit: "world", emissivity: 1)
+view.show()

@@ -1,0 +1,20 @@
+v: .ui.viewport
+point: [0,0]
+ink: [1,1,1,1]
+
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\int_0^{2}(3x^2+2x+1)\,dx$$')
+v.push(view_name:"Integrals 1", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$14$$')
+v.push(view_name:"Integrals 2", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\int_0^{3}(x^2-1)\,dx$$')
+v.push(view_name:"Integrals 3", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$6$$')
+v.push(view_name:"Integrals 4", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$\int_0^{2}(4x^3+3x^2)\,dx$$')
+v.push(view_name:"Integrals 5", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+v.add(x:point_u, y:point_u, color:ink, w:1, text:'$$24$$')
+v.push(view_name:"Integrals 6", show_axes:false, x_lim:[-1,1], y_lim:[-1,1])
+
+back: "prev"
+forward: "next"
+v.show(transition:"morph", duration:3.1, previous_button:back, next_button:forward)

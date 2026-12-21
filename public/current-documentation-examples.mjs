@@ -4,7 +4,7 @@ import {createInlineRunner} from './inline-runner.mjs';
 import {mountRetainedSceneResult} from './inline-retained-scene-view.mjs';
 import {ensureInlineRenderer} from './inline-renderer-loader.mjs';
 
-const release = await fetch(new URL('./current-compiler-release.json', import.meta.url),
+const release = await fetch(new URL('./legacy-0.7.2-compiler-release.json', import.meta.url),
   {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null);
 const runner = release?.status === 'verified-examples'
   ? createInlineRunner({wasmUrl:release.package.wasm, moduleURL:release.package.module,

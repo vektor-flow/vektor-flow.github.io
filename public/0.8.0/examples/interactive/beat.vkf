@@ -1,0 +1,6 @@
+sym: .symbolic
+:.math
+x: sym.R
+t: sym.R
+view: .ui.viewport
+view.plot(y: sin(3*x+t) + sin(3.2*x-t))

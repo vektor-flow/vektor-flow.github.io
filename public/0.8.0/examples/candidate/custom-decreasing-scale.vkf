@@ -1,0 +1,6 @@
+flip(x: num): -x ^ 2
+view: .ui.viewport
+x: 1 + [0..40] / 10
+view.add(x: x_u, y: (x - 1)_u, w: 2)
+view.push(x_scale: flip, x_lim: [1, 5], axis_type: "box", x_label: '$x$', y_label: '$y$')
+view.show()

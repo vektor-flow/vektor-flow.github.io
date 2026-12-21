@@ -1,0 +1,13 @@
+:.math
+# The angular direction is periodic. Rotate to read the full identity.
+a: [0..127] * pi / 64
+z: [-0.84,0.84]
+r: [0,1]
+band: (kind: "latex", mapping: "cylinder", text: '$e^{i\theta}=\cos\theta+i\sin\theta$')
+view: .ui.viewport
+view.add(x: cos(a)_U, y: sin(a)_U, z: z_v, color: [0.05,0.34,0.42,1], texture: band)
+view.add(x: (r_v*cos(a_U))_vU, y: (r_v*sin(a_U))_vU, z: (0*r + 0.84)_v, color: [0.16,0.55,0.59,1])
+view.add(x: (r_v*cos(a_U))_vU, y: (r_v*sin(a_U))_vU, z: (0*r - 0.84)_v, color: [0.04,0.24,0.29,1])
+view.push(show_axes: false, show_coordinates: false, modes: (x: "extend", y: "extend", z: "extend"),
+    camera: (pos: [0,-5,1.55], target: [0,0,0], up: [0,0,1], fov: 33))
+view.show()

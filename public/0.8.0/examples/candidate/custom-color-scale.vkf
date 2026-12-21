@@ -1,0 +1,8 @@
+:.math
+shade(c: num): 1 - c * c
+view: .ui.viewport
+u: [0..40] / 40
+c: 1 + 4 * u
+view.add(x: u_i, y: sin(2 * pi * u)_i, c: c_i, s: 7)
+view.push(c_lim: [1, 5], c_scale: shade, c_map: "viridis", c_label: '$c$', axis_type: "box")
+view.show()

@@ -1,0 +1,8 @@
+:.math
+
+viewport: .ui.viewport
+x: [0..400] / 40 - 5
+y: [[sin(x), cos(x)], [sin(2 * x), x * x]]
+titles: [["Sine", "Cosine"], ["Sine (2x)", "Parabola"]]
+
+viewport.plot(x: x_u, y: y_RCu, view_title: titles_RC, w: 2)

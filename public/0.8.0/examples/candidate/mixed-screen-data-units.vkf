@@ -1,0 +1,7 @@
+:.math
+view: .ui.viewport
+u: [0..40] / 40
+view.add(x: u_u, y: (u ^ 2)_u, w: 2)
+view.add(x: [24, 48, 72]_i, y: [0.25, 0.5, 0.75]_i, x_unit: "screen", s: 7, color: "tomato")
+view.push(axis_type: "box", x_lim: [0, 1], y_lim: [0, 1], x_label: '$x$', y_label: '$y$')
+view.show()

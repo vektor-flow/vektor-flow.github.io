@@ -1,0 +1,10 @@
+# The inequality includes the boundary of this solid.
+sym: .symbolic
+:.math
+x: sym.R
+y: sym.R
+z: sym.R
+t: sym.R
+
+view: .ui.viewport
+view.plot(x ^ 2 + 2 * y ^ 2 + 3 * z ^ 2 <= 2 + sin(t) / 2)

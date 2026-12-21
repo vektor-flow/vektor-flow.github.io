@@ -1,0 +1,69 @@
+v: .ui.viewport
+unit: [0,1]
+jade: [0.23,0.91,0.76,1]
+mango: [1,0.64,0.26,1]
+iris: [0.62,0.49,1,1]
+
+# Twelve boundary samples per loop, with straight edges subdivided
+# uniformly. Use the same perimeter for the stroke and radial fill.
+triX: [0,0.22517,0.45033,0.6755,0.90067,0.45033,0,-0.45033,-0.90067,-0.6755,-0.45033,-0.22517]
+triY: [1.04,0.65,0.26,-0.13,-0.52,-0.52,-0.52,-0.52,-0.52,-0.13,0.26,0.65]
+boxX: [0.25456,0.76368,0.76368,0.76368,0.76368,0.25456,-0.25456,-0.76368,-0.76368,-0.76368,-0.76368,-0.25456]
+boxY: [0.76368,0.76368,0.25456,-0.25456,-0.76368,-0.76368,-0.76368,-0.76368,-0.25456,0.25456,0.76368,0.76368]
+hexX: [0,0.465,0.6975,0.93,0.6975,0.465,0,-0.465,-0.6975,-0.93,-0.6975,-0.465]
+hexY: [0.8054,0.8054,0.4027,0,-0.4027,-0.8054,-0.8054,-0.8054,-0.4027,0,0.4027,0.8054]
+starX: [0,0.265,0.86603,0.53,0.86603,0.265,0,-0.265,-0.86603,-0.53,-0.86603,-0.265]
+starY: [1,0.45899,0.5,0,-0.5,-0.45899,-1,-0.45899,-0.5,0,0.5,0.45899]
+discX: [0,0.44,0.7621,0.88,0.7621,0.44,0,-0.44,-0.7621,-0.88,-0.7621,-0.44]
+discY: [0.88,0.7621,0.44,0,-0.44,-0.7621,-0.88,-0.7621,-0.44,0,0.44,0.7621]
+kiteX: [0,0.24127,0.48253,0.7238,0.48253,0.24127,0,-0.24127,-0.48253,-0.7238,-0.48253,-0.24127]
+kiteY: [1.0246,0.68307,0.34153,0,-0.34153,-0.68307,-1.0246,-0.68307,-0.34153,0,0.34153,0.68307]
+
+# Triangle
+v.add(x:(triX-2.65)_U, y:(triY+1.23)_U, color:jade, w:2)
+v.add(x:triX_U*unit_v-2.65, y:triY_U*unit_v-1.23, z:0, color:jade, interpolation:"linear", receives_lighting:false)
+v.add(x:(hexX)_U, y:(hexY+1.23)_U, color:mango, w:2)
+v.add(x:hexX_U*unit_v, y:hexY_U*unit_v-1.23, z:0, color:mango, interpolation:"linear", receives_lighting:false)
+v.add(x:(boxX+2.65)_U, y:(boxY+1.23)_U, color:iris, w:2)
+v.add(x:boxX_U*unit_v+2.65, y:boxY_U*unit_v-1.23, z:0, color:iris, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Triangle", show_axes:false, x_lim:[-4.1,4.1], y_lim:[-2.55,2.55])
+
+# Square
+v.add(x:(boxX-2.65)_U, y:(boxY+1.23)_U, color:jade, w:2)
+v.add(x:boxX_U*unit_v-2.65, y:boxY_U*unit_v-1.23, z:0, color:jade, interpolation:"linear", receives_lighting:false)
+v.add(x:(starX)_U, y:(starY+1.23)_U, color:mango, w:2)
+v.add(x:starX_U*unit_v, y:starY_U*unit_v-1.23, z:0, color:mango, interpolation:"linear", receives_lighting:false)
+v.add(x:(kiteX+2.65)_U, y:(kiteY+1.23)_U, color:iris, w:2)
+v.add(x:kiteX_U*unit_v+2.65, y:kiteY_U*unit_v-1.23, z:0, color:iris, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Square", show_axes:false, x_lim:[-4.1,4.1], y_lim:[-2.55,2.55])
+
+# Hexagon
+v.add(x:(hexX-2.65)_U, y:(hexY+1.23)_U, color:jade, w:2)
+v.add(x:hexX_U*unit_v-2.65, y:hexY_U*unit_v-1.23, z:0, color:jade, interpolation:"linear", receives_lighting:false)
+v.add(x:(discX)_U, y:(discY+1.23)_U, color:mango, w:2)
+v.add(x:discX_U*unit_v, y:discY_U*unit_v-1.23, z:0, color:mango, interpolation:"linear", receives_lighting:false)
+v.add(x:(triX+2.65)_U, y:(triY+1.23)_U, color:iris, w:2)
+v.add(x:triX_U*unit_v+2.65, y:triY_U*unit_v-1.23, z:0, color:iris, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Hexagon", show_axes:false, x_lim:[-4.1,4.1], y_lim:[-2.55,2.55])
+
+# Star
+v.add(x:(starX-2.65)_U, y:(starY+1.23)_U, color:jade, w:2)
+v.add(x:starX_U*unit_v-2.65, y:starY_U*unit_v-1.23, z:0, color:jade, interpolation:"linear", receives_lighting:false)
+v.add(x:(boxX)_U, y:(boxY+1.23)_U, color:mango, w:2)
+v.add(x:boxX_U*unit_v, y:boxY_U*unit_v-1.23, z:0, color:mango, interpolation:"linear", receives_lighting:false)
+v.add(x:(hexX+2.65)_U, y:(hexY+1.23)_U, color:iris, w:2)
+v.add(x:hexX_U*unit_v+2.65, y:hexY_U*unit_v-1.23, z:0, color:iris, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Star", show_axes:false, x_lim:[-4.1,4.1], y_lim:[-2.55,2.55])
+
+# Diamond
+v.add(x:(kiteX-2.65)_U, y:(kiteY+1.23)_U, color:jade, w:2)
+v.add(x:kiteX_U*unit_v-2.65, y:kiteY_U*unit_v-1.23, z:0, color:jade, interpolation:"linear", receives_lighting:false)
+v.add(x:(triX)_U, y:(triY+1.23)_U, color:mango, w:2)
+v.add(x:triX_U*unit_v, y:triY_U*unit_v-1.23, z:0, color:mango, interpolation:"linear", receives_lighting:false)
+v.add(x:(starX+2.65)_U, y:(starY+1.23)_U, color:iris, w:2)
+v.add(x:starX_U*unit_v+2.65, y:starY_U*unit_v-1.23, z:0, color:iris, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Diamond", show_axes:false, x_lim:[-4.1,4.1], y_lim:[-2.55,2.55])
+
+back: "prev"
+forward: "next"
+v.show(transition:"morph", duration:3, previous_button:back, next_button:forward)

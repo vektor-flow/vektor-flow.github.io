@@ -1,0 +1,9 @@
+:.math
+viewport: .ui.viewport
+t: [0..40] / 40 * 2 * pi
+i: [1..20]
+x: cos(t_t + 0.3 * i_i)
+y: sin(t_t + 0.3 * i_i)
+viewport.add(x: x_ti, y: y_ti, s: 8, t: t, color: "steelblue")
+viewport.push(t_mode: "extend", axis_type: "cross", x_lim: [-1.5, 1.5], y_lim: [-1.5, 1.5], x_label: '$x$', y_label: '$y$')
+viewport.show()

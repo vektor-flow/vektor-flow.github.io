@@ -1,0 +1,19 @@
+:.math
+
+# Only U wraps. The bore, outer rim and both end faces bound the solid.
+a: [0..119] * pi / 60
+v: [0..3] / 3
+w: [0..8] / 8 - 0.5
+r: 0.75 + v_v * (1 + 0.26 * cos(10 * a_U + 3 * w_w))
+x: r_vUw * cos(a_U)
+y: r_vUw * sin(a_U)
+
+view: .ui.viewport
+view.add(x: x_vUw, y: y_vUw, z: w_w, c: r_vUw)
+# Trace the outer profile at the top.
+rim: 1.75 + 0.26 * cos(10 * a + 1.5)
+view.add(x: (rim * cos(a))_U, y: (rim * sin(a))_U, z: (0*a + 0.5)_U, w: 2, color: [1,0.84,0.4,1])
+view.push(show_axes: false, modes: (x: "extend", y: "extend", z: "extend"), lims: (x: [-2.1,2.1], y: [-2.1,2.1], z: [-0.6,0.6]), c_map: "viridis", c_lim: [0.75,2.01],
+    labels: (c: "Radius",), colorbar_position: "right",
+    camera: (pos: [4,-6,5], target: [0,0,0]))
+view.show()

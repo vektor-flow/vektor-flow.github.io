@@ -1,0 +1,5 @@
+sym: .symbolic
+:.math
+u: sym.R
+view: .ui.viewport
+view.plot(p: [u*cos(u), u*sin(u)], 0 <= u)

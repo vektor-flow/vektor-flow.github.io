@@ -1,0 +1,8 @@
+:.math
+shifted(x: num): x + 4
+bend(x: num): sqrt(shifted(x))
+view: .ui.viewport
+x: [0..40] / 10
+view.add(x: x_u, y: (x ^ 2)_u, w: 2)
+view.push(x_scale: bend, x_lim: [0, 4], axis_type: "box", x_label: '$x$', y_label: '$y$')
+view.show()

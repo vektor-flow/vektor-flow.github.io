@@ -1,0 +1,814 @@
+{
+  "version": "0.8.0",
+  "status": "release",
+  "binding": "743b792e5f13971401f2e0aeb18a7264716c20b27f6abd49afd29438efc7bde1",
+  "compilerRevision": "ebf8e1994821a4188bc73e5b2f228e787cfbf957",
+  "packages": [
+    {
+      "id": "linux",
+      "platform": "Linux · x86-64",
+      "description": "Requires glibc 2.38 and libstdc++ with GLIBCXX_3.4.31 or later.",
+      "file": "vkf-0.8.0-linux-x86_64.zip",
+      "bytes": 7287356,
+      "sha256": "4bf3f5fec65ef8ef62f8465286e5aa57e056fc555fe9f4646ae139ccf487201d"
+    },
+    {
+      "id": "windows",
+      "platform": "Windows · x64",
+      "description": "Native executable tested in Windows 11.",
+      "file": "vkf-0.8.0-windows-x86_64.zip",
+      "bytes": 7425982,
+      "sha256": "d1528799030637d6e8ca227fca47cec27dcd939988552ab5c1dce1ad867b00df"
+    },
+    {
+      "id": "wasm",
+      "platform": "WebAssembly",
+      "description": "Browser ES modules and a Node.js CLI.",
+      "file": "vkf-0.8.0-wasm.zip",
+      "bytes": 5567398,
+      "sha256": "02e664fa588b886f958e45c66ab9a5f0c33d1c1da2962c99cbce6422e48f4d95"
+    }
+  ],
+  "examples": {
+    "physics/02-moving-point-shadow.vkf": {
+      "sha256": "17a3e0b3900ed202619b1d8f422113ecb33dc4bf0272b156e7a0aefcc430383b",
+      "frames": 1,
+      "image": "1394ec2783234f51640af1a8adf30dc28b3d228b49adb5ca4cca33957be73b3d"
+    },
+    "interactive/drag-plane.vkf": {
+      "sha256": "d66bf97585c0d8f2df3d6470d37e116d79b06067625173f42cecfa1191c4e714",
+      "frames": 1,
+      "image": "6753ed5bda40ee442b3a1beaefbb8fa0f7e25e6fcaf59a1c825336a43c31a430"
+    },
+    "candidate/tetrahedral-solid.vkf": {
+      "sha256": "fd602f61d5fbc59d2031c32db4fc5ae404d610f461b171fd2abb629fd72f4a9d",
+      "frames": 1,
+      "image": "f35b8363c34cda349da823ee5a0412c48b19b299ea4be15c3839ac7fb34a2f03"
+    },
+    "stress/02.vkf": {
+      "sha256": "0df342e0e9578e5b7f883de2f74855c36c45c23d5149501af082eb794f856333",
+      "frames": 1,
+      "image": "b75b9f6a2f891bca548b7726c655377899189f341e099b16ca481a05663891f2"
+    },
+    "candidate/combined-plot-titles.vkf": {
+      "sha256": "3c6bcd196c31f5c97fc87ac00b7fc66ae98d59639073550097a1ed657f045be3",
+      "frames": 1,
+      "image": "c9469760a1c4cf831e79524c41c4be7235f69b66d6e526a3bbfb89b48c27cbff"
+    },
+    "candidate/scaled-3d-curve-colorbar.vkf": {
+      "sha256": "c848b14ca75301332bc1594f32d4b69fb9f568ccfb195da42c641a75600d62db",
+      "frames": 1,
+      "image": "135e0ba84d5ca7999a6d45839252958b6e6ca00ce8ac4d289a35b92056cb4741"
+    },
+    "physics/05-penumbra-lab.vkf": {
+      "sha256": "1087d3a140aabe20f38c57e7e72373d8d62ee1e14459004079e92a013cad12eb",
+      "frames": 1,
+      "image": "a31fe84f43f713658df4815555394a7d26d299e351cb519d46f7339891ed5b59"
+    },
+    "interactive/drag-space.vkf": {
+      "sha256": "8899dd80d411644f626a21112a6dd154c2051af416be24cbb49500027265e4cc",
+      "frames": 1,
+      "image": "1b3b81776d7f0a3264425a42ba5aa537ae1a9c68894d9582da7f3eb06bcce218"
+    },
+    "candidate/shared-world-reference.vkf": {
+      "sha256": "c9e84e91560262cf68fa412e04f431d17f160336946251c68a6ff2c5203c49f9",
+      "frames": 1,
+      "image": "706444e07044424678eac40922abb8614008a045c1e72cc2d176e7fee2d140d9"
+    },
+    "stress/05.vkf": {
+      "sha256": "978a9d1194bd9de5783e6a0231ad56be80889d87f205b1c07bb74a134e90fc7e",
+      "frames": 1,
+      "image": "4b1b160c1977b23b0732943b7f7355b68369968fc017806c1e18b2ea5b8201a8"
+    },
+    "stress/65-indexed-reference.vkf": {
+      "sha256": "092e4d82efbb88bb72b26b5c7a4e5695e972c2d29c9d467d2d4c52b00871cdbc",
+      "frames": 1,
+      "image": "298fe6bdb7eeb4121c512b38b5309d35f6935c947354dd88c4ca9f134807f4b3"
+    },
+    "candidate/crosshair-colorbar.vkf": {
+      "sha256": "21be53040346a50d0d176b6e8da0b386428d65cc6c6cc76aa057678515a3f50c",
+      "frames": 1,
+      "image": "5e7c845b6e73727a3df200122096dc41de48cc141ce261a084071ab88ca052ce"
+    },
+    "physics/break.vkf": {
+      "sha256": "8d4d87969cebfaf72ceb1459e5fa1611d32485c6d714e751e5c3d9cb36220142",
+      "frames": 1,
+      "image": "802128af12aefc7c611fa6ca298f6b1f766041ce83f74c8bb9a34fd929d237a0"
+    },
+    "symbolic/contract/relation-restricted-curve.vkf": {
+      "sha256": "018bca72d3c09973d23fff33708b95792b8d0b8162412556969b3af4bf5cf9b9",
+      "frames": 1,
+      "image": "18152523cead3466442afaa264cebaf3b2bdcfffd61cc9642e507a81a258c6a2"
+    },
+    "combined/grouped-series-with-scale-and-legend.vkf": {
+      "sha256": "aaf851e17be4cba47fa66934c4a50ae4517afa57817e4581ec109c93e3fee0ac",
+      "frames": 1,
+      "image": "f84c59737786e488e7adad453dfe2a244020307417a2d9d7d55da54403461e65"
+    },
+    "stress/06.vkf": {
+      "sha256": "afeda2b6894ec1866817eacab3254ba39c8425beffaa371da923aa4f69314fe9",
+      "frames": 1,
+      "image": "67c0fc64323cf24c3c1978616e29d8bc95f53c42d56af0c71b284d746f257989"
+    },
+    "candidate/named-view-push-batches.vkf": {
+      "sha256": "e1b3b9ce82c2642e7ec9371ec396b57d90ca4cfef50ffe3be6051082b9d74486",
+      "frames": 1,
+      "image": "d1bae35b70cab9354a6b2959b26f2d928ad9f55f75ca92ad7dd5e6fcf83fa3cc"
+    },
+    "candidate/top-aligned-colorbar.vkf": {
+      "sha256": "583f02d98c10d3d84cd3fd689e830ee711403e07740d4abea8c0caff45fde248",
+      "frames": 1,
+      "image": "82a27de5dcd07e9abd0d22183d7c13fafe305b3113641e464977d8a1108b7417"
+    },
+    "physics/14-fountain.vkf": {
+      "sha256": "49f041adfed1476ab22e516a75342e343dd4a9c824fa3342aa94f51607d0800c",
+      "frames": 1,
+      "image": "c690edab521b33ee7d2bb09053f919bc138cb19b3de0376d641bae95ea585f06"
+    },
+    "interactive/integers.vkf": {
+      "sha256": "c8224fa03bdaef9d36df7638fbeed5984876aef2bfc3ead1711c73daeafdec4c",
+      "frames": 1,
+      "image": "0c11f2ed8a0c713ea684690da3b6d7045d20da1b10a2731ab8c8b98996717c5c"
+    },
+    "combined/spatial-color-and-screen-gizmos.vkf": {
+      "sha256": "3caaca34f9f2f6a499b692df7e8891678c8287dc5ecb911f1a7df51852182383",
+      "frames": 1,
+      "image": "d4c2af882e2d740b8f65d951af59bb2cdbed49f89acd52688111cbbe87b226cd"
+    },
+    "stress/10.vkf": {
+      "sha256": "43e55da5b587cdd72bb1e1a0e85a93c65b94b33dc3945799d3e30bfde61f6c58",
+      "frames": 1,
+      "image": "217778ad1cf89227e8382995a66db1f4cf9b0f75628ec72225842a25892bba59"
+    },
+    "candidate/named-views-broadcast.vkf": {
+      "sha256": "6b9bb6caaff757a5a82f871bc9acb58bd1fbfee3c4d556351545a3b6b0df2874",
+      "frames": 1,
+      "image": "e318144d23f20f2a83a44d94c8cf4d7900b3fa3699da038369da1a783f70111a"
+    },
+    "candidate/composed-custom-scale.vkf": {
+      "sha256": "f505e37635fa2b73c1968e39db66b606fd7b482fa3c187c42ffb1cbee8dc2874",
+      "frames": 1,
+      "image": "e218dfe8a507f9a764033ec68e4beb8683a6b419743e3679e3848d4c19da3bac"
+    },
+    "physics/cradle.vkf": {
+      "sha256": "05763de72c6f748f15f0d992a784f70465540226064d8974a1c6a0bcd1fd1129",
+      "frames": 1,
+      "image": "3aa65c3028bedf1f7ccee03a425b2f8ebcae9cc526f2eb1b4b68a43042b57042"
+    },
+    "interactive/lattice.vkf": {
+      "sha256": "dc05b312b025825ce36ede43cb8f680949a0dcbe2e7c51f8124e5326f9a9514c",
+      "frames": 1,
+      "image": "33b0caaad76d5f94ff0a740a856db902214793350cc9fc769b23c4d485aa054a"
+    },
+    "symbolic/contract/computed-size.vkf": {
+      "sha256": "b61e31de8bd0c577a70b6285266bb1d1ecf850847fd5d8174e1304bf1bb1ee0e",
+      "frames": 1,
+      "image": "1027a1d5efc1772959641a5ca8bb718db0d3079970d7d4012651a07a7cd10e5c"
+    },
+    "stress/11.vkf": {
+      "sha256": "f46c3bde05cda830d3154ece0c98c05a7a0d374b571138f1a1f830baf29e166b",
+      "frames": 1,
+      "image": "76f7ec21872fd49bce37e0e154ed6f6d986a48d49502ef2ef6274d79d981d5b6"
+    },
+    "candidate/named-views-appearance.vkf": {
+      "sha256": "b538072ad1583f181472ff109696cc69dbdbaf9ff222c405127f40f166a758f3",
+      "frames": 1,
+      "image": "419f43494968567cd57cde8e4892fbc1af244771c85617485b3c88df2b06d3d5"
+    },
+    "candidate/custom-decreasing-scale.vkf": {
+      "sha256": "8027cf362d8cdecb162293db305098385e5e6731f54e6ca0228de07c7322ca90",
+      "frames": 1,
+      "image": "fbb49e1b3ce1deccbe59a1b998f844161d9f430ab39b734f8a99a904457f78dd"
+    },
+    "physics/20-thermal-plume.vkf": {
+      "sha256": "8969e72be5b40c7f95e77edf7413cf64822a78da8b6cd8a836640de238bca85a",
+      "frames": 1,
+      "image": "b493bffd506e6f49dbea708e49f7029bfc088455b3b2b7aa9d11846d383a1d10"
+    },
+    "symbolic/contract/relation-included-region.vkf": {
+      "sha256": "4166603c4ba25f8b7e989ef0e8b13aa2a42aec407ebf36f97e3d9f88c73765ef",
+      "frames": 1,
+      "image": "d37fa0ae324ac4fe69f36fc8d957709717b8f471a58f28d0c360e6e8d0c707a8"
+    },
+    "interactive/brick-wall.vkf": {
+      "sha256": "5e9474b8f126202126fe9861a2e9fa4a1238a3bf9dfa98ff86defb3e85e297fc",
+      "frames": 1,
+      "image": "60abc36ab9cb4649a1b6e70c9e4ca3c8d34a2fdea237ca136467f5f387f6066c"
+    },
+    "stress/12.vkf": {
+      "sha256": "f120ba73e6d8772514075c687d580e788497386b981f7226362fbf453eddc725",
+      "frames": 1,
+      "image": "b384b8e59a4c3b27f68d6f5bc8c5aa68caa11c95aca7a06ddde1331b8161e107"
+    },
+    "candidate/view-defaults-and-settings.vkf": {
+      "sha256": "aac4d741be9ad1f2be2f2584b799c5c4d3ea6f87113e7422e47d961accfa3fe6",
+      "frames": 1,
+      "image": "88c835b0aea9952e7e172e7cc48bc385aa89f0bdaf04f0e5d8ec8b7f58856302"
+    },
+    "candidate/custom-scale-local-binding.vkf": {
+      "sha256": "b1977aaa371b9713455e995bb6d0903fe2d77ec30fa6cfa625b2cc57306daf85",
+      "frames": 1,
+      "image": "db5c0c07acc93528c832d9996655c85c24ac04ee7107f52726d1352ece66d7e9"
+    },
+    "physics/24-gas-in-a-box.vkf": {
+      "sha256": "256364d876872b05b655e43e036106a5524dce64df5b866b71419545d2600370",
+      "frames": 1,
+      "image": "7d6511a9182b1131ca14e7344554b2fe3953c62b5361c837a1bca05b15ccdd6e"
+    },
+    "interactive/lemniscate.vkf": {
+      "sha256": "4e1e0fa469f674f437bf05f5112c1cbd1dc4db8b984fb7e055b58739ffcc89de",
+      "frames": 1,
+      "image": "5ece7203c91710404e621fbe6a2286bf12db0fe33603e0a2bea834e6461994a4"
+    },
+    "interactive/object-lamp.vkf": {
+      "sha256": "5e5ee0ca8fbedc7b709a289534e23866445baf1b015b31991e421a5585eee606",
+      "frames": 1,
+      "image": "9e8580ada80933e2cb2a1db71fb176e6a6b139e959a89f2d694b940265b52eed"
+    },
+    "stress/17.vkf": {
+      "sha256": "5f9726cbd9b46574fbc031d99e89ec15065de0ce22e77e224ce5af883192c3e8",
+      "frames": 1,
+      "image": "5f58d9ead47ed766786c6ebef9b684b7d7cbd34c038458e4be22684cf573caf8"
+    },
+    "candidate/named-view-embedding-grid.vkf": {
+      "sha256": "742f4625928b9a48b90b3cb40271736c2ad1bc4a119b1649e1e7cedb0719d387",
+      "frames": 1,
+      "image": "51a1ca218569ac1e9205611411f3c1ea069f73adf6c5af616fe76abb50bd9813"
+    },
+    "candidate/custom-color-scale.vkf": {
+      "sha256": "9e6c5b7392fb27a5ae6972f7581c3eaf940fce86f2d4bc49e92fd70186fe341b",
+      "frames": 1,
+      "image": "f6806327285b75145334f1e2c64adcb6479fadd764da54ba37ddf47d073a6d49"
+    },
+    "physics/25-elastic-impact.vkf": {
+      "sha256": "f0f7a3160acf04e0a8738da88b4096f8ffb44c8588ed9a8bcacc284193ab5f33",
+      "frames": 1,
+      "image": "ccd719d1bd2663b7fb42fb23b7b8ac162da40e64fbf4a56e9595bb4e0fa62470"
+    },
+    "symbolic/contract/relation-implicit-moving-circle.vkf": {
+      "sha256": "2d0ef81d79eecb9b7caaebd46ceda71415fb2032213697a70aeb088cbfa5b4e7",
+      "frames": 1,
+      "image": "e84bf587075a46f1faf53bc75785f2b7743706d613eae2e54a5bf7f5040eb465"
+    },
+    "interactive/curve-family.vkf": {
+      "sha256": "5cdedaa8c0e871b43d563542d5d5b233bc6441bc17142e51f3f43866475721d0",
+      "frames": 1,
+      "image": "573cbbc6bb0829d688bc2f9f39dd7bf042799fd3351a787edd50ca5da476fa85"
+    },
+    "stress/19.vkf": {
+      "sha256": "64d139c31c73bebf7d36f8cda326eb750dabfa37d67be4809bda12dfa3a5be84",
+      "frames": 1,
+      "image": "668bae25268ff48701431240e090d923be2e9dd18e066c41283ef93fc1882d49"
+    },
+    "candidate/named-view-time-extend.vkf": {
+      "sha256": "52ddeb7d2eb4e8e4dc2586f5a2b19abb6e9a04c381908269dde16220d4577314",
+      "frames": 1,
+      "image": "9439f630926c2578020df1daf43b0a1e872bcdd8391564b3c0ba1f0b0766eb76"
+    },
+    "candidate/custom-pixel-scales.vkf": {
+      "sha256": "fbb06ba8e1ac96d094a3affa1ec1c48a8b4ef8fb8a63019c456649fa2db17e98",
+      "frames": 1,
+      "image": "88b58c668040d9ac92b9a94b89ed9df51f34aede064e4aad084b73a00713ed3c"
+    },
+    "physics/33-bouncing-ball.vkf": {
+      "sha256": "ba7840a905aeacbb46f7a63a79eded0a7daa6f71dd44558ac6f7b875e077d39f",
+      "frames": 1,
+      "image": "8b467160b3b9f6aa4fd73a6ca91395bb93f81a789d905eb4ff7e7f5f03ab97aa"
+    },
+    "symbolic/contract/computed-combined-style.vkf": {
+      "sha256": "75fddafb7d6c7ed1051ef1b5022c1020c38113f0e2e170e1cb01d8e342a8da6f",
+      "frames": 1,
+      "image": "3181e8d0c39afd364a425fddc4ac8b46c45b48ebe2e5286bf925d83267fd89f0"
+    },
+    "interactive/integer-family.vkf": {
+      "sha256": "437ab60c030c5fc43d6a6dd4f8d6d1fc78f2bdb54ea41e30eef5bd653c1364f9",
+      "frames": 1,
+      "image": "d0d0ae9fdf74b9d3aab5971fd3363c529fa12950d86a5b53c486ba3a1fbe6eac"
+    },
+    "stress/21.vkf": {
+      "sha256": "c17e22e397424509404e978f713ce88a476665cbf393cf0e3aa99baf5aaa4a3f",
+      "frames": 1,
+      "image": "c2a06d11c109185e8942cdf58efbf54fe87dd9a665baad1577cf889c158e0af9"
+    },
+    "candidate/named-view-ranges.vkf": {
+      "sha256": "8968bbec84fc5e8f3b7a18d362bd6693fa97034b90d477ed675ba59820922f0e",
+      "frames": 1,
+      "image": "2650cb72f06dd0864c5d80c4b47fdd46d3ca431a8baa27bbebc4aedd0d3a77d1"
+    },
+    "candidate/custom-time-scale.vkf": {
+      "sha256": "d95e118479bfaaa8d8a3383f80c1411eff2692a8e35a5148bd23acf5604dae40",
+      "frames": 1,
+      "image": "9a2cb7da356a4ff8d53dffb40c146583f43e3b80c15a8c781345dcec1a8c64b9"
+    },
+    "interactive/rose.vkf": {
+      "sha256": "e1ff5723046e13023459b5bfe2697054feede6cd346f036bfd3fef87cbfde295",
+      "frames": 1,
+      "image": "e81a399122abebb82842760208cf42dc0aaee06744cdf891653124e69add9c01"
+    },
+    "interactive/patch.vkf": {
+      "sha256": "1ce0d2edd149efdd89e7320118517e4d4a1de49bca73ab63eb3a43721bf83c52",
+      "frames": 1,
+      "image": "2097a6fb80169e7b948c396878543022df46e9299b50b1bed3b4eb336770e1de"
+    },
+    "interactive/brick-colors.vkf": {
+      "sha256": "3a8e05cb53cc5660a20a4ffb060a8fceb60cc46ea4d419f1860383ae0cdc724b",
+      "frames": 1,
+      "image": "7a08cbc7b13870830aabb8ca858c3a04724d1cbe9a1dbd6f6e3688d543707655"
+    },
+    "stress/22.vkf": {
+      "sha256": "2138bd7ff2f896bc728b09eda3294bb694dbd8ee39578aa91e7838ad8216905e",
+      "frames": 1,
+      "image": "670004f76208448df5ec882cddfea1f21eb77c25d221a98de69a360cf3fd8ff7"
+    },
+    "candidate/indexed-face-overlays.vkf": {
+      "sha256": "88dca7735f33ee6b3d6585cf0f16805d8039b3f7914c86c69729934b41cc2f64",
+      "frames": 1,
+      "image": "3e84d6d8ab40e8a8906231843747e78ec41a1d14ce766ce7a2cfb945e4d7be58"
+    },
+    "candidate/mixed-screen-data-units.vkf": {
+      "sha256": "e09addb37e6eedf3060440555ca14da1fea606f4d590efc226b332685a35c8fe",
+      "frames": 1,
+      "image": "a6b4a8ea8a927ddac86ba7bdd503cd00c685a2502fc6a620687f22e735846838"
+    },
+    "physics/paired/05-penumbra-lab.vkf": {
+      "sha256": "85e59c39d0255d732bf952880a8c0dfe583ca840327bec14e598f679c8a5c09b",
+      "frames": 1,
+      "image": "75d8c460e8369a12535d217413248aca3a4954622ca8ed51bae6096471b88acc"
+    },
+    "symbolic/contract/relation-implicit-moving-surface.vkf": {
+      "sha256": "4d75a97a82ffc60e3d6d7caf1edbe8df9c9e68188aeee45de3ba65616964f66a",
+      "frames": 1,
+      "image": "f57b05da5b4d066223a6508882dbf0a99efe303fd47603ee1a0f14788cf8355c"
+    },
+    "interactive/brick-pair.vkf": {
+      "sha256": "82d2e8ea4bc8bfa01d9f866d8dd72b567c3cc823b8eaaa3f6541598c576ccc49",
+      "frames": 1,
+      "image": "3760e532d24a0221ebdc07fe9d7fc7a4f472fe4b588a77bf3ab75ade3257bd01"
+    },
+    "stress/25.vkf": {
+      "sha256": "c301a5d34c501dc3f1d49f7ddb96642b4f967eb8f6271db097e978dceb2edc9b",
+      "frames": 1,
+      "image": "ddbd12e394f65f609d281f3157535c5dcb24eab957f6d4349abfeb4ac6bb7f66"
+    },
+    "stress/78-3d-time-reference.vkf": {
+      "sha256": "5624a21cde0abdd7d0c74e156f42f43c52c0ca52e97e99796195a77e1d7a495e",
+      "frames": 1,
+      "image": "c78c80292c676b9254a71f553db121f3a62a0e85660017f2bfc986f13031a78c"
+    },
+    "candidate/screen-rotation.vkf": {
+      "sha256": "fa114a19c6705d175b6e24608153e92c3e6789a2730a53118aaae679b6064343",
+      "frames": 1,
+      "image": "970f20427d5cc91faddb8325d7b46d7ae691d3f4f58f1e54a2c4de474a270c5f"
+    },
+    "physics/counterflow.vkf": {
+      "sha256": "aee5295ff6ebb8b7b4a04ddd34ed95a394480a67c612ea34e09f902b9771bed4",
+      "frames": 1,
+      "image": "c8c40d1be341626633668669b26e4c9323158cfde19ce4834132faa6af11e27c"
+    },
+    "interactive/ellipsoid.vkf": {
+      "sha256": "c403cf3a15fcc33538e67f187c66e1a842af5a30b45485161537a16c288e917e",
+      "frames": 1,
+      "image": "c1003949bfc20343a3367393e5fa7836b20b0d89955f36a711b8e1efdb0eb1a1"
+    },
+    "interactive/bounded-family.vkf": {
+      "sha256": "30f05ec5aea7dba481cf78b9edda66dbf7d8d4751257a00e8136a2d9b499bf9a",
+      "frames": 1,
+      "image": "6821d2f93e052e0c540e8dcd31b553711c22f4e82d6f2b16e9a3598738b4a85f"
+    },
+    "stress/28.vkf": {
+      "sha256": "e4c24072998ae5e00529c7eb96dc709a851acd7737e1d243567c0c33d3806b5c",
+      "frames": 1,
+      "image": "a57e3e0c8167ec05cad80a6d6dbf5e369eda0839ec1b3ee45c5fb9c240e897ff"
+    },
+    "candidate/named-views-cameras.vkf": {
+      "sha256": "cc3959cb6bcaf5e12a7c3482edd84c10a3c40f9c50d97bd5ccddc4dea402b357",
+      "frames": 1,
+      "image": "76740bcf1b4ec4a8b734ddf421ff31f3c1b837d3d9d570c67a6afcfc71e516d5"
+    },
+    "candidate/scalar-map-modes.vkf": {
+      "sha256": "722d65bb80f73935c28db6496f1e5e7bd72da4f31eac9a53faccabb326cef6b2",
+      "frames": 1,
+      "image": "c1ae57407fff955ab8e5b0a7405949162f1b690c5637948fc0c0613975e05e03"
+    },
+    "interactive/saddle.vkf": {
+      "sha256": "6ac15145ea4d83ed447401f4145abac131357e69261e035129f6a8107adb6e1d",
+      "frames": 1,
+      "image": "a3ff45f0b1f63851dae763671dd639408a4b9921f7b0c5d5f8aeea7d77574ea6"
+    },
+    "stress/29.vkf": {
+      "sha256": "7cf830c0620a09978dfa8ce4b5e56c638f3976ae0a9c55da4c8d68cdcf9a008f",
+      "frames": 1,
+      "image": "32a1d9316aab3b4574663708d5517cf26058c09797be6476f17f3d5bf84a5011"
+    },
+    "stress/81-axis-log-scale.vkf": {
+      "sha256": "86af6908fb81557a0814062dd30b388ac20fd2b5615c20c43e3d9e231bb8e4dd",
+      "frames": 1,
+      "image": "32227dc82982b0c4c8072a5013e98141f6b516ea4ffecadf97b53024ffc824f3"
+    },
+    "candidate/scaled-3d-axes.vkf": {
+      "sha256": "b0b1ed0a5ffc43d3303847f990d0c355c4910c36b3a94f8384008e2ea47578e7",
+      "frames": 1,
+      "image": "47ff9f1efd06475499015fb710ed7b79fca798a6c44a8d0a8c69070afa404866"
+    },
+    "physics/cascade.vkf": {
+      "sha256": "32c1b0b0d90e4fb9859cfb5ef6cd1dda618b8a30cc3470855aad67a1120150ee",
+      "frames": 1,
+      "image": "5266b1001d5b7787c2ecfa09606d1fa4ddfc9bb3047f43587e87e5e2e56c256e"
+    },
+    "stress/31.vkf": {
+      "sha256": "acd71f9b2287d60d4eb2d377d30ebb12fae4b7648f21b6a738cfaced39ba5c35",
+      "frames": 1,
+      "image": "652d7f267766229374f9a39954c3adc80da687473e68fb33348fe8f63d814f6d"
+    },
+    "stress/82-axis-sqrt-symlog-scales.vkf": {
+      "sha256": "5490bc234de90f530adda4488072b0fc21738adf81c9e0f4fe351c2443868577",
+      "frames": 1,
+      "image": "c5a8061bdc88328f59aa04a8888a0fde37dc6ab6933f4ee76157aa7d1a820f23"
+    },
+    "combined/animated-sizes-widths-and-colors.vkf": {
+      "sha256": "cae06f91f84ca064d7704f620102c11c2b710a15414253b426276d567e6ff287",
+      "frames": 1,
+      "image": "ecce488482c3c6a38f3d52835b5af5f5ec5bbe5a393b2d337544b3afe8f2dc01"
+    },
+    "interactive/annulus.vkf": {
+      "sha256": "04f6baea2a164fd8ae84e96a172b5e58e73c47ca9cc4a362ec4923fce05aa69b",
+      "frames": 1,
+      "image": "cf1f2048abc5e8a1f1b2a6a60b02d9cf5e31523146ad6e0967d82c8b9031cfc1"
+    },
+    "stress/04.vkf": {
+      "sha256": "ab8a0e104c49459bb874c61db46aa6db8ebad2401921294e478a176bed724868",
+      "frames": 1,
+      "image": "b2494c2bc6ca830fa8ce13dfd6006c74bab03514c0a5ea1482d5f079a74409f6"
+    },
+    "stress/34.vkf": {
+      "sha256": "9b260877cdeb2d4bbebb902fdc38478b919d0e8626e4fdfbc7ebf7a6ce08200a",
+      "frames": 2,
+      "image": "517b754eeb0493b48f574860c17a9cc0b0412492aa4a8b86f67b9e73d40a2021"
+    },
+    "stress/83-axis-out-of-range-modes.vkf": {
+      "sha256": "f0ff2ab907c7b4108a08803278fc66ce32aeab29c22dfd8356101145a74627c5",
+      "frames": 1,
+      "image": "92fa4a963fd201b07cadb294251620826ffbd207c517cff39bc7dfd669d97a11"
+    },
+    "combined/named-views-with-distinct-ranges.vkf": {
+      "sha256": "1ab2da2789f3bac12b5cd900ee74645cf0ba68b1f340626cec31c6db6cf99f68",
+      "frames": 1,
+      "image": "e361451c89ac96e23f4b9f9688fe4e791e9415ef91ae3a4fdc71707feb9f18df"
+    },
+    "physics/paired/24-gas-in-a-box.vkf": {
+      "sha256": "073caff22dfb6e7bcdf7d75a444a59defba2c7b846c10d4231edb6687b6716fd",
+      "frames": 1,
+      "image": "7ed31f7262a73231ee8d3a377daa86ccb80e979d0660451754ba0bd0a3fbbe0a"
+    },
+    "physics/launch.vkf": {
+      "sha256": "87f99a926e7cedb755cd49f429050e9a636a548fc839b457624e1185a97da65d",
+      "frames": 1,
+      "image": "0dc1cefec2542cede85bb277056d71ceef1701404bc2fc9df1799d948726d621"
+    },
+    "stress/36.vkf": {
+      "sha256": "bd4c6ce5115781b7cb363860c746d626daee60b4bef89dd190e796a0f91ded6b",
+      "frames": 4,
+      "image": "ed9b97f04b1a51f3b6a730a7cd9edd3dd91c864c0a0a0fde3b35aad6e17e6f78"
+    },
+    "stress/84-axis-grouped-pipeline.vkf": {
+      "sha256": "b3206543ce6c83a872097dcfc166f8056c45c02da62a6af24aa4d5db69f52ed2",
+      "frames": 1,
+      "image": "4d6e479d3c71d312d8405d475a7b32efe14ef821c935e0c8641509d742fb7470"
+    },
+    "combined/scalar-style-and-docked-axis.vkf": {
+      "sha256": "235f0a6d736cc6697edc5eb5ba10e0c32cada6dd7cd721dfac18c37555b1a33e",
+      "frames": 1,
+      "image": "ce20e536ca64f58cd9338b5828224042830539a8ec072504c44fde5be6cf9ef4"
+    },
+    "interactive/spiral.vkf": {
+      "sha256": "0c3a033bd3485f0441467b99e50adfabd5f095a47d5e9a3db97332f7cce291f7",
+      "frames": 1,
+      "image": "7b8dc02c2ce3f29839a066f96f0d1019c97d55a58a649ee7b04b466aa1b9857c"
+    },
+    "stress/62-points-100000.vkf": {
+      "sha256": "6b2b7e7173cfda34764a7d305c0ffc4bbf306eea677ecfd64d0fbe6acca16ba7",
+      "frames": 1,
+      "image": "7715c10d2eb39224b3cee4745bd00370af301f79bcacc0aecd54aee98d2bdef5"
+    },
+    "stress/40.vkf": {
+      "sha256": "3e10a7994a2ae918086a7174ca8c9b68b0037fb243638f6a58ff595bc1e0e370",
+      "frames": 1,
+      "image": "24a37beb954be6aae9af9f7b569c561e4743e36932e55ea966ea05b5d0f11e78"
+    },
+    "stress/85-time-mode-clamp.vkf": {
+      "sha256": "8a5aa68692fbf665f944e0c27796167769fe8543797028e35675300e7e5cb137",
+      "frames": 1,
+      "image": "68d8ae3bfee9a2ab9d58193dc0ec6f1538edc0b2f7af45c0a69d73ed2e128bb5"
+    },
+    "interactive/beat.vkf": {
+      "sha256": "4d6476e473798b0d644cf996909c2fede72da86202e86baad0c6cb7bd49d3df3",
+      "frames": 1,
+      "image": "df144543d4212adfd5db15982e195821f006904d5e4b3e90ec9dbc3de4a0439d"
+    },
+    "stress/20.vkf": {
+      "sha256": "c7979df3cad317f6967037467bac2bf2152d107380bdb71ccc4579019e60a948",
+      "frames": 1,
+      "image": "d38a87f075a08b4142dbb06137732a8aa88dbcead3bbc3ec373ce953a1d55c53"
+    },
+    "candidate/grouped-ticks-and-title.vkf": {
+      "sha256": "952385c916efa3a013f76c8ac74ebbcbe2ab175651beb8a52d971bdeb0b089a9",
+      "frames": 1,
+      "image": "e17d9137408933463e9e7e83f3da8317533489fed9a1c5997e26f605b51e64e4"
+    },
+    "candidate/scaled-colorbar.vkf": {
+      "sha256": "4a6a84c68a9287b79b707e4496366ed89295f6cc6e784287c6f34063b6a522b9",
+      "frames": 1,
+      "image": "9cf30d64dd03fc6feb4f2cddd50617a09e1358f28d0bf2f84773971eeeeb1104"
+    },
+    "plotting/harmonics.vkf": {
+      "sha256": "2fc9c7435efdcbea94c52491151eab0d514edd5cf5ce159d10e498bbc3826165",
+      "frames": 1,
+      "image": "998ef01e9ec16dce331f51ce78e09445c1bb14beb97bda22ef8d34905d1e21f2"
+    },
+    "plotting/spectrum.vkf": {
+      "sha256": "c9f2956176216921c08988df5fde6231428395a014303ddf184dc72026f0627b",
+      "frames": 1,
+      "image": "c0039df0ecae6a06eebaede8ef29d53fd38d34c1db64c9ffdb37c6ccdb0020a9"
+    },
+    "plotting/phyllotaxis.vkf": {
+      "sha256": "111f21ed5468ef362c5f3ddd77f1234200f9360b9cd8c8870b50d7e51b0a0a08",
+      "frames": 1,
+      "image": "e2b7546e20d3a5ce372e79fcf7e9fa0056a44ab9a5bd54d0d04f1f39236bb151"
+    },
+    "plotting/phase.vkf": {
+      "sha256": "86e9fb22be6c4f6eeb47713e929bcc0b05720294ad08fad58b012527197f6006",
+      "frames": 1,
+      "image": "5f5735248b3255945ec4df7bc3da876cc9619e97301be5526316d3370ac2b44f"
+    },
+    "plotting/wave.vkf": {
+      "sha256": "3e6494ccfac7bc891b5d20619756b3726e42d8acf716efaca8faef43279a2d90",
+      "frames": 1,
+      "image": "4fccbb098114c761dcfef4f70c7b4b40849556d11f90a9a3b10b45db670aaa2f"
+    },
+    "plotting/terrain.vkf": {
+      "sha256": "f94a2f893845ac26ac3800fe663216748c0e81c5e46862733807d4dbb7ab97b6",
+      "frames": 1,
+      "image": "ddec2eea2347c20c82419fca5ba02a695c1c48d871cca125a9ad800feba6cace"
+    },
+    "plotting/twist.vkf": {
+      "sha256": "75c349e381258eb828da22d74d289b4d9e8295fde78ff5786a8da4a0c2546aee",
+      "frames": 1,
+      "image": "8e66ff33910ca66c9d5b1368b9f45e2ce4315896fef640bd6b55d347084b5dce"
+    },
+    "plotting/annulus.vkf": {
+      "sha256": "10f85724a1ff64c3c6181e8f9e59d9cff2e16b5a529d4140db0ee9af9f2030aa",
+      "frames": 1,
+      "image": "a2bc511122fa9e4488a1bbc537079e1b499c368a86d174998246f6272d580d75"
+    },
+    "plotting/rosette.vkf": {
+      "sha256": "ffc60f6762ff38639a6957ce221892050ff5a849636abe7a53e3d8c4cb1fd596",
+      "frames": 1,
+      "image": "c2aed47cde01ca2e48bb84486e13c1a060f4b0ad2631a7e35659ff6e184515dc"
+    },
+    "plotting/tetrahelix.vkf": {
+      "sha256": "e206ca26f2b0a514a025b8a6b144e3a68753dabfbfb24f6207200ae70fec157e",
+      "frames": 1,
+      "image": "2129b1283ca9326e38a17bc7884c617b0a7f7c847c03514203ec5ff64298d635"
+    },
+    "plotting/wave-report.vkf": {
+      "sha256": "e72d4f6b74bfcf12b4a32c7ee4f09b0842dafce00566276dfeffc00ad98177f6",
+      "frames": 1,
+      "image": "a4e16bdadc58499593009d9a6189e1334a748e49d599bd448e1fd8207e5e4721"
+    },
+    "plotting/volume-report.vkf": {
+      "sha256": "0bb7d0eb4a4279f15158d127c56cd25bb50385543b282d3dfec30855cf58e33a",
+      "frames": 1,
+      "image": "03c2e470503e3766de96ea2710ef00f785a5fada06ab611e3200c7da27f58351"
+    },
+    "plotting/formula-cylinder.vkf": {
+      "sha256": "9d008fc2c4bbc99c1340eb24da342068f00ff08112dd41e8c99f3f870bdf612e",
+      "frames": 1,
+      "image": "1ddd99b32eaf929d283ad9e128572878bbc740551729fc3cf384af7a0875935d"
+    },
+    "plotting/formula-cube.vkf": {
+      "sha256": "974905750cfcb521d71b72e4d457c766ff7b970c403a172230c8b334030e1d7a",
+      "frames": 1,
+      "image": "4e3309c2f776eb112e13a0dc146541dee931ecc25b1ee2eefb82fd102ae624d9"
+    },
+    "plotting/article-report.vkf": {
+      "sha256": "2441827b5d7167599a2c16f42d3783e0a6cd5a6e234ad1d0b6f40e55af814976",
+      "frames": 1,
+      "image": "e634c5e1bc80567342b8e7f28dd4af07e5ec85618fdd9a2ec1e125e517f5abe1"
+    },
+    "plotting/region.vkf": {
+      "sha256": "aaf659c1ba91c3470bf296a8e834f766914c202e90f128d19d15210de32bf924",
+      "frames": 1,
+      "image": "54a69bf3afde9024e8d158b674524f3b8242f1a5c6336e601bae28cdc6c1b882"
+    },
+    "plotting/solid-implicit.vkf": {
+      "sha256": "0fba2d63bf35512cd5ba3e14c26255395444233fe6c7142286c6fd8309be018f",
+      "frames": 1,
+      "image": "2d914623b0f467ab377d74be4a44ed0bc3f4581adeaf068a3fb197f8c96b2d89"
+    },
+    "plotting/islands.vkf": {
+      "sha256": "0ed8ba6fc99f21e7cfa8e1c44fb5d6bfc8c226cce32db935541fbf441b3fc5ff",
+      "frames": 1,
+      "image": "777b9af45ff8d097579a42e6056d8988908f295e4333a6ac799f030992372fa7"
+    },
+    "plotting/saddle-region.vkf": {
+      "sha256": "9fcd25e7acc5d96f01868ad2a9a13e6befa9de7acb1b6faf49c042e8b225f0ee",
+      "frames": 1,
+      "image": "3154cdd4261631729a54fa669be0c2f28d656434454b2f15722035eeea82cee1"
+    },
+    "plotting/channel.vkf": {
+      "sha256": "7f4c31d72aeaf95bc0b586863e64d749f00e8dd30c0c9861057155c3beb9ff38",
+      "frames": 1,
+      "image": "fa998a2cb116035515b5a1ab3f8b6929234ba7708a7fd537b5a4b0f19cb0d7c5"
+    },
+    "plotting/merger.vkf": {
+      "sha256": "dee31a3b5f078fd38919ac354812dea2e40991694317feb1a902857c2dd6d361",
+      "frames": 1,
+      "image": "ca8ef5f1316022d481f2a9f8b9a1b41990d6b4e7c4467d78d5a73d0ac6acba25"
+    },
+    "plotting/ripple-region.vkf": {
+      "sha256": "b14871fdca3644965e174d480e8840efe5bef1bc50d3f8254ac8b5d5652baeac",
+      "frames": 1,
+      "image": "a1ebaecc9723c85b2edf6864341ca80ac91637104bb4a2f7c9a5584c95790d95"
+    },
+    "plotting/mixed-quadric.vkf": {
+      "sha256": "d879aa2c314a322e736d4896207893b3bd6410e8c8fa16c533f2ba207f27dbe1",
+      "frames": 1,
+      "image": "db3b40d30c1c561e87ed675b073566bca366fa8cd2195f182f6155ca00bed410"
+    },
+    "plotting/double-shell.vkf": {
+      "sha256": "1bd97ae699cea33f03135f6f3fce198fe39b99bcfa5f37b013f7fe4948c91d5b",
+      "frames": 1,
+      "image": "cac5eaa5f6c9423cfe6ab4ec9ee174260b98c6fa42d4b4c6df1053ac61232ea6"
+    },
+    "plotting/sliced.vkf": {
+      "sha256": "a88b65a92def730b519c64413e3643f0a7af4acc436e5204829e593bb3c129a8",
+      "frames": 1,
+      "image": "657c5588e342a4d0d4526ed21aa20ea1db8ca362f031f37aa25b2c1bc10a132c"
+    },
+    "plotting/gyroid.vkf": {
+      "sha256": "b4d0a0744c0007caa3e2ff5dd3df19f9e6ac5b180f377344bdc19cdfcac08bc3",
+      "frames": 1,
+      "image": "185f1451d690da9847fc7fdc4a57f0217bc4e116e0ff1b79d2292f511ed4ece2"
+    },
+    "plotting/pulse.vkf": {
+      "sha256": "4b6616a3dffb7736362dc2d464a6622b7e26a66c36323d5d3eb6795fa6ef3057",
+      "frames": 1,
+      "image": "cd47bf4d39f38110ced8a950fc281b61d370579ae463b8084ac947de5fd89956"
+    },
+    "plotting/shifted.vkf": {
+      "sha256": "01937d8d9c580f9cd94b9081be3ad38e832bec0b8d16fae5258b60e5c9f87f64",
+      "frames": 1,
+      "image": "723ca6243abdc2a338bf3505a0daace6f4b902d1336748150f33b0861d768e04"
+    },
+    "plotting/sheet.vkf": {
+      "sha256": "c1f39be5d17eb63ad289ec6bebb01335b8c8a29132185d07c031bbc410ba2926",
+      "frames": 1,
+      "image": "6c39805552ac3618d4256296f0d76837750e792378f94c758af0b4cb40c356a5"
+    },
+    "physics/galaxy.vkf": {
+      "sha256": "ac4eed56d32819f47250e0a65f2057299d6a9c5b21a7d94485c16d742f015238",
+      "frames": 1,
+      "image": "50a8ca638d4061829a8a638dace4f7b49fb37761ecf6595ab98d5a72b56b1db3"
+    },
+    "physics/paired/moving-profiles.vkf": {
+      "sha256": "ca21c0f990e6cc10a3a03f5e0bcd0ed507c04903036350c6387b701bd9acd2a4",
+      "frames": 1,
+      "image": "0b23b33c28a8dd3261f6ac84d6ae94b2ded2841b228bd71a14be8457f34513aa"
+    },
+    "physics/trap.vkf": {
+      "sha256": "24064f25122c73be0cdcedcf94ca0be0f0da4c578ae689dfcecb32c7949cd694",
+      "frames": 1,
+      "image": "dabf58e49f678e8761aa120ee884eb72e5a92cdc8b82d4d0513763d882b3d8d4"
+    },
+    "physics/paired/trap.vkf": {
+      "sha256": "6ac8903f2071e507847ed6379bc340662c5c4ed989056f9dab1fdcccb9f71246",
+      "frames": 1,
+      "image": "6d62fcff149036f99db77c20ae691f231b30ea62c087e5de6c8df04cd062b1d6"
+    },
+    "physics/pool.vkf": {
+      "sha256": "f7175833be2e6583eba5007fc14e0498e0f42bf58f7feab719eaf06814860798",
+      "frames": 1,
+      "image": "216e89e39c56c050bf0509c5d67bed1b76779af5f556e415e57de1ec2ad86b30"
+    },
+    "physics/paired/pool.vkf": {
+      "sha256": "78267de2230e56583e35d4fd188b7ed13a08e594999f7d8adbb9193cd1e54e8c",
+      "frames": 1,
+      "image": "6a61c60c4aeffdb7e9c8700157743558a415b17e3a9845b51a1419d0a064e0e2"
+    },
+    "physics/spline-contact.vkf": {
+      "sha256": "6454641ea1a78b34647746bb04534c4b512d578bf216dab15aa93a2f60f8ead2",
+      "frames": 1,
+      "image": "e422f95f300a9d80d9c0d625fd7fae219cf86d723acca2fc788173c61f8ca6af"
+    },
+    "physics/paired/spline-contact.vkf": {
+      "sha256": "921fce92ae7f505438648377770779f9ab4900549c438443d857cf09c3896108",
+      "frames": 1,
+      "image": "d4d967329ccc5a8f556f8faf37e4edf638b672e52d0dc47a1018ca3d239548eb"
+    },
+    "physics/stone.vkf": {
+      "sha256": "431dcab27900a536bb0a96741cac167d9af48d67462092e66c688aebd35ecfca",
+      "frames": 1,
+      "image": "53793d4b094cd52118b8b1a3db2ea5c6706ad21cf66e99466aa56702ae1b7749"
+    },
+    "physics/paired/stone.vkf": {
+      "sha256": "d9908ccab64c483e234e5497b03fba8bbbbfac6dbbb8bf50fa551763457c2cf4",
+      "frames": 1,
+      "image": "1085ffa5da1ec8e06c88f74a29f63670fd4ce7eae68de10409dbc032a71f0f62"
+    },
+    "physics/press.vkf": {
+      "sha256": "8a677391707c74e1ec4f4d4c59477bfa4d72d0d824432e09465c6f6d2b8c84d3",
+      "frames": 1,
+      "image": "700acc7743c1a4cfd18c51e64d4fa548ec3d6278cc4a323e95bbd11e61c74de4"
+    },
+    "physics/paired/press.vkf": {
+      "sha256": "7e1978897f606b42683586b2a3ee2b6a1e7bb89a5ed516772f42e000cf6c07be",
+      "frames": 1,
+      "image": "d96aaa888e57157c0246384b904c9d4aefe9fa92a6bc96f1c9da673bfefe0dbb"
+    },
+    "physics/pebbles.vkf": {
+      "sha256": "e0edc763867f5c47fcf99f488ab0a02bc5fcaa0984c980750166897f538b6aa0",
+      "frames": 1,
+      "image": "36db242f16440c4609dde72c6fcc6adff5a07f705fbc5b30b820a3456fd4c4d9"
+    },
+    "physics/paired/pebbles.vkf": {
+      "sha256": "305d5af73dad8ddda35eb7ba77118b378b826860715ed6b1a5dc251a4ce5cd18",
+      "frames": 1,
+      "image": "3a3fbdb055cd2e549ce04a0abe53029c9a653df34823239d5fc4077f1169090d"
+    },
+    "physics/lorentz.vkf": {
+      "sha256": "1c581ea690af8d7f0c1059fc884dba7b9e8299d5eaa2f3eff2d1658ce6e61e01",
+      "frames": 1,
+      "image": "7b5d03e6fa95f879bdf314f3477c8569b2e670289988992e5a58fd2fe79b649b"
+    },
+    "physics/paired/lorentz.vkf": {
+      "sha256": "82382d3507620e7073eefef9c37de669361b73a4667b855e9eeedf632e24103d",
+      "frames": 1,
+      "image": "a738e23dfcc268b0e70c6f807177f513bac73aeef526a0b24842b20734c34566"
+    },
+    "physics/filament.vkf": {
+      "sha256": "3b1533ef337095eab7d743069da323999e14e6bcf9405277658445c78188955a",
+      "frames": 1,
+      "image": "e787f8b940cb965cde5387c91cf2a1d7d85ff599f18be155d767e2a010c280d0"
+    },
+    "physics/diffusion.vkf": {
+      "sha256": "6daf56fc40998a11f036813053d33dadc1efa888195d58f47b3c31e40211c5cd",
+      "frames": 1,
+      "image": "6f162f870327d84b4928c2314b73510b8f7c9bb3768a14289a87f99cc2d9edbd"
+    },
+    "physics/property-law.vkf": {
+      "sha256": "dad237eae5452b87ad15c24d0948a0439dbb2a5dc54eba5267ecee50a6d15e5d",
+      "frames": 1,
+      "image": "c070191d27bae5edb218eb11ade3039f5f9793820dfdc537bb1c086152b49082"
+    },
+    "physics/paired/property-law.vkf": {
+      "sha256": "d7732de081ea1308ae626f31c4ceaab05bb00c85b9cc9cf7af7a67cb6c3eeb94",
+      "frames": 1,
+      "image": "b531b199fc9b108e49719406b1c362ac36f4c980b13eaa62b8a1dd9bbb7c0d26"
+    },
+    "physics/moving-profiles.vkf": {
+      "sha256": "9da57deb201aff739464a0b6f30bf77bd5ea5b9f9e5ea636f0c27717a87ebd83",
+      "frames": 1,
+      "image": "0cae9bcac533d21fece2e820d841d2f2553a632368e5e3e2fb852f85e555255a"
+    },
+    "physics/surface-feed.vkf": {
+      "sha256": "e24144a254d78e283d33a4e9d95beebc1c21b80408fd14e3800274e36cccbda4",
+      "frames": 1,
+      "image": "dd33b896081be7d651a8e07994e8dde00bd39ea2578087c89e83c9171097564b"
+    },
+    "stress/38.vkf": {
+      "sha256": "5c177f3c2ce3576e3f00e5d0199fc133e50cfaf6e9182071280b4f99211c874d",
+      "frames": 1,
+      "image": "2d737c7c4e6b15aa812cea396ade24fd9274f7efe23d93fe47be8bbdd51d2607"
+    },
+    "stress/86-time-mode-extend.vkf": {
+      "sha256": "e0f69bedaf6f86464b77ea0c6ec580691660e08bf2a308dddb388e8ae8f1f1d4",
+      "frames": 1,
+      "image": "c5df316ddf8541270303ffe07f4ada451c0de8c619014bd9e643148d1f799be5"
+    },
+    "stress/87-time-mode-discard.vkf": {
+      "sha256": "d0e4c30fb6fc628290dbb84a37e740755868ec829f3e5ddb067e9cbd692f615d",
+      "frames": 1,
+      "image": "f07b753c8f19122b64e8944890042bb6a7d78821f4a91c289e4eae0123a3dc4e"
+    },
+    "candidate/hidden-colorbar.vkf": {
+      "sha256": "414e5aead8e18a064ade2b74dc12e5598fcb68f127029c9157e1e9fbe78d91d3",
+      "frames": 1,
+      "image": "721f7c4fd03ca104826438030b72c9d6c576a340a7977ae99b1837c45a4848ef"
+    }
+  },
+  "studio": {
+    "studio/curves.vkf": "3d836934e3b981f2467dea49ee5fdd628b5bc34791eb9bcd55df3d3c087ff18c",
+    "studio/latex/factorisation.vkf": "57bb8d55174417f4f00250be3075a5a18f5e22cece45c76ed1acaabd52e3b020",
+    "studio/latex/fields.vkf": "d21e89b9e6ac629be9f555e5894af129545f46e88aeb75d1fd091102ecda388d",
+    "studio/latex/graphs.vkf": "f5fa7ace92810ec4547e16990301b0360428d22bca380ea8074ba93bfde7a9f5",
+    "studio/latex/integrals.vkf": "744624adcd0d54392533e8beb7db744329629d4c18f0fc2ff7a3031967ae7f20",
+    "studio/latex/numbers.vkf": "24bd7bc54d6827b210e4e1da75ec3fb9fb71c267d3d346a95086319a3677ae01",
+    "studio/latex/polygons.vkf": "1a826c440b69a104594328647519fe790b86f619f40e90d0f5bdcc8300bccf54",
+    "studio/latex/smoke.vkf": "5c30ba2ea609202882ca2dab678dbed8b1b4a3da0b9db28fc2e41ed3e594a711",
+    "studio/latex/solver.vkf": "8bdb9cefc399d61caa9a933691c42443f7e477ab2cade0a2403228cf3c6c5353",
+    "studio/latex/text.vkf": "7462b51b8eb8a96acf4d5131d29d12bf62ace33650afad471dee4e8f29c1e89c",
+    "studio/latex/waves.vkf": "fcd8a1fc7aea07f087ff2c916a3cac9b18a3686c352ba01a1350f1a5fccfe432",
+    "studio/mixed.vkf": "7bb89723b3c80390c7ceefe308d07a9fa5232152082ac0eb032c9acfe073755e",
+    "studio/views.vkf": "cdbdbe25acb30652dc05347582bc691ea8d6f9a810d831954d7f40aa60e8b7d7"
+  }
+}

@@ -1,0 +1,43 @@
+:.math
+v: .ui.viewport
+p: [0..96]/24-2
+q: [0..54]/24-1.125
+# The u and v axes span a flat domain. The field sets the colour
+# at each UV sample, with the same palette in all five views.
+navy: [0.05,0.07,0.31,0.999999]
+teal: [0.01,0.74,0.73,0.999999]
+gold: [1,0.87,0.20,0.999999]
+
+# Ripples
+a0: 0.5+0.5*cos(9*sqrt(p_u*p_u+q_v*q_v))
+b0: 1-a0
+v.add(x:p_u, y:q_v, z:0, c:navy_c*b0_uv*b0_uv+2*teal_c*a0_uv*b0_uv+gold_c*a0_uv*a0_uv, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Ripples", show_axes:false, x_lim:[-2.12,2.12], y_lim:[-1.22,1.22])
+
+# Lattice
+a1: 0.5+0.5*sin(5*p_u)*cos(5*q_v)
+b1: 1-a1
+v.add(x:p_u, y:q_v, z:0, c:navy_c*b1_uv*b1_uv+2*teal_c*a1_uv*b1_uv+gold_c*a1_uv*a1_uv, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Lattice", show_axes:false, x_lim:[-2.12,2.12], y_lim:[-1.22,1.22])
+
+# Saddle
+a2: 0.5+0.5*sin(6*p_u*q_v)
+b2: 1-a2
+v.add(x:p_u, y:q_v, z:0, c:navy_c*b2_uv*b2_uv+2*teal_c*a2_uv*b2_uv+gold_c*a2_uv*a2_uv, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Saddle", show_axes:false, x_lim:[-2.12,2.12], y_lim:[-1.22,1.22])
+
+# Interference
+a3: 0.5+0.5*cos(8*sqrt((p_u-0.8)*(p_u-0.8)+q_v*q_v))*cos(8*sqrt((p_u+0.8)*(p_u+0.8)+q_v*q_v))
+b3: 1-a3
+v.add(x:p_u, y:q_v, z:0, c:navy_c*b3_uv*b3_uv+2*teal_c*a3_uv*b3_uv+gold_c*a3_uv*a3_uv, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Interference", show_axes:false, x_lim:[-2.12,2.12], y_lim:[-1.22,1.22])
+
+# Waves
+a4: 0.5+0.5*sin(6*p_u+3*sin(4*q_v))
+b4: 1-a4
+v.add(x:p_u, y:q_v, z:0, c:navy_c*b4_uv*b4_uv+2*teal_c*a4_uv*b4_uv+gold_c*a4_uv*a4_uv, interpolation:"linear", receives_lighting:false)
+v.push(view_name:"Waves", show_axes:false, x_lim:[-2.12,2.12], y_lim:[-1.22,1.22])
+
+back: "prev"
+forward: "next"
+v.show(transition:"morph", duration:3, previous_button:back, next_button:forward)

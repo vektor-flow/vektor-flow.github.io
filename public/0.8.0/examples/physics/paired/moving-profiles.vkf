@@ -1,0 +1,26 @@
+# 100,000 colliding spheres · 3D
+# Drag from the center to stir the spheres. Ctrl-drag to rotate.
+:.math
+physics: .physics
+radius: 0.04
+particles: [0..99999]
+cells: particles >> ($ + 51275) % 100000
+positions: cells >> [0.2 * ($ % 50 - 24.5),0.2 * ($ // 50 % 50 - 24.5),0.25 * ($ // 2500 - 19.5)]
+velocity: particles >> [0.46 * sin(1.71 * $),0.46 * cos(2.48 * $),0.46 * sin(3.19 * $)]
+
+extent: [-5,5]
+world: physics.World(laws: [physics.rigid_collisions])
+world.add_boundary(x: extent, y: extent, z: extent)
+world.add(p: positions_ip, v: velocity_ip, radius: radius, friction: 0.18, static_friction: 0.25, restitution: 0.99, control: (kind: "grab", radius: 0.85))
+
+view: world.add_view(
+    camera: (pos: [12,-20,12], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 44),
+    embedding: (s: radius, c: [0.025,0.27,0.6],),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false
+)
+view.add(x: extent_u, y: extent_v, z: extent.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
+view.show()

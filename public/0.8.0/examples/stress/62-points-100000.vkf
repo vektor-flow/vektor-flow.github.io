@@ -1,0 +1,9 @@
+math: .math
+u: [0..99999] / 99999
+x: 20 * u - 10
+y: math.sin(x)
+
+view: .ui.viewport
+view.add(x: x_i, y: y_i, s: 6, color: [0.12, 0.47, 0.71, 1])
+view.push(axis_type: "cross", grid_mode: "lines", x_lim: [-10, 10], y_lim: [-1.25, 1.25])
+view.show()

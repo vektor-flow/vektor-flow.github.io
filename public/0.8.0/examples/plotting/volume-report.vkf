@@ -1,0 +1,7 @@
+# The counts describe the layers of the tetrahedral helix.
+report: '$$\begin{array}{l}\textbf{02}\quad\textbf{The tetrahedral helix}\\[5pt]\text{Take 24 points on a helix. Every four consecutive points}\\\text{span a tetrahedron. Neighbours share a triangular face.}\\[6pt]\displaystyle \theta=\arccos\left(-\frac23\right),\quad R=\frac{3\sqrt3}{10},\quad h=\frac{1}{\sqrt{10}}\\[6pt]\displaystyle p_j=\big((j-11.5)h,\ R\sin(j\theta),\ R\cos(j\theta)\big)\\[8pt]\textbf{Edge lengths}\\[3pt]\displaystyle \|p_{j+k}-p_j\|^2=k^2h^2+2R^2(1-\cos(k\theta))\\[4pt]\text{For each of }k=1,2,3\text{ this expression equals one.}\\[8pt]\textbf{Topology}\\[4pt]\displaystyle V=24,\quad E=6+20\cdot3=66,\quad F=4+20\cdot3=64\\[4pt]\displaystyle C=21,\qquad V-E+F-C=1\\[6pt]\text{Of the 64 distinct faces, 20 are shared. The remaining}\\\text{44 triangles form the boundary of the solid.}\\[5pt]\displaystyle V-E_{\partial}+F_{\partial}=24-66+44=2\end{array}$$'
+
+view: .ui.viewport
+view.add(x: [0]_i, y: [0]_i, color: [0,0,0,0], text: report, anchor: [0.5,0.5])
+view.push(show_axes: false, show_coordinates: false, lims: (x: [-1,1], y: [-1,1]))
+view.show()

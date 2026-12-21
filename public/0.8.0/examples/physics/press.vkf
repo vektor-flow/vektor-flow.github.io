@@ -1,0 +1,26 @@
+# Contact press · 2D
+# Drag the ram. Push the disks or grab one directly.
+physics: .physics
+ram: [[-0.24,-1.45],[0.24,-1.45],[0.24,1.45],[-0.24,1.45]]
+positions: [0..11] >> [0.65 * ($ % 4 - 1),0.72 * ($ // 4 - 1)]
+world: physics.World(laws: [physics.rigid_collisions])
+x_bounds: [-4,4]
+y_bounds: [-2.5,2.5]
+world.add_boundary(x: x_bounds, y: y_bounds)
+world.add(p: [-3,0], v: [0,0], profile: ram, sharp: 1, kinematic: 1, friction: 0.4, control: (kind: "grab",))
+world.add(p: positions_ip, v: [0,0], radius: 0.31, friction: 0.4, restitution: 0.5, control: (kind: "grab",))
+
+metal: (base: [0.54,0.15,0.03], accent: [1,0.62,0.1], frequency: 8)
+
+view: world.add_view(
+    embedding: (boundary: metal, s: 0.31, c: [0.18,0.68,0.91]),
+    modes: (x: "extend", y: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+level: [y_bounds.0,y_bounds.0]
+view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
+view.show()

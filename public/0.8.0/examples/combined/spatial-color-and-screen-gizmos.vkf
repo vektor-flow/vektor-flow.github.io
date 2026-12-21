@@ -1,0 +1,10 @@
+:.math
+
+view: .ui.viewport
+u: [0..160] / 160
+frequency: 10 ^ (2 * u)
+view.add(x: frequency_u, y: sin(4 * pi * u)_u, z: (4 * u ^ 2)_u, c: frequency_u, w: 2)
+view.add(x: [36, 56, 76]_u, y: [36, 56, 36]_u, z: [0, 24, 0]_u, units: (x: "screen", y: "screen", z: "screen"), screen_rotation: "view", w: 3, color: "steelblue")
+view.add(x: [96, 116, 136]_u, y: [36, 56, 36]_u, z: [0, 24, 0]_u, units: (x: "screen", y: "screen", z: "screen"), screen_rotation: "fixed", w: 3, color: "tomato")
+view.push(lims: (x: [1, 100], z: [0, 4], c: [1, 100]), scales: (x: "log", z: "sqrt", c: "log"), colorbar_position: "left", colorbar_alignment: "right", axis_type: "box", labels: (x: '$f$', y: '$y$', z: '$z$', c: '$f$'))
+view.show()

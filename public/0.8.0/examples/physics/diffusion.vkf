@@ -1,0 +1,20 @@
+# A point heater deposits 5 W at the middle of a tungsten rod in vacuum.
+# Switch it off. Heat still spreads toward both cold supports.
+physics: .physics
+rod: (material: "tungsten", length: 0.02, diameter: 0.00025, heater_watts: 5, ambient: 300)
+heater: (kind: "toggle", label: "Heater", value: 1)
+world: physics.World(laws: [physics.thermal_diffusion])
+world.add(p: [0,0,0], wire: rod, control: heater, id: "rod")
+
+view: world.add_view(
+    camera: (pos: [0,-11,2], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 23),
+    embedding: (marker: (s: 0.01, s_unit: "world"), filament: (turns: 0, magnification: 200),),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    show_axes: false,
+    grid_mode: "none",
+    show_coordinates: false,
+    background_color: [0.01,0.018,0.03,1]
+)
+view.add(x: [-2,-2,2,2], y: [0,0,0,0], z: [0,-0.65,-0.65,0], w: 0.13, w_unit: "world", receives_lighting: true, color: [0.51,0.35,0.23,1])
+view.show()

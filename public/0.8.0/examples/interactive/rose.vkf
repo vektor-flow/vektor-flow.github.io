@@ -1,0 +1,5 @@
+sym: .symbolic
+:.math
+u: sym.R
+view: .ui.viewport
+view.plot(p: [cos(5*u)*cos(u), cos(5*u)*sin(u)], 0 <= u <= 3.14159)

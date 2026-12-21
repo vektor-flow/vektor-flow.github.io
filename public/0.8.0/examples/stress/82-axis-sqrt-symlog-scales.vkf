@@ -1,0 +1,10 @@
+:.math
+view: .ui.viewport
+u: [0..400] / 400
+x: 100 * u
+view.add(x: x_u, y: sqrt(x)_u, w: 2, color: "steelblue")
+view.push(view_name: "sqrt", x_scale: "sqrt", axis_type: "box", x_label: '$x$', y_label: '$\sqrt{x}$')
+v: 200 * u - 100
+view.add(x: v_u, y: v_u, w: 2, color: "darkorange")
+view.push(view_name: "symlog", y_scale: "symlog", axis_type: "box", x_label: '$x$', y_label: '$x$')
+view.show()

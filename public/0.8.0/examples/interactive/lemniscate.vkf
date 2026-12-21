@@ -1,0 +1,6 @@
+sym: .symbolic
+x: sym.R
+y: sym.R
+# An implicit curve with two branches meeting at the origin.
+view: .ui.viewport
+view.plot((x ^ 2 + y ^ 2) ^ 2 = 9 * (x ^ 2 - y ^ 2))

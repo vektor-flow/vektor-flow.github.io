@@ -1,0 +1,27 @@
+# Conditional drive · 3D
+# The motor reverses at the ends. Unchanged properties carry over to the next step.
+physics: .physics
+drive(body: (p: [num:3], v: [num:3]), dt: num):
+    body.p.0 > 2? @: (v: body.v - [5,0,0] * dt,)
+    body.p.0 < -2? @: (v: body.v + [5,0,0] * dt,)
+    @: (v: body.v,)
+
+world: physics.World(laws: [drive])
+x_bounds: [-4,4]
+y_bounds: [-1.6,1.6]
+z_bounds: [-2.5,2.5]
+world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
+world.add(p: [-2.8,0,-2.08], v: [0,0.39,0.68], radius: 0.42, friction: 0.5, omega: [0,2,0], control: (kind: "grab",))
+
+view: world.add_view(
+    camera: (pos: [3,-12,5], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 28.59),
+    embedding: (s: 0.42, c: [0.98,0.43,0.12],),
+    modes: (x: "extend", y: "extend", z: "extend"),
+    axis_type: "box",
+    grid_mode: "none",
+    show_axes: false,
+    show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1]
+)
+view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
+view.show()

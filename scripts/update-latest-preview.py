@@ -24,10 +24,10 @@ def generated():
  for p in sorted(ROOT.glob('*.html')):
   dest=target+(p.name if p.name not in ['index.html','404.html'] and (preview/p.name).is_file() else '')
   if release and p.name not in ['index.html','404.html']:
-   sections={'examples.html':'examples','benchmarks.html':'benchmarks','performance.html':'benchmarks','results.html':'benchmarks','releases.html':'downloads','install.html':'downloads','downloads.html':'downloads','editor.html':'examples','compiler.html':'downloads'}
-   if p.name in sections:
-    dest=target+'#'+sections[p.name]
-   elif (ROOT/'preview/0.7.5'/p.name).is_file():
+   aliases={'results.html':'performance.html','releases.html':'install.html#downloads'}
+   if p.name in aliases:
+    dest=target+aliases[p.name]
+   elif not (preview/p.name).is_file() and (ROOT/'preview/0.7.5'/p.name).is_file():
     dest='/preview/0.7.5/'+p.name
   canonical='https://vektorflow.org'+dest
   robots='<meta name="robots" content="noindex,follow">' if p.name=='404.html' else ''

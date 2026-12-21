@@ -113,3 +113,14 @@ for row in bench['linux']['results']:
     win=next(w for w in bench['windows']['results'] if w['name']==row['name'])
     assert math.isclose(win['value'],row['expected'],rel_tol=1e-11,abs_tol=1e-11)
 print('PASS 0.8.0 downloads, browser compiler, benchmark identities and',len(gallery),'live examples')
+
+# Keep the release gallery separate from the documentation and benchmark grid.
+for page in ('index','syntax','stdlib','background','compiler','install','performance','examples'):
+    body = (root / (page+'.html')).read_text()
+    assert 'class="site-nav"' in body and 'website-layout.css' in body, page
+    assert 'href="performance.html"' in body and 'href="install.html"' in body, page
+assert 'href="examples.html"' in (root/'index.html').read_text()
+assert 'id="current-qualification"' in (root/'performance.html').read_text()
+assert 'src="examples.mjs"' in (root/'examples.html').read_text()
+for package in release['packages']:
+    assert 'downloads/'+package['file'] in (root/'install.html').read_text()

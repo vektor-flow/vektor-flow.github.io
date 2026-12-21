@@ -3308,7 +3308,8 @@ fn shadeLitBaseScaled(base: vec3<f32>, alpha: f32, worldPos: vec3<f32>, inputNor
 
 fn shadeLitBase(base: vec3<f32>, alpha: f32, worldPos: vec3<f32>, inputNormal: vec3<f32>, backfaceSpecularOff: bool) -> vec4f {
   if ((sc.receive_shadow & 2u) != 0u) {
-    return vec4f(base * (1.0 + sc.material_optics.z) + sc.material_emission.rgb, alpha * sc.alpha_mul);
+    let opacity = alpha * sc.alpha_mul;
+    return vec4f((base * (1.0 + sc.material_optics.z) + sc.material_emission.rgb) * opacity, opacity);
   }
   var specularScale = 1.0;
   if (sc.texture_params.x > 3.1 && sc.texture_params.x < 3.4) {

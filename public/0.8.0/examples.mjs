@@ -1,43 +1,17 @@
 import {bindInlineSource} from '/preview/0.7.5/editor/inline-source.mjs';
 import './playback.mjs';
 
-// A World has a running simulation clock but no finite timeline to scrub.
-async function worldControls(frame, signal) {
-  const {mountPlotToolbar} = await import('./runtime/vf-ui/vf-plot-toolbar.mjs');
-  if (signal.aborted) return;
-  const host = document.createElement('div');
-  host.className = 'vf-plot-host vf-plot-playback-host world-playback';
-  frame.append(host);
-  const send = command => frame.dispatchEvent(new CustomEvent('vf-view-command', {detail:{command}}));
-  const animation = {
-    timed:true, playing:true, rate:1,
-    toggle: () => send('play-pause'), reset: () => send('animation-reset'),
-    setRate(rate) {
-      this.rate = rate;
-      frame.dispatchEvent(new CustomEvent('vf-view-playback-rate', {detail:{rate}}));
-    }
-  };
-  const bar = mountPlotToolbar(host, {playbackOnly:true, animation});
-  frame.addEventListener('vf-view-animation-state', e => {
-    animation.playing = e.detail.playing;
-    bar.refresh();
-  }, {signal});
-  signal.addEventListener('abort', () => bar.close(), {once:true});
-}
-
-async function show(figure, source, signal, fail) {
+function show(figure, source, signal, fail) {
   const viewport = figure.querySelector('.readme-example-viewport');
   const image = figure.querySelector('img');
   const caption = figure.querySelector('figcaption');
   image.hidden = true;
   viewport.hidden = false;
   caption.textContent = 'Compiling…';
-  let close, runner;
+
   figure.setAttribute('aria-busy', 'true');
   signal.addEventListener('abort', () => {
-    close?.();
-    runner?.dispose();
-    viewport.replaceChildren();
+    frame.remove();
     viewport.hidden = true;
     caption.textContent = 'Preview';
     image.hidden = false;
@@ -46,61 +20,22 @@ async function show(figure, source, signal, fail) {
     figure.removeAttribute('data-playback');
   }, {once:true});
 
-  const [{ensureInlineRenderer, createInlineRunner}, {mountRetainedSceneResult}] = await Promise.all([
-    import('./runtime/inline-runner.mjs'), import('./runtime/inline-retained-scene-view.mjs')
-  ]);
-  if (signal.aborted) return;
-  const options = {previewGeometry:true};
-  const release = await (await fetch('./runtime/current-compiler-release.json', {signal})).json();
-  if (signal.aborted) return;
-  runner = createInlineRunner({
-    moduleURL:release.package.module, wasmUrl:release.package.wasm, dataURL:release.package.data,
-    expectedSourceBinding:release.browser_binding, releaseStaticOwner:true, timeoutMs:120000
-  });
-  const result = await runner.run(source, {signal});
-  if (signal.aborted) return;
-  if (figure.closest("#physics-pool") && result.output?.kind === "console" && result.output.stdout.startsWith('liquid-wheel\n')) {
-    caption.textContent = 'Starting liquid solver…';
-    figure.setAttribute('data-playback','');
-    const {runWheel} = await import('./liquid/wheel.mjs');
-    runner.dispose();
+  const frame = document.createElement('iframe');
+  frame.title = figure.closest('.program').querySelector('h3').textContent;
+  frame.src = 'example-output.html';
+  frame.onload = async () => {
     if (signal.aborted) return;
-    await runWheel(viewport, Number(result.output.stdout.split('\n')[1]), signal, fail);
-    if (signal.aborted) return;
-    caption.textContent = 'Output';
-    figure.removeAttribute('aria-busy');
-    return;
-  }
-  if (result.output?.kind === 'console') {
-    const text = document.createElement('pre');
-    text.textContent = result.output.stdout || "Program finished without output.";
-    viewport.replaceChildren(text);
-    caption.textContent = 'Output';
-    figure.removeAttribute('aria-busy');
-    return;
-  }
-  const packets = result.packets;
-  const generation = result.temporal?.generation;
-  const timed = Boolean(generation);
-  figure.toggleAttribute('data-playback', timed);
-  if (generation) {
-    options.temporalGeneration = generation;
-    options.sampleTemporal = time => runner.sample(time, generation);
-  }
-  caption.textContent = 'Rendering…';
-  await ensureInlineRenderer();
-  if (signal.aborted) return;
-  const world = packets.some(p => p.metadata.scene.world_time != null);
-  if (!timed || world) for (const packet of packets) packet.metadata.scene.toolbar = false;
-  close = mountRetainedSceneResult(viewport, packets, options);
-  if (world) await worldControls(viewport.querySelector('.vf-frame'), signal);
-  const presented = await close.presented;
-  if (signal.aborted) return;
-  if (presented === null) throw new Error('The plot closed before drawing its first frame.');
-  caption.textContent = 'Output';
-  figure.removeAttribute('aria-busy');
-  if (figure.hasAttribute('data-pause-on-load'))
-    viewport.querySelector('button[aria-keyshortcuts="Space"]:not([hidden])')?.click();
+    try {
+      await frame.contentWindow.runExample(source);
+      if (signal.aborted) return;
+      caption.textContent = 'Output';
+      figure.removeAttribute('aria-busy');
+      if (figure.hasAttribute('data-pause-on-load'))
+        frame.contentDocument.querySelector('button[aria-keyshortcuts="Space"]:not([hidden])')?.click();
+    } catch (error) { fail(error); }
+  };
+  figure.setAttribute('data-playback','');
+  viewport.replaceChildren(frame);
 }
 
 let active;
@@ -135,8 +70,17 @@ function edit(program) {
   input.addEventListener('scroll', () => { gutter.scrollTop = input.scrollTop; });
   const button = box.querySelector('.readme-example-play');
   button.addEventListener('click', () => {
+    if (active?.button === button) return active.abort();
     active?.abort();
     const owner = active = new AbortController();
+    owner.button = button;
+    button.firstChild.textContent = '■';
+    button.lastChild.textContent = ' Stop';
+    owner.signal.addEventListener('abort', () => {
+      active = null;
+      button.firstChild.textContent = '▶';
+      button.lastChild.textContent = ' Run';
+    }, {once:true});
     figure.tabIndex = -1;
     figure.focus({preventScroll:true});
     function fail(error) {
@@ -145,7 +89,7 @@ function edit(program) {
       figure.querySelector('img').hidden = true;
       figure.querySelector('figcaption').textContent = 'Run failed — ' + error.message;
     }
-    show(figure, input.value, owner.signal, fail).catch(fail);
+    show(figure, input.value, owner.signal, fail);
     figure.scrollIntoView({block:'center', behavior:'instant'});
   });
   input.addEventListener('keydown', event => {

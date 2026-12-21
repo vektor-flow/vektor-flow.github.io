@@ -37,6 +37,10 @@ for item in release['packages']:
 for line in (root/'downloads/SHA256SUMS.txt').read_text().splitlines():
     digest,name=line.split()
     assert sha((root/'downloads'/name).read_bytes())==digest,name
+preview = load('runtime/gallery-compiler.json')
+assert preview['status'] == 'preview'
+for name,digest in preview['sha256'].items():
+    assert sha((base/'preview'/name).read_bytes()) == digest,name
 gallery = load('examples.json')
 assert set(release['examples']) == {str(f.relative_to(root/'examples')) for f in (root/'examples').rglob('*.vkf')}
 # The curated gallery is a subset of the full downloadable collection.
@@ -50,6 +54,7 @@ for name in release['examples']:
     assert image.startswith(b'\xff\xd8') and sha(image)==release['examples'][name]['image'],name
 assert set(release['studio'])=={str(f.relative_to(root)) for f in (root/'studio').rglob('*.vkf')}
 with zipfile.ZipFile(root/'downloads/vkf-0.8.0-examples.zip') as package:
+    assert not any(name.startswith('liquid/') for name in package.namelist())
     for name,digest in release['studio'].items():
         assert sha(package.read(name))==digest==sha((root/name).read_bytes()),name
     for name,evidence in release['examples'].items():

@@ -1674,13 +1674,36 @@ view.show()
 </code></pre>
 <figure><figcaption>Preview</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/trap.vkf.jpg" alt="Rotating trap · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-pool" class="program"><h3>Example 7.14 · Water wheel · 2D</h3>
-<pre tabindex="0"><code class="language-vkf"># Angular drive for the one-metre liquid wheel.
-# Drag the rim to move the baffles through the water.
+<pre tabindex="0"><code class="language-vkf"># A one-metre drum. Drag its rim to change the angle.
 :.math
+physics: .physics
+radius: 0.5
 rpm: 6
-radians_per_second: rpm * 2 * pi / 60
-:: "liquid-wheel"
-:: radians_per_second
+spacing: 0.01
+# Stagger equal-mass samples on a triangular lattice.
+seed: [0..1700]
+water: seed &gt;&gt; [spacing * ($ % 63 - 31 + 0.5 * (($ // 63) % 2)),
+                -0.35 + spacing * sqrt(3) / 2 * ($ // 63)]
+# Endpoint pairs in the rotating frame, in metres.
+baffles: [
+    [radius,0],[0.35,0], [0,radius],[0,0.35],
+    [-radius,0],[-0.35,0], [0,-radius],[0,-0.37],
+    [-0.22,0.175],[-0.075,0.135], [0.075,-0.045],[0.215,-0.095],
+    [-0.105,-0.085],[0.02,0.01]
+]
+drum: (center: [0,0], radius: radius, segments: baffles,
+       thickness: 0.012, angle: 0, spacing: spacing)
+world: physics.World(laws: [physics.liquid, physics.gravity, physics.whitecaps])
+world.add(p: water_ip, material: "water", container: drum,
+          omega: rpm * 2 * pi / 60, control: (kind: "grab",))
+# Change style to "artistic" without changing the fluid.
+surface: (kind: "water", style: "realistic", optical_index: 1.333,
+          base: [0.22,0.55,0.68], accent: [0.92,0.97,1])
+view: world.add_view(embedding: (water: surface,),
+    x_lim: [-0.64,0.64], y_lim: [-0.56,0.56],
+    axis_type: "box", grid_mode: "none", show_axes: false,
+    show_coordinates: false, background_color: [0.035,0.052,0.058,1])
+view.show()
 </code></pre>
 <figure><figcaption>Preview</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/pool.vkf.jpg" alt="Water wheel · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-pool" class="program"><h3>Example 7.15 · Stone impact · 3D</h3>
@@ -1694,10 +1717,10 @@ rows: 33
 cell: 8 / (columns - 1)
 grid: [0..(columns * rows - 1)]
 surface: grid &gt;&gt; [($ % columns) * cell - 4, ($ // columns) * cell - 2,0]
-rock: (axes: [0.59,0.46,0.44], roughness: 0.24, seed: 39)
+rock: (axes: [0.59,0.46,0.44], roughness: 0.12, seed: 39, samples: 160)
 world: physics.World(laws: [physics.shallow_water, physics.buoyancy, physics.whitecaps, physics.gravity, physics.rigid_collisions])
 world.add_boundary(x: [-4,4], y: [-2,2], z: [-depth,4])
-world.add(p: surface_ip, depth: depth, drag: 0.045)
+world.add(p: surface_ip, material: "water", depth: depth, drag: 0.045)
 world.add(p: [-0.74,0,2.55], v: [0.91,0.15,0], omega: [0.2,1.3,0.4], dist: rock, mass: 1060, friction: 0.68, static_friction: 0.78, rolling: 0.12, restitution: 0.12, control: (kind: "grab",))
 
 water: (kind: "water", optical_index: 1.333)
@@ -1777,12 +1800,12 @@ x_bounds: [-3,3]
 y_bounds: [-2,2]
 z_bounds: [-2.5,2.5]
 world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
-world.add(p: [0,0,-0.56], v: [0,0,0], dist: deflector, friction: 0.62, rolling: 0.08, kinematic: 1, control: (kind: "grab",))
-world.add(p: positions_ip, v: [0,0,0], dist: shape, friction: 0.5, static_friction: 0.64, rolling: 0.08, restitution_threshold: 0.2, restitution: 0.28, control: (kind: "grab",))
+world.add(p: [0,0,-0.56], v: [0,0,0], dist: deflector, sharp: 1, friction: 0.62, rolling: 0.08, kinematic: 1, control: (kind: "grab",))
+world.add(p: positions_ip, v: [0,0,0], dist: shape, sharp: 1, friction: 0.5, static_friction: 0.64, rolling: 0.08, restitution_threshold: 0.2, restitution: 0.28, control: (kind: "grab",))
 
 view: world.add_view(
     camera: (pos: [5,-10,5], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 30.16),
-    embedding: (boundary: (kind: "stone", species: "mixed", grain_scale: 0.28),),
+    embedding: (boundary: (base: [0.19,0.27,0.36], accent: [0.84,0.65,0.42]),),
     modes: (x: "extend", y: "extend", z: "extend"),
     axis_type: "box",
     grid_mode: "none",
@@ -1835,9 +1858,9 @@ x_bounds: [-2.7,2.7]
 y_bounds: [-2,2]
 z_bounds: [-1.6,2.4]
 world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
-world.add(p: centers_ip, v: [0,0,0], dist: dist, friction: 0.68, static_friction: 0.78, rolling: 0.12, restitution: 0.12, restitution_threshold: 0.15, control: (kind: "grab",))
+world.add(p: centers_ip, v: [0,0,0], dist: dist, sharp: 1, friction: 0.68, static_friction: 0.78, rolling: 0.12, restitution: 0.12, restitution_threshold: 0.15, control: (kind: "grab",))
 
-stone: (kind: "stone", species: "mixed", grain_scale: 0.28)
+stone: (base: [0.19,0.27,0.36], accent: [0.84,0.65,0.42])
 
 view: world.add_view(
     camera: (pos: [4,-10,8], target: [0,0,-0.35], up: [0,0,1], projection: "perspective", fov: 25.63),

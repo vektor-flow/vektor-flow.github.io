@@ -1,4 +1,3 @@
-@import url("./runtime/vf-ui/vf-plot-toolbar.css");
 .program { margin-block: 1.5rem 2rem; }
 .program .readme-example { margin: 0; }
 .program .readme-example-bar { flex-wrap: nowrap; padding: 5px 10px; min-height: 0; }
@@ -18,13 +17,9 @@
 .program img { display: block; width: 100%; height: auto; }
 .program [hidden] { display: none; }
 .program .readme-example-viewport { aspect-ratio: 857 / 692; min-height: 300px; width: 100%; }
-.program .readme-example-retained-layer { position: relative; height: 100%; min-height: 0; }
-.program .vf-frame { inset: 0; width: 100%; height: 100%; }
 @media (max-width: 600px) {
   .program pre, .program pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
-.program .vf-frame > .world-playback { position: absolute; inset: auto 0 0; z-index: 4; }
-.program .world-playback > .vf-plot-toolbar { justify-content: center; }
 .program .source-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); background: #0d1117; }
 .program .numbers {
   height: 0; min-height: 100%; box-sizing: border-box; padding: 16px 10px;
@@ -33,7 +28,4 @@
   font: 400 16px/24px ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .program figcaption { overflow-wrap: anywhere; }
-.program .liquid-wheel { position: relative; }
-.program .liquid-wheel canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
-.program .liquid-wheel canvas:active { cursor: grabbing; }
-.program .liquid-wheel .world-playback { position: absolute; inset: auto 0 0; }
+.program iframe { display: block; width: 100%; height: 100%; border: 0; }

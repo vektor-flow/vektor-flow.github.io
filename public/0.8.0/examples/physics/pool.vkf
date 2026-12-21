@@ -1,7 +1,30 @@
-# Angular drive for the one-metre liquid wheel.
-# Drag the rim to move the baffles through the water.
+# A one-metre drum. Drag its rim to change the angle.
 :.math
+physics: .physics
+radius: 0.5
 rpm: 6
-radians_per_second: rpm * 2 * pi / 60
-:: "liquid-wheel"
-:: radians_per_second
+spacing: 0.01
+# Stagger equal-mass samples on a triangular lattice.
+seed: [0..1700]
+water: seed >> [spacing * ($ % 63 - 31 + 0.5 * (($ // 63) % 2)),
+                -0.35 + spacing * sqrt(3) / 2 * ($ // 63)]
+# Endpoint pairs in the rotating frame, in metres.
+baffles: [
+    [radius,0],[0.35,0], [0,radius],[0,0.35],
+    [-radius,0],[-0.35,0], [0,-radius],[0,-0.37],
+    [-0.22,0.175],[-0.075,0.135], [0.075,-0.045],[0.215,-0.095],
+    [-0.105,-0.085],[0.02,0.01]
+]
+drum: (center: [0,0], radius: radius, segments: baffles,
+       thickness: 0.012, angle: 0, spacing: spacing)
+world: physics.World(laws: [physics.liquid, physics.gravity, physics.whitecaps])
+world.add(p: water_ip, material: "water", container: drum,
+          omega: rpm * 2 * pi / 60, control: (kind: "grab",))
+# Change style to "artistic" without changing the fluid.
+surface: (kind: "water", style: "realistic", optical_index: 1.333,
+          base: [0.22,0.55,0.68], accent: [0.92,0.97,1])
+view: world.add_view(embedding: (water: surface,),
+    x_lim: [-0.64,0.64], y_lim: [-0.56,0.56],
+    axis_type: "box", grid_mode: "none", show_axes: false,
+    show_coordinates: false, background_color: [0.035,0.052,0.058,1])
+view.show()

@@ -8,9 +8,9 @@ x_bounds: [-2.7,2.7]
 y_bounds: [-2,2]
 z_bounds: [-1.6,2.4]
 world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
-world.add(p: centers_ip, v: [0,0,0], dist: dist, friction: 0.68, static_friction: 0.78, rolling: 0.12, restitution: 0.12, restitution_threshold: 0.15, control: (kind: "grab",))
+world.add(p: centers_ip, v: [0,0,0], dist: dist, sharp: 1, friction: 0.68, static_friction: 0.78, rolling: 0.12, restitution: 0.12, restitution_threshold: 0.15, control: (kind: "grab",))
 
-stone: (kind: "stone", species: "mixed", grain_scale: 0.28)
+stone: (base: [0.19,0.27,0.36], accent: [0.84,0.65,0.42])
 
 view: world.add_view(
     camera: (pos: [4,-10,8], target: [0,0,-0.35], up: [0,0,1], projection: "perspective", fov: 25.63),

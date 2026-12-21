@@ -7,7 +7,8 @@ document.addEventListener('keydown', event => {
       event.target.closest('input,textarea,select,button,a,summary,[role="textbox"],[role="button"]')) return;
   const output = document.querySelector('figure[data-playback]:hover, .vf-frame:hover');
   if (!output) return;
-  const button = output.querySelector('button[aria-keyshortcuts="Space"]:not([hidden])');
+  const controls = output.querySelector("iframe")?.contentDocument ?? output;
+  const button = controls.querySelector('button[aria-keyshortcuts="Space"]:not([hidden])');
   if (!button && !output.hasAttribute('aria-busy')) return;
   event.preventDefault();
   event.stopPropagation();

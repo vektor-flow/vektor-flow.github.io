@@ -400,7 +400,7 @@ export function mountRetainedSceneResult(container, packets, {
     root.addEventListener("vf-view-playback-rate",playbackRateChanged);
     toolbarCleanup.push(()=>{root.removeEventListener("vf-view-command",animationCommand);root.removeEventListener("vf-view-playback-rate",playbackRateChanged);});
     const grid = scene.grid_cell === true ? gridFrames.get(scene.parent_window) : null;
-    const timed = orbitOnly || retainedSceneTemporalLayers(scene).length > 0 ||
+    const timed = scene.world_time != null || orbitOnly || retainedSceneTemporalLayers(scene).length > 0 ||
       (grid && grid.some(member => retainedSceneTemporalLayers(
         ownedPackets[frames.indexOf(member)].metadata.scene).length > 0));
     if (timed || animated) {

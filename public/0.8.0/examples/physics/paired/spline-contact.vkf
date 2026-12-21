@@ -9,12 +9,12 @@ x_bounds: [-3,3]
 y_bounds: [-2,2]
 z_bounds: [-2.5,2.5]
 world.add_boundary(x: x_bounds, y: y_bounds, z: z_bounds)
-world.add(p: [0,0,-0.56], v: [0,0,0], dist: deflector, friction: 0.62, rolling: 0.08, kinematic: 1, control: (kind: "grab",))
-world.add(p: positions_ip, v: [0,0,0], dist: shape, friction: 0.5, static_friction: 0.64, rolling: 0.08, restitution_threshold: 0.2, restitution: 0.28, control: (kind: "grab",))
+world.add(p: [0,0,-0.56], v: [0,0,0], dist: deflector, sharp: 1, friction: 0.62, rolling: 0.08, kinematic: 1, control: (kind: "grab",))
+world.add(p: positions_ip, v: [0,0,0], dist: shape, sharp: 1, friction: 0.5, static_friction: 0.64, rolling: 0.08, restitution_threshold: 0.2, restitution: 0.28, control: (kind: "grab",))
 
 view: world.add_view(
     camera: (pos: [5,-10,5], target: [0,0,0], up: [0,0,1], projection: "perspective", fov: 30.16),
-    embedding: (boundary: (kind: "stone", species: "mixed", grain_scale: 0.28),),
+    embedding: (boundary: (base: [0.19,0.27,0.36], accent: [0.84,0.65,0.42]),),
     modes: (x: "extend", y: "extend", z: "extend"),
     axis_type: "box",
     grid_mode: "none",

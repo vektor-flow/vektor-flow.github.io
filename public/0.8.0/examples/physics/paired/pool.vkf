@@ -8,10 +8,10 @@ rows: 33
 cell: 8 / (columns - 1)
 grid: [0..(columns * rows - 1)]
 surface: grid >> [($ % columns) * cell - 4, ($ // columns) * cell - 2,0]
-rock: (axes: [0.59,0.46,0.44], roughness: 0.24, seed: 39)
+rock: (axes: [0.59,0.46,0.44], roughness: 0.12, seed: 39, samples: 160)
 world: physics.World(laws: [physics.shallow_water, physics.buoyancy, physics.whitecaps, physics.gravity, physics.rigid_collisions])
 world.add_boundary(x: [-4,4], y: [-2,2], z: [-depth,4])
-world.add(p: surface_ip, depth: depth, drag: 0.045)
+world.add(p: surface_ip, material: "water", depth: depth, drag: 0.045)
 world.add(p: [-0.74,0,2.55], v: [0.91,0.15,0], omega: [0.2,1.3,0.4], dist: rock, mass: 1060, friction: 0.68, static_friction: 0.78, rolling: 0.12, restitution: 0.12, control: (kind: "grab",))
 
 water: (kind: "water", optical_index: 1.333)

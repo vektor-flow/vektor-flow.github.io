@@ -46,7 +46,7 @@ if (destination.href !== location.href) location.replace(destination.href);
 '''
   if release:
    entries[p]=entries[p].replace(" — latest preview","").replace("Open the latest Vektor Flow preview","Open Vektor Flow")
- entries[ROOT/'sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://vektorflow.org'+target+(p.name if p.name!='index.html' else '')+'</loc></url>' for p in sorted(preview.glob('*.html')) if p.name!='404.html')+'</urlset>\n'
+ entries[ROOT/'sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://vektorflow.org'+target+(p.name if p.name!='index.html' else '')+'</loc></url>' for p in sorted(preview.glob('*.html')) if p.name not in ('404.html','example-output.html'))+'</urlset>\n'
  return entries
 if __name__=='__main__':
  for p,s in generated().items():p.write_text(s)

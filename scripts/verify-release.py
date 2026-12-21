@@ -127,6 +127,7 @@ examples = (root/'examples.html').read_text()
 assert 'src="examples.mjs"' in examples and not re.search(r'<(iframe|button|textarea|select)\b', examples)
 blocks = re.findall(r'<section id="([^"]+)" class="program">(.*?)</section>', examples, re.S)
 assert len(blocks) == len(gallery)
+assert sum("<figure data-playback>" in block for _, block in blocks) == 59
 assert {key for key, _ in blocks} == {e['file'][:-4].replace('/', '-') for e in gallery}
 for key, block in blocks:
     name = re.search(r'<img [^>]*src="output/([^"]+)\.jpg"', block)[1]
@@ -134,7 +135,8 @@ for key, block in blocks:
     source = (root/'examples'/name).read_text()
     assert '<code class="language-vkf">'+html.escape(source, quote=False)+'</code>' in block, name
     interactive = bool(re.search(r'\b(?:draggable|selectable):\s*true', source))
-    assert ('class="readme-example-viewport"' in block) == interactive, name
+    timed = '<figure data-playback>' in block
+    assert ('class="readme-example-viewport"' in block) == (interactive or timed), name
     if interactive:
         packets = load('output/scenes/'+key+'.json')
         assert any(mesh.get('draggable') or mesh.get('selectable')

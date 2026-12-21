@@ -1,30 +1,60 @@
-# Water wheel · 2D
-# Drag the rim in a circle. Release to let the current turn the wheel.
+# Water inside a one-metre wheel · 2D
+# A half-full drum. The blades drive the first sloshing mode.
 :.math
-physics: .physics
-volume: 9.6
-depth: volume / 8
-x: [0..128] / 16 - 4
-surface: x >> [$,0]
-velocity: x >> [1.6 * exp(-2 * ($ + 2.2) ^ 2),0]
-rotor: (blades: 12, radius: 1.18, height: 0.72, blade_length: 0.29, inertia: 96, damping: 1.8)
-world: physics.World(laws: [physics.shallow_water, physics.whitecaps])
-world.add(p: surface_ip, v: velocity_ip, depth: depth, drag: 0.045, paddle: rotor, omega: -2.6, control: (kind: "grab",))
+radius: 0.5
+wind: 0.012
+t: [0..48] / 6
+angle: pi * t / 4 + 0.22
+drive: 4 * angle
+# Forced gravity wave with short wind ripples.
+k: pi / (2 * radius)
+omega: pi
+shift: 0.13 * omega^2 / (9.81 * k - omega^2)
+height(phase: num, u: num):
+    (1-u^2) * (shift * sin(pi*u) * sin(phase) + wind * sin(15*u-phase*3))
 
-water: (kind: "water", base: [0.72,0.42,0.21], accent: [1,0.78,0.39])
+u: [0..80] / 40 - 1
+x: radius * u
+y: height(drive_t, u_u)
+j: [0..161]
+q: (j // 2) / 40 - 1
+bottom: -radius * sqrt(1-q^2)
+wet: height(drive_t, q_u) * (j % 2)_u + bottom_u * (1-j % 2)_u
+faces: [0..159] >> [$,$+1+($%2),$+2-($%2)]
 
-view: world.add_view(
-    embedding: (water: water,),
-    x_lim: [-4.25,4.25],
-    y_lim: [-1.45,2.2],
-    modes: (x: "extend", y: "extend"),
-    axis_type: "box",
-    grid_mode: "none",
-    show_axes: false,
-    show_coordinates: false,
-    background_color: [0.035,0.068,0.105,1]
-)
-bank: [-4,4]
-level: [-depth,-depth]
-view.add(x: bank_u, y: level_u, w: 6, color: [0.48,0.43,0.35,1], pickable: false)
+water_x: 0*t_t + radius*q_u
+water_z: 0*water_x_tu
+surface_x: 0*t_t + x_u
+# Rotate the four rim blades and three interior baffles.
+ax: [0.5,0.35,0,0,-0.5,-0.35,0,0,-0.22,-0.075,0.075,0.215,-0.105,0.02]
+ay: [0,0,0.5,0.35,0,0,-0.5,-0.35,0.175,0.135,-0.055,-0.115,-0.25,-0.155]
+# Give each blade a finite thickness.
+b: [0..27]
+bx: b >> ax[$ // 2] + 0.06*(2*($%2)-1)*(ay[2*($//4)+1]-ay[2*($//4)])
+by: b >> ay[$ // 2] - 0.06*(2*($%2)-1)*(ax[2*($//4)+1]-ax[2*($//4)])
+blades: [0..13] >> [2*$-($%2),2*$+1,2*$+2-2*($%2)]
+blade_x: cos(angle_t)*bx_u - sin(angle_t)*by_u
+blade_y: sin(angle_t)*bx_u + cos(angle_t)*by_u
+blade_z: 0*blade_x_tu - 0.006
+# Stones behind the transparent water.
+stone(cx: num, cy: num, r: num):
+    [0..11] >> [cx + r*(1 + 0.13*sin(17*$))*cos(pi*$/6), cy + 0.74*r*sin(pi*$/6), -0.02]
+rocks: [stone(-0.19,-0.36,0.082),stone(-0.08,-0.425,0.054),stone(0.15,-0.385,0.073),stone(0.24,-0.34,0.045)]
+fan: [1..10] >> [0,$,$+1]
+view: .ui.viewport
+view.add(p: rocks_iup, faces: fan_fm, color: [0.55,0.55,0.52,1], texture: (kind: "stone", species: "warm-granite", grain_scale: 0.1))
+view.add(x: water_x_tu, y: wet_tu, z: water_z_tu, faces: faces_fm, t: t, color: [0.04,0.64,0.91,0.54])
+view.add(x: surface_x_tu, y: y_tu, t: t, color: [0.57,0.96,1,1], w: 2)
+a: [0..160] * pi / 80
+view.add(x: blade_x_tu, y: blade_y_tu, z: blade_z_tu, faces: blades_fm, t: t, color: [0.66,0.4,0.2,1])
+# Foam follows the moving crests.
+i: [0..139]
+f: 0.96*sin(0.06*sin(drive_t) + 17*i_i)
+foam_x: radius*f
+foam_y: height(drive_t,f_ti) + 0.012*sin(drive_t + 33*i_i)^3
+view.add(x: foam_x_ti, y: foam_y_ti, s: 1.8, t: t, color: [0.87,0.99,1,0.89])
+view.add(x: radius*cos(a_u), y: radius*sin(a_u), w: 5, color: [0.79,0.88,0.9,1])
+view.push(axis_type: "box", t_mode: "repeat", x_lim: [-0.68,0.68], y_lim: [-0.56,0.56],
+    camera: (pos: [0,0,1.62], target: [0,0,0], up: [0,1,0], projection: "perspective", fov: 44), grid_mode: "none", show_axes: false, show_coordinates: false,
+    background_color: [0.035,0.068,0.105,1])
 view.show()

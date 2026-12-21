@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><meta content="VKF programs and their output, from curves and surfaces to physics and typeset mathematics." name="description"/><title>Examples · Vektor Flow</title><link href="https://vektorflow.org/0.8.0/examples.html" rel="canonical"/><link href="/preview/0.7.5/site.css?v=9a57163da0fdcdd6" rel="stylesheet"/><link href="/preview/0.7.5/website-layout.css?v=531c8e015a592290" rel="stylesheet"/><link href="data:," rel="icon"/><link rel="stylesheet" href="examples.css"/></head><body class="remake"><a class="skip-link" href="#content">Skip to content</a><header class="site-nav"><a class="wordmark" href="index.html">Vektor Flow<span class="release-version">0.8.0</span></a><details class="site-menu"><summary>Menu</summary><nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Std Lib</a><a href="background.html">Background</a><a href="compiler.html">Compiler</a><a href="install.html">Get Started</a><a href="performance.html">Performance</a></nav></details></header><main id="content"><article class="guide-page readme"><header id="examples"><h1>Examples</h1><p>VKF draws curves, surfaces and physical models from equations and data. In the first example, the angle <code>u</code> traces five petals as it goes from zero to π.</p></header>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><meta content="VKF programs and their output, from curves and surfaces to physics and typeset mathematics." name="description"/><title>Examples · Vektor Flow</title><link href="https://vektorflow.org/0.8.0/examples.html" rel="canonical"/><link href="/preview/0.7.5/site.css?v=9a57163da0fdcdd6" rel="stylesheet"/><link href="/preview/0.7.5/website-layout.css?v=531c8e015a592290" rel="stylesheet"/><link href="data:," rel="icon"/><link rel="stylesheet" href="examples.css"/></head><body class="remake"><a class="skip-link" href="#content">Skip to content</a><header class="site-nav"><a class="wordmark" href="index.html">Vektor Flow<span class="release-version">0.8.0</span></a><details class="site-menu"><summary>Menu</summary><nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Std Lib</a><a href="background.html">Background</a><a href="compiler.html">Compiler</a><a href="install.html">Get Started</a><a href="performance.html">Performance</a></nav></details></header><main id="content"><article class="guide-page readme"><header id="examples"><h1>Examples</h1><p>VKF draws curves, surfaces and physical models from equations and data. Hover over an animation and press <kbd>Space</kbd> to pause or play. Animations restart when you scroll back to them.</p></header>
 <nav class="chapter-nav" aria-label="Examples"><a href="#plots">Plots</a><a href="#implicit">Implicit curves and surfaces</a><a href="#motion">Physics</a><a href="#latex">Typeset mathematics</a></nav>
 <section class="chapter" id="plots"><h2>Plots</h2>
 <section id="interactive-rose" class="program"><h3>Five-petal rose</h3>
@@ -298,7 +298,7 @@ t: sym.R
 view: .ui.viewport
 view.plot(p: [cos(pi * t), sin(pi * t)], s: 10 + 5 * cos(2 * pi * t))
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/computed-size.vkf.jpg" alt="Moving point · size over time"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/computed-size.vkf.jpg" alt="Moving point · size over time"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-11" class="program"><h3>Small values</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 viewport: .ui.viewport
@@ -431,7 +431,7 @@ view.add_object(lamp, p: positions_ip, c: colors_tc, t: time)
 view.push(t_mode: "repeat")
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/interactive/object-lamp.vkf.jpg" alt="Lamps · animated color"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/interactive/object-lamp.vkf.jpg" alt="Lamps · animated color"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-17" class="program"><h3>Ripple surface</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 viewport: .ui.viewport
@@ -477,7 +477,7 @@ t: sym.R
 view: .ui.viewport
 view.plot(x ^ 2 + y ^ 2 = 1 + cos(pi * t) / 4)
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/relation-implicit-moving-circle.vkf.jpg" alt="Implicit curve · breathing circle"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/relation-implicit-moving-circle.vkf.jpg" alt="Implicit curve · breathing circle"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-curve-family" class="program"><h3>Four translated curves</h3>
 <pre tabindex="0"><code class="language-vkf">sym: .symbolic
 :.math
@@ -517,7 +517,7 @@ plot_view.extend(x: x_tu, y: later_tu, time_step: 0.25, view_name: names_j)
 plot_view.push(axis_type: "open", grid_mode: "lines", labels: (x: '$x$', y: '$f(x)$'), t_mode: "clamp")
 plot_view.show(initial_view: "Zoomed signal")
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/candidate/named-view-time-extend.vkf.jpg" alt="Named view time extend"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/candidate/named-view-time-extend.vkf.jpg" alt="Named view time extend"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="candidate-custom-pixel-scales" class="program"><h3>Custom pixel scales</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 bend(v: num): 1 - v * v
@@ -538,7 +538,7 @@ t: sym.R
 view: .ui.viewport
 view.plot(p: [u, sin(u - pi * t)], w: 0.1 + 0.075 * cos(2 * u + pi * t), w_unit: "world")
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/computed-combined-style.vkf.jpg" alt="Travelling wave · width along the curve"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/computed-combined-style.vkf.jpg" alt="Travelling wave · width along the curve"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-integer-family" class="program"><h3>Integer translations · squared bound</h3>
 <pre tabindex="0"><code class="language-vkf">sym: .symbolic
 :.math
@@ -594,7 +594,7 @@ view.add(x: x_tu, y: y_tu, t: t, w: 2)
 view.push(t_lim: [1, 4], t_scale: bend, t_mode: "mirror", axis_type: "box", x_lim: [0, 1], y_lim: [-1.25, 1.25])
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/candidate/custom-time-scale.vkf.jpg" alt="Custom time scale"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/candidate/custom-time-scale.vkf.jpg" alt="Custom time scale"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-patch" class="program"><h3>Bounded parametric surface</h3>
 <pre tabindex="0"><code class="language-vkf">sym: .symbolic
 x: sym.R
@@ -672,7 +672,7 @@ t: sym.R
 view: .ui.viewport
 view.plot(x ^ 2 + y ^ 2 + z ^ 2 = 1 + sin(t) / 3)
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/relation-implicit-moving-surface.vkf.jpg" alt="Implicit surface · pulsing sphere"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/symbolic/contract/relation-implicit-moving-surface.vkf.jpg" alt="Implicit surface · pulsing sphere"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-brick-pair" class="program"><h3>Nested objects · pairs of bricks</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 brick(c: [num:3], roughness: num=0.85):
@@ -709,7 +709,7 @@ view: .ui.viewport
 view.add(x: x_tu, y: y_tu, t: t, c: [0.18, 0.65, 0.95, 1])
 view.push(axis_type: "cross", grid_mode: "lines", x_lim: [-8, 8], y_lim: [-2.5, 2.5], x_label: '$x$', y_label: "Amplitude sweep", t_mode: "mirror")
 view.show()</code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/25.vkf.jpg" alt="Animated curve"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/25.vkf.jpg" alt="Animated curve"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-78-3d-time-reference" class="program"><h3>3D time reference</h3>
 <pre tabindex="0"><code class="language-vkf">math: .math
 u: [0..400] / 400
@@ -724,7 +724,7 @@ view.add(x: x_ti, y: y_ti, z: z_ti, s: 6, t: t, color: [0.12, 0.47, 0.71, 1])
 view.push(axis_type: "cross", grid_mode: "lines", x_label: "Position", y_label: "Signal")
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/78-3d-time-reference.vkf.jpg" alt="3D time reference"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/78-3d-time-reference.vkf.jpg" alt="3D time reference"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="candidate-screen-rotation" class="program"><h3>Screen rotation</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 view: .ui.viewport
@@ -748,7 +748,7 @@ t: sym.R
 view: .ui.viewport
 view.plot(x ^ 2 + 2 * y ^ 2 + 3 * z ^ 2 &lt;= 2 + sin(t) / 2)
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/interactive/ellipsoid.vkf.jpg" alt="Moving inequality · solid ellipsoid"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/interactive/ellipsoid.vkf.jpg" alt="Moving inequality · solid ellipsoid"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-bounded-family" class="program"><h3>Integer translations · bounded</h3>
 <pre tabindex="0"><code class="language-vkf">sym: .symbolic
 :.math
@@ -774,7 +774,7 @@ viewport.add(x:x_ti,y:y_ti,z:z_ti,s:8,t:ta,color:[0.12,0.47,0.71,1])
 viewport.add(x:x2_ti,y:y2_ti,z:z2_ti,s:8,t:tb,color:[0.84,0.15,0.16,1])
 viewport.push(t_mode:"mirror")
 viewport.show()</code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/28.vkf.jpg" alt="Two time scales"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/28.vkf.jpg" alt="Two time scales"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="candidate-named-views-cameras" class="program"><h3>Named views cameras</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 
@@ -834,7 +834,7 @@ viewport.add(x:x_ti,y:y_ti,z:z_ti,s:8,t:t,color:[0.12,0.47,0.71,1])
 viewport.add(x:cos(q)_U,y:sin(q)_U,w:2,color:[0.5,0.5,0.5,1])
 viewport.push()
 viewport.show()</code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/29.vkf.jpg" alt="Moving points"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/29.vkf.jpg" alt="Moving points"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-81-axis-log-scale" class="program"><h3>Axis log scale</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 view: .ui.viewport
@@ -865,7 +865,7 @@ z:0*x_ti
 win.add(x:x_ti,y:y_ti,z:z_ti,s:8,t:t,color:[0.1,0.4,0.8,1])
 win.push()
 viewport.show()</code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/31.vkf.jpg" alt="Orbit window"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/31.vkf.jpg" alt="Orbit window"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-82-axis-sqrt-symlog-scales" class="program"><h3>Axis sqrt symlog scales</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 view: .ui.viewport
@@ -894,7 +894,7 @@ view.add(x: x_tu, y: y_tu, w: sample_t, w_unit: "data", t: t, color: "steelblue"
 view.push(tick_side: "inner", tick_length: 6, edge_ticks: true, lims: (x: [0, 2], y: [-1.25, 1.25], t: [0, 2]), modes: (x: "clamp", t: "mirror"), scales: (c: "log", s: "log", w: "log"), maps: (c: "viridis", s: [4, 9, 15], w: [1, 3, 5]), colorbar_position: "bottom", axis_type: "cross", grid_mode: "lines")
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/combined/animated-sizes-widths-and-colors.vkf.jpg" alt="Animated sizes widths and colors"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/combined/animated-sizes-widths-and-colors.vkf.jpg" alt="Animated sizes widths and colors"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-annulus" class="program"><h3>Annular region</h3>
 <pre tabindex="0"><code class="language-vkf">sym: .symbolic
 :.math
@@ -1037,7 +1037,7 @@ viewport.add(x: x_ti, y: y_ti, s: 8, t: t, color: "steelblue")
 viewport.push(t_mode: "clamp", axis_type: "cross", x_lim: [-1.5, 1.5], y_lim: [-1.5, 1.5], x_label: '$x$', y_label: '$y$')
 viewport.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/85-time-mode-clamp.vkf.jpg" alt="Time mode clamp"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/85-time-mode-clamp.vkf.jpg" alt="Time mode clamp"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="interactive-beat" class="program"><h3>Wave interference</h3>
 <pre tabindex="0"><code class="language-vkf">sym: .symbolic
 :.math
@@ -1046,7 +1046,7 @@ t: sym.R
 view: .ui.viewport
 view.plot(y: sin(3*x+t) + sin(3.2*x-t))
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/interactive/beat.vkf.jpg" alt="Wave interference"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/interactive/beat.vkf.jpg" alt="Wave interference"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-20" class="program"><h3>Parametric torus</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 viewport: .ui.viewport
@@ -1153,7 +1153,7 @@ view.push(axis_type: "box", t_mode: "mirror", c_map: "inferno",
     labels: (x: '$x$', y: '$y$', c: "Radius"), colorbar_position: "right")
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/phyllotaxis.vkf.jpg" alt="Seed spirals · animated 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/phyllotaxis.vkf.jpg" alt="Seed spirals · animated 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="plotting-phase" class="program"><h3>Cyclic phase · 2D</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 
@@ -1190,7 +1190,7 @@ view.push(axis_type: "box", t_mode: "repeat", c_map: "coolwarm",
     camera: (pos: [8,-12,8], target: [0,0,0]))
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/wave.vkf.jpg" alt="Circular waves · animated 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/wave.vkf.jpg" alt="Circular waves · animated 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="plotting-terrain" class="program"><h3>Volcanic ridge · 3D</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 
@@ -1328,7 +1328,7 @@ plot_view.push(title: "Air drag (orange)", x_lim: [-0.3, 7.3], y_lim: [-1.4, 3.2
     x_label: "Distance (m)", y_label: "Height (m)", axis_type: "box", grid_mode: "lines", t_mode: "clamp")
 viewport.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/38.vkf.jpg" alt="38"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/38.vkf.jpg" alt="38"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-86-time-mode-extend" class="program"><h3>86 time mode extend</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 viewport: .ui.viewport
@@ -1340,7 +1340,7 @@ viewport.add(x: x_ti, y: y_ti, s: 8, t: t, color: "steelblue")
 viewport.push(t_mode: "extend", axis_type: "cross", x_lim: [-1.5, 1.5], y_lim: [-1.5, 1.5], x_label: '$x$', y_label: '$y$')
 viewport.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/86-time-mode-extend.vkf.jpg" alt="86 time mode extend"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/86-time-mode-extend.vkf.jpg" alt="86 time mode extend"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="stress-87-time-mode-discard" class="program"><h3>87 time mode discard</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 viewport: .ui.viewport
@@ -1352,7 +1352,7 @@ viewport.add(x: x_ti, y: y_ti, s: 8, t: t, color: "steelblue")
 viewport.push(t_mode: "discard", axis_type: "cross", x_lim: [-1.5, 1.5], y_lim: [-1.5, 1.5], x_label: '$x$', y_label: '$y$')
 viewport.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/87-time-mode-discard.vkf.jpg" alt="87 time mode discard"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/stress/87-time-mode-discard.vkf.jpg" alt="87 time mode discard"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="candidate-hidden-colorbar" class="program"><h3>Hidden colorbar</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 
@@ -1396,13 +1396,13 @@ view.plot((y - sin(2*x))^2 &lt;= 0.5, -2 &lt;= x &lt; 3, colors: (face: [0.14,0.
 view: .ui.viewport
 view.plot((x^2 + y^2 + 1)^2 - 4*x^2 &lt;= 1 + 0.8*cos(pi*t), colors: (face: [0.71,0.28,0.83,0.75], edge: "pink"))
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/merger.vkf.jpg" alt="Joining lobes · animated 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/merger.vkf.jpg" alt="Joining lobes · animated 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="plotting-ripple-region" class="program"><h3>Expanding bands · animated 2D</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 view: .ui.viewport
 view.plot(sin(x^2 + y^2 - pi*t) &lt;= 0, colors: (face: [0.04,0.50,0.58,0.65], edge: "gold"))
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/ripple-region.vkf.jpg" alt="Expanding bands · animated 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/ripple-region.vkf.jpg" alt="Expanding bands · animated 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="plotting-mixed-quadric" class="program"><h3>Cross terms · 3D</h3>
 <pre tabindex="0"><code class="language-vkf">view: .ui.viewport
 view.plot(x^2 + x*y + 2*y^2 + 0.6*z^2 = 3, colors: (face: "salmon"))
@@ -1429,13 +1429,13 @@ view.plot(sin(x)*cos(y) + sin(y)*cos(z) + sin(z)*cos(x) = 0, colors: (face: "tur
 view: .ui.viewport
 view.plot(x^4 + 2*y^4 + z^4 = 4 + 2*sin(pi*t), colors: (face: "orchid"))
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/pulse.vkf.jpg" alt="Breathing quartic · animated 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/pulse.vkf.jpg" alt="Breathing quartic · animated 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="plotting-shifted" class="program"><h3>Moving center · animated 3D</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 view: .ui.viewport
 view.plot((x - sin(pi*t))^2 + y^2 + (z - cos(pi*t))^2 = 1.5, colors: (face: "orange"))
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/shifted.vkf.jpg" alt="Moving center · animated 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/plotting/shifted.vkf.jpg" alt="Moving center · animated 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="plotting-sheet" class="program"><h3>Open and closed parameter edges · 3D</h3>
 <pre tabindex="0"><code class="language-vkf">:.math
 view: .ui.viewport
@@ -1476,7 +1476,7 @@ view.add(p: screen_up, faces: faces_fm, color: [0.17,0.88,0.67,1], show_shadows:
 view.add(p: mirror_up, faces: faces_fm, color: [0.88,0.94,1,1], reflectivity: 0.9, draggable: true, selectable: true, id: "mirror")
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/02-moving-point-shadow.vkf.jpg" alt="Moving point shadow · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/02-moving-point-shadow.vkf.jpg" alt="Moving point shadow · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-05-penumbra-lab" class="program"><h3>Penumbra lab · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Penumbra lab · 2D
 # Drag the lamp toward either slit and move the mirror. Watch the finite-source shadow widen with distance.
@@ -1543,7 +1543,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/break.vkf.jpg" alt="Billiards break · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/break.vkf.jpg" alt="Billiards break · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-14-fountain" class="program"><h3>Fountain · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Fountain · 3D
 # A ring of nozzles launches parcels at equal speed. The jets return to nozzle height under gravity.
@@ -1579,7 +1579,7 @@ view: world.add_view(
 view.add(x: (rim * cos(angle))_u, y: (rim * sin(angle))_u, z: base_u, color: [0.14,0.65,1,1], w: 5)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/14-fountain.vkf.jpg" alt="Fountain · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/14-fountain.vkf.jpg" alt="Fountain · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-cradle" class="program"><h3>Momentum transfer · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Momentum transfer
 physics: .physics
@@ -1606,7 +1606,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/cradle.vkf.jpg" alt="Momentum transfer · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/cradle.vkf.jpg" alt="Momentum transfer · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-20-thermal-plume" class="program"><h3>Thermal plume · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Thermal plume · 3D
 # Buoyancy lifts tracers. Linear drag brings their horizontal speed toward the wind speed.
@@ -1641,7 +1641,7 @@ view: world.add_view(
 view.add(p: source_ic, color: [1,0.34,0.24,1], s: 0.12, s_unit: "world", emissivity: 1)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/20-thermal-plume.vkf.jpg" alt="Thermal plume · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/20-thermal-plume.vkf.jpg" alt="Thermal plume · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-24-gas-in-a-box" class="program"><h3>Gas in a box · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Gas in a box · 3D
 # Colliding gas. Temperature scales the initial speeds. The walls reflect particles.
@@ -1674,7 +1674,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/24-gas-in-a-box.vkf.jpg" alt="Gas in a box · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/24-gas-in-a-box.vkf.jpg" alt="Gas in a box · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-25-elastic-impact" class="program"><h3>Elastic impact · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Elastic impact · 2D
 # Change the masses to compare the outgoing speeds. The walls return both bodies.
@@ -1721,7 +1721,7 @@ viewport.push(track)
 viewport.push(impact)
 viewport.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/25-elastic-impact.vkf.jpg" alt="Elastic impact · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/25-elastic-impact.vkf.jpg" alt="Elastic impact · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-33-bouncing-ball" class="program"><h3>Bouncing ball · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Bouncing ball · 2D
 # Change restitution and rerun. Gravity acts on the ball and the floor absorbs energy.
@@ -1747,7 +1747,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/33-bouncing-ball.vkf.jpg" alt="Bouncing ball · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/33-bouncing-ball.vkf.jpg" alt="Bouncing ball · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-05-penumbra-lab" class="program"><h3>Penumbra lab · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Penumbra lab · 3D
 # Drag the lamp and the screen. Compare the shadow edge at the foot of the screen and farther away.
@@ -1807,7 +1807,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/counterflow.vkf.jpg" alt="Crossing particle beams · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/counterflow.vkf.jpg" alt="Crossing particle beams · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-cascade" class="program"><h3>Falling column · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Falling column
 physics: .physics
@@ -1835,7 +1835,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/cascade.vkf.jpg" alt="Falling column · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/cascade.vkf.jpg" alt="Falling column · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-24-gas-in-a-box" class="program"><h3>Gas in a box · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Gas in a box · 2D
 # A granular gas of rubber beads. Lower restitution to dissipate energy at contact.
@@ -1863,7 +1863,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/24-gas-in-a-box.vkf.jpg" alt="Gas in a box · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/24-gas-in-a-box.vkf.jpg" alt="Gas in a box · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-launch" class="program"><h3>Crossing launches · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Crossing launches
 physics: .physics
@@ -1891,7 +1891,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/launch.vkf.jpg" alt="Crossing launches · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/launch.vkf.jpg" alt="Crossing launches · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-galaxy" class="program"><h3>Self-gravitating disk · 1,000,000 stars · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># A million equal-mass stars. Right-drag to zoom. Ctrl-drag to rotate.
 # The static Plummer halo is centered on the initial disk.
@@ -1916,7 +1916,7 @@ view: world.add_view(
 )
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/galaxy.vkf.jpg" alt="Self-gravitating disk · 1,000,000 stars · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/galaxy.vkf.jpg" alt="Self-gravitating disk · 1,000,000 stars · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-moving-profiles" class="program"><h3>Frictional cube · 100,000 spheres · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># 100,000 colliding spheres · 3D
 # Drag from the center to stir the spheres. Ctrl-drag to rotate.
@@ -1945,7 +1945,7 @@ view: world.add_view(
 view.add(x: extent_u, y: extent_v, z: extent.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/moving-profiles.vkf.jpg" alt="Frictional cube · 100,000 spheres · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/moving-profiles.vkf.jpg" alt="Frictional cube · 100,000 spheres · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-trap" class="program"><h3>Double well · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># A double well. Pull a bead across the central ridge and release it.
 physics: .physics
@@ -1975,7 +1975,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/trap.vkf.jpg" alt="Double well · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/trap.vkf.jpg" alt="Double well · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-trap" class="program"><h3>Rotating trap · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># A rotating harmonic trap. Displace a particle to excite an axial oscillation.
 physics: .physics
@@ -2009,40 +2009,70 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/trap.vkf.jpg" alt="Rotating trap · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/trap.vkf.jpg" alt="Rotating trap · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-pool" class="program"><h3>Water wheel · 2D</h3>
-<pre tabindex="0"><code class="language-vkf"># Water wheel · 2D
-# Drag the rim in a circle. Release to let the current turn the wheel.
+<pre tabindex="0"><code class="language-vkf"># Water inside a one-metre wheel · 2D
+# A half-full drum. The blades drive the first sloshing mode.
 :.math
-physics: .physics
-volume: 9.6
-depth: volume / 8
-x: [0..128] / 16 - 4
-surface: x &gt;&gt; [$,0]
-velocity: x &gt;&gt; [1.6 * exp(-2 * ($ + 2.2) ^ 2),0]
-rotor: (blades: 12, radius: 1.18, height: 0.72, blade_length: 0.29, inertia: 96, damping: 1.8)
-world: physics.World(laws: [physics.shallow_water, physics.whitecaps])
-world.add(p: surface_ip, v: velocity_ip, depth: depth, drag: 0.045, paddle: rotor, omega: -2.6, control: (kind: "grab",))
+radius: 0.5
+wind: 0.012
+t: [0..48] / 6
+angle: pi * t / 4 + 0.22
+drive: 4 * angle
+# Forced gravity wave with short wind ripples.
+k: pi / (2 * radius)
+omega: pi
+shift: 0.13 * omega^2 / (9.81 * k - omega^2)
+height(phase: num, u: num):
+    (1-u^2) * (shift * sin(pi*u) * sin(phase) + wind * sin(15*u-phase*3))
 
-water: (kind: "water", base: [0.72,0.42,0.21], accent: [1,0.78,0.39])
+u: [0..80] / 40 - 1
+x: radius * u
+y: height(drive_t, u_u)
+j: [0..161]
+q: (j // 2) / 40 - 1
+bottom: -radius * sqrt(1-q^2)
+wet: height(drive_t, q_u) * (j % 2)_u + bottom_u * (1-j % 2)_u
+faces: [0..159] &gt;&gt; [$,$+1+($%2),$+2-($%2)]
 
-view: world.add_view(
-    embedding: (water: water,),
-    x_lim: [-4.25,4.25],
-    y_lim: [-1.45,2.2],
-    modes: (x: "extend", y: "extend"),
-    axis_type: "box",
-    grid_mode: "none",
-    show_axes: false,
-    show_coordinates: false,
-    background_color: [0.035,0.068,0.105,1]
-)
-bank: [-4,4]
-level: [-depth,-depth]
-view.add(x: bank_u, y: level_u, w: 6, color: [0.48,0.43,0.35,1], pickable: false)
+water_x: 0*t_t + radius*q_u
+water_z: 0*water_x_tu
+surface_x: 0*t_t + x_u
+# Rotate the four rim blades and three interior baffles.
+ax: [0.5,0.35,0,0,-0.5,-0.35,0,0,-0.22,-0.075,0.075,0.215,-0.105,0.02]
+ay: [0,0,0.5,0.35,0,0,-0.5,-0.35,0.175,0.135,-0.055,-0.115,-0.25,-0.155]
+# Give each blade a finite thickness.
+b: [0..27]
+bx: b &gt;&gt; ax[$ // 2] + 0.06*(2*($%2)-1)*(ay[2*($//4)+1]-ay[2*($//4)])
+by: b &gt;&gt; ay[$ // 2] - 0.06*(2*($%2)-1)*(ax[2*($//4)+1]-ax[2*($//4)])
+blades: [0..13] &gt;&gt; [2*$-($%2),2*$+1,2*$+2-2*($%2)]
+blade_x: cos(angle_t)*bx_u - sin(angle_t)*by_u
+blade_y: sin(angle_t)*bx_u + cos(angle_t)*by_u
+blade_z: 0*blade_x_tu - 0.006
+# Stones behind the transparent water.
+stone(cx: num, cy: num, r: num):
+    [0..11] &gt;&gt; [cx + r*(1 + 0.13*sin(17*$))*cos(pi*$/6), cy + 0.74*r*sin(pi*$/6), -0.02]
+rocks: [stone(-0.19,-0.36,0.082),stone(-0.08,-0.425,0.054),stone(0.15,-0.385,0.073),stone(0.24,-0.34,0.045)]
+fan: [1..10] &gt;&gt; [0,$,$+1]
+view: .ui.viewport
+view.add(p: rocks_iup, faces: fan_fm, color: [0.55,0.55,0.52,1], texture: (kind: "stone", species: "warm-granite", grain_scale: 0.1))
+view.add(x: water_x_tu, y: wet_tu, z: water_z_tu, faces: faces_fm, t: t, color: [0.04,0.64,0.91,0.54])
+view.add(x: surface_x_tu, y: y_tu, t: t, color: [0.57,0.96,1,1], w: 2)
+a: [0..160] * pi / 80
+view.add(x: blade_x_tu, y: blade_y_tu, z: blade_z_tu, faces: blades_fm, t: t, color: [0.66,0.4,0.2,1])
+# Foam follows the moving crests.
+i: [0..139]
+f: 0.96*sin(0.06*sin(drive_t) + 17*i_i)
+foam_x: radius*f
+foam_y: height(drive_t,f_ti) + 0.012*sin(drive_t + 33*i_i)^3
+view.add(x: foam_x_ti, y: foam_y_ti, s: 1.8, t: t, color: [0.87,0.99,1,0.89])
+view.add(x: radius*cos(a_u), y: radius*sin(a_u), w: 5, color: [0.79,0.88,0.9,1])
+view.push(axis_type: "box", t_mode: "repeat", x_lim: [-0.68,0.68], y_lim: [-0.56,0.56],
+    camera: (pos: [0,0,1.62], target: [0,0,0], up: [0,1,0], projection: "perspective", fov: 44), grid_mode: "none", show_axes: false, show_coordinates: false,
+    background_color: [0.035,0.068,0.105,1])
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/pool.vkf.jpg" alt="Water wheel · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/pool.vkf.jpg" alt="Water wheel · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-pool" class="program"><h3>Stone impact · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Pool impact · 3D
 # Drag the stone up and release it again. Ctrl-drag to rotate the pool.
@@ -2091,7 +2121,7 @@ view.add(p: rim_iup, faces: faces_fm, color: [1,1,1,1], texture: oak, receives_l
 view.add(p: garden_iup, faces: faces_fm, texture: lawn, color: [1,1,1,1], pickable: false, receives_lighting: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/pool.vkf.jpg" alt="Stone impact · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/pool.vkf.jpg" alt="Stone impact · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-spline-contact" class="program"><h3>Rolling on a spline · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Rolling on curved edges · 2D
 # The control polygon defines a closed quadratic spline. Drag a disk or the ramp. Change grip to compare slip and spin.
@@ -2124,7 +2154,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/spline-contact.vkf.jpg" alt="Rolling on a spline · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/spline-contact.vkf.jpg" alt="Rolling on a spline · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-spline-contact" class="program"><h3>Boulder chute · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Boulder chute · 3D
 # Drag the upper boulders or redirect one as it hits the deflector.
@@ -2152,7 +2182,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/spline-contact.vkf.jpg" alt="Boulder chute · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/spline-contact.vkf.jpg" alt="Boulder chute · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-stone" class="program"><h3>Sharp and rounded tiles · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Falling tiles · 2D
 # Drag either tile. Compare sharp edges with rounded contacts.
@@ -2183,7 +2213,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/stone.vkf.jpg" alt="Sharp and rounded tiles · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/stone.vkf.jpg" alt="Sharp and rounded tiles · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-stone" class="program"><h3>Falling fieldstones · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Falling fieldstones · 3D
 # Drag to push the stones. Change the seed to sample a different set of hulls.
@@ -2212,7 +2242,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/stone.vkf.jpg" alt="Falling fieldstones · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/stone.vkf.jpg" alt="Falling fieldstones · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-press" class="program"><h3>Contact press · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Contact press · 2D
 # Drag the ram. Push the disks or grab one directly.
@@ -2241,7 +2271,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/press.vkf.jpg" alt="Contact press · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/press.vkf.jpg" alt="Contact press · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-press" class="program"><h3>Avalanche gate · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Avalanche gate · 3D
 # Pull the blue gate sideways to release the suspended load.
@@ -2270,7 +2300,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/press.vkf.jpg" alt="Avalanche gate · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/press.vkf.jpg" alt="Avalanche gate · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-pebbles" class="program"><h3>Air table · 100,000 disks · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Air table · 100,000 disks · 2D
 # Drag from the center to stir the disks.
@@ -2301,7 +2331,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/pebbles.vkf.jpg" alt="Air table · 100,000 disks · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/pebbles.vkf.jpg" alt="Air table · 100,000 disks · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-pebbles" class="program"><h3>Rubber packing · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># 100 rubber beads · 3D
 # Drag any bead through the pile.
@@ -2330,7 +2360,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/pebbles.vkf.jpg" alt="Rubber packing · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/pebbles.vkf.jpg" alt="Rubber packing · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-lorentz" class="program"><h3>Electric drift · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Crossed fields · Drag the charge and release it to change its orbit.
 # SI units, E along y, B along z. Two half electric kicks around a magnetic rotation.
@@ -2361,7 +2391,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/lorentz.vkf.jpg" alt="Electric drift · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/lorentz.vkf.jpg" alt="Electric drift · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-lorentz" class="program"><h3>Magnetic helix · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Helical motion · Drag the charge and release it to change its orbit.
 # SI units, E along y, B along z. Two half electric kicks around a magnetic rotation.
@@ -2393,7 +2423,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/lorentz.vkf.jpg" alt="Magnetic helix · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/lorentz.vkf.jpg" alt="Magnetic helix · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-filament" class="program"><h3>Switched filament · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Switch off the supply to watch the tungsten cool.
 physics: .physics
@@ -2428,7 +2458,7 @@ posts: [peg(-0.88,0.83,0.42),peg(-0.48,0.83,0.2),peg(0.69,0.83,0.72)]
 view.add(p: posts_iup, faces: shell_fm, color: [0.78,0.61,0.35,1], receives_lighting: true, show_shadows: true)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/filament.vkf.jpg" alt="Switched filament · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/filament.vkf.jpg" alt="Switched filament · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-diffusion" class="program"><h3>Heat diffusion · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># A point heater deposits 5 W at the middle of a tungsten rod in vacuum.
 # Switch it off. Heat still spreads toward both cold supports.
@@ -2451,7 +2481,7 @@ view: world.add_view(
 view.add(x: [-2,-2,2,2], y: [0,0,0,0], z: [0,-0.65,-0.65,0], w: 0.13, w_unit: "world", receives_lighting: true, color: [0.51,0.35,0.23,1])
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/diffusion.vkf.jpg" alt="Heat diffusion · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/diffusion.vkf.jpg" alt="Heat diffusion · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-property-law" class="program"><h3>Damped spring · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Spring and damper · 2D
 # Pull the bob away from the origin, then let go. Change damping to compare decay.
@@ -2476,7 +2506,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/property-law.vkf.jpg" alt="Damped spring · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/property-law.vkf.jpg" alt="Damped spring · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-property-law" class="program"><h3>Reversing motor · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Conditional drive · 3D
 # The motor reverses at the ends. Unchanged properties carry over to the next step.
@@ -2506,7 +2536,7 @@ view: world.add_view(
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/property-law.vkf.jpg" alt="Reversing motor · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/property-law.vkf.jpg" alt="Reversing motor · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-moving-profiles" class="program"><h3>Off-center impact · 2D</h3>
 <pre tabindex="0"><code class="language-vkf"># Moving curved polygons · 2D
 # Move the starting heights together for a head-on impact.
@@ -2536,7 +2566,7 @@ level: [y_bounds.0,y_bounds.0]
 view.add(x: x_bounds_u, y: level_u, w: 4, color: [0.36,0.47,0.56,1], pickable: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/moving-profiles.vkf.jpg" alt="Off-center impact · 2D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/moving-profiles.vkf.jpg" alt="Off-center impact · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-surface-feed" class="program"><h3>Camera monitor · 3D</h3>
 <pre tabindex="0"><code class="language-vkf"># Drag the ball. The monitor sees its motion from the opposite side.
 physics: .physics
@@ -2562,7 +2592,7 @@ view.add(p: panel_up, faces: faces_fm, screen: feed)
 view.add(x: x_bounds_u, y: y_bounds_v, z: z_bounds.0, color: [0.19,0.25,0.31,1], pickable: false, show_shadows: false)
 view.show()
 </code></pre>
-<figure><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/surface-feed.vkf.jpg" alt="Camera monitor · 3D"/></figure></section>
+<figure data-playback><figcaption>Output</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/surface-feed.vkf.jpg" alt="Camera monitor · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 </section>
 <section class="chapter" id="latex"><h2>Typeset mathematics</h2>
 <section id="plotting-wave-report" class="program"><h3>LaTeX report · circular waves</h3>

@@ -1,6 +1,13 @@
-.tabs, .caption { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
-.tabs button { font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: .35rem; padding: .35rem .65rem; cursor: pointer; }
-.tabs button[aria-pressed=true] { background: Highlight; color: HighlightText; }
-.frame iframe { width: 100%; height: clamp(540px, 74svh, 900px); border: 0; display: block; }
-#motion iframe { min-height: 690px; }
-.caption { justify-content: space-between; font-size: .9em; }
+.program { margin-block: 2rem 3rem; }
+.program pre { overflow: auto; white-space: pre; }
+.program figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.program figure > :is(img, .readme-example-viewport) { grid-area: 2 / 1; }
+.program figcaption { margin-block: .75rem; color: var(--muted); }
+.program img { display: block; width: 100%; height: auto; }
+.program [hidden] { display: none; }
+.program .readme-example-viewport { aspect-ratio: 857 / 692; min-height: 300px; width: 100%; }
+.program .readme-example-retained-layer { position: relative; height: 100%; min-height: 0; }
+.program .vf-frame { inset: 0; width: 100%; height: 100%; }
+@media (max-width: 600px) {
+  .program pre, .program pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

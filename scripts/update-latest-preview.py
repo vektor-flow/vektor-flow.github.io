@@ -45,7 +45,7 @@ if (destination.href !== location.href) location.replace(destination.href);
 </head><body><p><a href="'''+html.escape(dest)+'''">Open the latest Vektor Flow preview</a></p></body></html>
 '''
   if release:
-   entries[p]=entries[p].replace("latest preview","0.8.0").replace("latest Vektor Flow preview","Vektor Flow 0.8.0")
+   entries[p]=entries[p].replace(" — latest preview","").replace("Open the latest Vektor Flow preview","Open Vektor Flow")
  entries[ROOT/'sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://vektorflow.org'+target+(p.name if p.name!='index.html' else '')+'</loc></url>' for p in sorted(preview.glob('*.html')) if p.name!='404.html')+'</urlset>\n'
  return entries
 if __name__=='__main__':

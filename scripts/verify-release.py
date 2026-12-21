@@ -1,6 +1,6 @@
 """Verify the downloadable, browser and benchmark identities together."""
 from pathlib import Path
-import gzip, hashlib, json, math, re, zipfile
+import gzip, hashlib, html, json, math, re, zipfile
 
 root = Path(__file__).resolve().parents[1] / 'public/0.8.0'
 def load(name):
@@ -112,16 +112,33 @@ for row in bench['linux']['results']:
     assert set(row['execution'])=={'wasm','linux','cpp','python','js'}
     win=next(w for w in bench['windows']['results'] if w['name']==row['name'])
     assert math.isclose(win['value'],row['expected'],rel_tol=1e-11,abs_tol=1e-11)
-print('PASS 0.8.0 downloads, browser compiler, benchmark identities and',len(gallery),'live examples')
+print('PASS 0.8.0 downloads, browser compiler, benchmark identities and',len(gallery),'example outputs')
 
-# Keep the release gallery separate from the documentation and benchmark grid.
+# Each page identifies the release once in the header.
 for page in ('index','syntax','stdlib','background','compiler','install','performance','examples'):
     body = (root / (page+'.html')).read_text()
+    assert body.count('<span class="release-version">'+release['version']+'</span>') == 1, page
+    assert release['version'] not in re.sub(r'<[^>]+>', '', body.split('</header>',1)[1]), page
     assert 'class="site-nav"' in body and 'website-layout.css' in body, page
     assert 'href="performance.html"' in body and 'href="install.html"' in body, page
 assert 'href="examples.html"' in (root/'index.html').read_text()
 assert 'id="current-qualification"' in (root/'performance.html').read_text()
-assert 'src="examples.mjs"' in (root/'examples.html').read_text()
+examples = (root/'examples.html').read_text()
+assert 'src="examples.mjs"' in examples and not re.search(r'<(iframe|button|textarea|select)\b', examples)
+blocks = re.findall(r'<section id="([^"]+)" class="program">(.*?)</section>', examples, re.S)
+assert len(blocks) == len(gallery)
+assert {key for key, _ in blocks} == {e['file'][:-4].replace('/', '-') for e in gallery}
+for key, block in blocks:
+    name = re.search(r'<img [^>]*src="output/([^"]+)\.jpg"', block)[1]
+    assert name[:-4].replace('/', '-') == key
+    source = (root/'examples'/name).read_text()
+    assert '<code class="language-vkf">'+html.escape(source, quote=False)+'</code>' in block, name
+    interactive = bool(re.search(r'\b(?:draggable|selectable):\s*true', source))
+    assert ('class="readme-example-viewport"' in block) == interactive, name
+    if interactive:
+        packets = load('output/scenes/'+key+'.json')
+        assert any(mesh.get('draggable') or mesh.get('selectable')
+                   for packet in packets for mesh in packet['metadata']['scene']['meshes']), name
 for package in release['packages']:
     assert 'downloads/'+package['file'] in (root/'install.html').read_text()
 

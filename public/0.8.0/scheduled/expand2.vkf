@@ -1,0 +1,16 @@
+# SymEngine benchmarks/expand2.cpp, commit
+# 0c183629a35dd9d8123fafcc47b0e0283bbae80d.
+sym: .symbolic
+:.time
+
+x: sym.R
+y: sym.R
+z: sym.R
+w: sym.R
+e: (x + y + z + w)^15
+expression: e * (e + w)
+started: monotonic()
+expanded: sym.expand(expression)
+elapsed: (monotonic() - started) * 1000
+:: elapsed
+:: sym.term_count(expanded)

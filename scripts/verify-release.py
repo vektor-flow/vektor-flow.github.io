@@ -124,3 +124,13 @@ assert 'id="current-qualification"' in (root/'performance.html').read_text()
 assert 'src="examples.mjs"' in (root/'examples.html').read_text()
 for package in release['packages']:
     assert 'downloads/'+package['file'] in (root/'install.html').read_text()
+
+checks = load('scheduled/compilers.json')
+assert checks['binding'] == binding and checks['version'] == release['version']
+assert len(checks['workloads']) == 24
+performance = (root/'performance.html').read_text()
+for name, record in checks['workloads'].items():
+    source = f'scheduled/{name}.vkf'
+    assert sha((root/source).read_bytes()) == record['source_sha256'], name
+    assert re.fullmatch('[a-f0-9]{64}', record['module_sha256']), name
+    assert f'href="{source}"' in performance, name

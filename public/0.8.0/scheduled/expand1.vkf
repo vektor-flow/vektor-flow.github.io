@@ -1,0 +1,13 @@
+sym: .symbolic
+:.time
+
+x: sym.R
+y: sym.R
+z: sym.R
+w: sym.R
+expression: (x + y + z + w)^60
+started: monotonic()
+expanded: sym.expand(expression)
+elapsed: (monotonic() - started) * 1000
+:: elapsed
+:: sym.term_count(expanded)

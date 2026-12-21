@@ -4098,10 +4098,11 @@ fn shadeSurface(i: Vout,front:bool) -> vec4f {
       result += vec3f(.31,.53,.56)*exp(-immersion/.015);
     }
     let froth = clamp(i.color.g,0.,1.)*select(1.,exp(-immersion/.05),planar);
-    let cells = uv*37.;
-    let jitter = fract(sin(dot(floor(cells),vec2f(41.2,73.7)))*4375.5);
-    let bubbles = length(fract(cells)-.35-.3*vec2f(jitter,1.-jitter));
-    let foam = smoothstep(.03,.46,froth)*(.72+.28*smoothstep(.22,.37,bubbles));
+    // Whitecap coverage comes from the World. Break up its edges in
+    // surface coordinates so the froth stays on the wave during orbit.
+    let foamUV = select(p.xy, p.xy + .12*n.xy, surface);
+    let density = .65*valueNoise2(foamUV*32.) + .35*valueNoise2(foamUV*89.);
+    let foam = smoothstep(.03,.46,froth*(.55+.9*density));
     let opacity = select(clamp(.24+.27*path+fresnel+foam+spec,0.,1.),1.,planar || refracting);
     return select(vec4f(mix(result,vec3f(.94,.99,1.),foam)*opacity,opacity),ball,i.color.r>0.5);
   }

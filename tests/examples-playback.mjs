@@ -10,7 +10,9 @@ try {
   assert.equal(await page.locator('.program canvas').count(), 0);
   async function run(program) {
     await program.locator('.readme-example-play').click();
-    await program.locator('img[hidden]').waitFor({state:'attached',timeout:45000});
+    await program.locator('img[hidden]').waitFor({state:'attached'});
+    await program.locator('figure:not([aria-busy]) figcaption').waitFor({timeout:45000});
+    assert.equal(await program.locator('figcaption').innerText(), 'Output');
   }
   const animation = page.locator('#interactive-beat');
   await run(animation);
@@ -56,6 +58,44 @@ try {
     const el = document.querySelector('#stress-17 .vf-frame');
     return Math.abs(VfDisplay.getGeomFramePresentedView(el.dataset.vfFrameId).snapshot.camera.ortho_scale - before) > .01;
   }, initial);
+  // Workspace cells cannot opt the parent into shared memory by reloading.
+  const host = await browser.newPage({viewport:{width:1163,height:900}});
+  const {createServer} = await import('node:http');
+  const server = createServer((_,response) => {
+    response.setHeader('Content-Type','text/html');
+    response.end('<body></body>');
+  });
+  await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+  try {
+    await host.goto('http://127.0.0.1:'+server.address().port);
+  } finally { server.close(); }
+  await host.setContent('<iframe width="760" height="760" src="'+base+'/0.8.0/examples.html"></iframe>', {waitUntil:'domcontentloaded'});
+  const embedded = host.frameLocator('iframe').locator('#stress-17');
+  const title = embedded.locator('.readme-example-bar h3');
+  await title.waitFor();
+  assert.match(await title.innerText(), /Ripple surface/);
+  const state = await embedded.evaluate(program => {
+    program.querySelector('.readme-example-play').click();
+    return [program.querySelector('img').hidden,program.querySelector('figcaption').textContent,window.crossOriginIsolated];
+  });
+  assert.deepEqual(state,[true,'Compiling…',false]);
+  await embedded.locator('figure:not([aria-busy]) canvas').first().waitFor({timeout:60000});
+  assert.equal(await embedded.locator('figcaption').innerText(),'Output');
+  const wheel = host.frameLocator('iframe').locator('#physics-pool');
+  await run(wheel);
+  const surface = wheel.locator('canvas');
+  await surface.evaluate(canvas => new Promise(resolve => {
+    const changed = () => Number(canvas.dataset.frames)>2 ? resolve() : requestAnimationFrame(changed);
+    changed();
+  }),null,{timeout:15000});
+  await wheel.locator('figure').hover();
+  await host.keyboard.press('Space');
+  await wheel.getByRole('button',{name:'Play animation'}).waitFor();
+  await embedded.locator('textarea').fill('x: (');
+  await embedded.locator('.readme-example-play').click();
+  await embedded.locator('figcaption').filter({hasText:'Run failed'}).waitFor();
+  assert.equal(await embedded.locator('img').isVisible(),false);
+  assert.equal(await surface.count(),0);
 } finally {
   await browser.close();
 }

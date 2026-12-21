@@ -1,33 +1,35 @@
-# Fountain · 3D
-# A ring of nozzles launches parcels at equal speed. The jets return to nozzle height under gravity.
+# A pulsed fountain. Ballistic flight without air drag.
+# The local cross section is the nozzle flow rate divided by speed.
 :.math
-
-gravity: 9.81
-speed: 6
-flight: 2 * speed / gravity
-parcel: [0..239]
-azimuth: 2 * pi * (parcel % 12) / 12
-ages: (parcel // 12) * flight / 20
-positions: azimuth >> [0.14 * cos($),0.14 * sin($),0]
-velocity: azimuth >> [1.65 * cos($),1.65 * sin($),speed]
-gravity_field: [0,0,-gravity]
-angle: [0..80] * pi / 40
-rim: 0.14 + 1.65 * flight
-base: 0 * angle
-
-physics: .physics
-world: physics.World()
-world.add(p: positions_ip, v: velocity_ip, a: gravity_field, lifetime: flight, age: ages_i)
-
-view: world.add_view(
-    camera: (pos: [5,-9,5], target: [0,0,0.6], up: [0,0,1], projection: "perspective", fov: 30.0),
-    embedding: (marker: (s: 0.04, s_unit: "world", receives_lighting: true, color: [0.57,0.89,1,1]),),
-    modes: (x: "extend", y: "extend", z: "extend"),
-    axis_type: "box",
-    grid_mode: "none",
-    show_axes: false,
-    show_coordinates: false,
-    background_color: [0.026,0.046,0.082,1]
-)
-view.add(x: (rim * cos(angle))_u, y: (rim * sin(angle))_u, z: base_u, color: [0.14,0.65,1,1], w: 5)
+g: 9.81
+up: 6
+out: 1.65
+flight: 2 * up / g
+# Eight jets, each sampled on 33 rings of eight vertices.
+vertex: [0..2111]
+age: ((vertex // 8) % 33) * flight / 32
+height: up * age - g * age^2 / 2
+vz: up - g * age
+speed: sqrt(out^2 + vz^2)
+t: [0..16] / 8
+flow: 0.008 * (1 + 0.42 * sin(2 * pi * (t_t - age_u)))
+radius: sqrt(flow_tu / (pi * speed_u))
+a: (vertex % 8) * pi / 4
+radial: radius_tu * cos(a_u) * vz_u / speed_u + 0.14 + out * age_u
+side: radius_tu * sin(a_u)
+z: -radius_tu * cos(a_u) * out / speed_u + height_u
+az: (vertex // 264) * pi / 4
+x: radial_tu * cos(az_u) - side_tu * sin(az_u)
+y: radial_tu * sin(az_u) + side_tu * cos(az_u)
+triangle(i: num):
+    j: i // 2
+    p: j + 8 * (j // 256)
+    q: p - p % 8 + (p + 1) % 8
+    [p + (i % 2) * 8, q, q + 8 - (1 - i % 2) * (q - p)]
+faces: [0..4095] >> triangle($)
+view: .ui.viewport
+view.add(x: x_tu, y: y_tu, z: z_tu, faces: faces_fm, t: t, color: [0.78,0.94,1,1], transparency: 0.32, reflectivity: 0.08, roughness: 0.04, optical_index: 1.333)
+view.push(camera: (pos: [5,-9,4], target: [0,0,0.8], up: [0,0,1], projection: "perspective", fov: 25), t_mode: "repeat",
+    axis_type: "box", grid_mode: "none", show_axes: false, show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1])
 view.show()

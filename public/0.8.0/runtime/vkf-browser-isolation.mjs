@@ -7,6 +7,9 @@ function restoreDrafts(){
   try{const fields=document.querySelectorAll('textarea,[contenteditable="true"]');for(const [index,text]of JSON.parse(saved)){const field=fields[index];if(!field)continue;if(field instanceof HTMLTextAreaElement)field.value=text;else field.textContent=text;field.dispatchEvent(new Event('input',{bubbles:true}));}}catch{}
 }
 export function ensureBrowserIsolation(){
+  // An iframe cannot isolate its parent by reloading. Ordinary examples
+  // can run without shared memory. Concurrent workers check it at startup.
+  if(window !== window.top && !crossOriginIsolated)return Promise.resolve();
   if(pending)return pending;
   pending=(async()=>{
     if(crossOriginIsolated&&typeof SharedArrayBuffer==='function'){restoreDrafts();return;}

@@ -1,6 +1,6 @@
 import {mountCurrentPlotToolbar} from '../vf-ui/vf-current-plot-toolbar.mjs?sha256=69a2f9c90c297c427b09f292e684c2c662921ba91ed41226210ed2b6c3d551e8';
 import {prepareNormalPhysicsLifetime,classifyNormalImports} from './vkf-normal-physics-lifetime.mjs?sha256=7db652e4e100f1bba04f50fa35ee570762d8cb9dd1950d811e4b1f3afc0f4340';
-import {ensureInlineRenderer} from '../inline-renderer-loader.mjs?sha256=db16da51a7c3e3ee06644d629801697f2c8052b5d80b3200e20deacf5691dc10';
+import {ensureInlineRenderer} from '../inline-renderer-loader.mjs?sha256=6af8a199584bfcb6bf79331df592d1023a6d6814a81cb854a0d843c23d36593a';
 import {createRetainedExecutionControl} from './vkf-retained-execution-control.mjs';
 // Retained programs require genuine DOM/render owners. The compiler worker
 // delegates only emitted WASM+manifest, then receives owned VM output bytes.

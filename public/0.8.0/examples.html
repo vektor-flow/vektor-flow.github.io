@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><meta content="VKF programs and their output, from curves and surfaces to physics and typeset mathematics." name="description"/><title>Examples · Vektor Flow</title><link href="https://vektorflow.org/0.8.0/examples.html" rel="canonical"/><link href="/preview/0.7.5/site.css?v=9a57163da0fdcdd6" rel="stylesheet"/><link href="/preview/0.7.5/website-layout.css?v=531c8e015a592290" rel="stylesheet"/><link href="data:," rel="icon"/><link rel="stylesheet" href="examples.css"/></head><body class="remake"><a class="skip-link" href="#content">Skip to content</a><header class="site-nav"><a class="wordmark" href="index.html">Vektor Flow<span class="release-version">0.8.0</span></a><details class="site-menu"><summary>Menu</summary><nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Std Lib</a><a href="background.html">Background</a><a href="compiler.html">Compiler</a><a href="install.html">Get Started</a><a href="performance.html">Performance</a></nav></details></header><main id="content"><article class="guide-page readme"><header id="examples"><h1>Examples</h1><p>VKF draws curves, surfaces and physical models from equations and data. Edit the code and press Run to replace the preview with live output. The program keeps running until you run another example. Ctrl-drag to rotate a 3D view. Hover over an animation and press <kbd>Space</kbd> to pause or play.</p></header>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="light dark" name="color-scheme"/><meta content="VKF programs and their output, from curves and surfaces to physics and typeset mathematics." name="description"/><title>Examples · Vektor Flow</title><link href="https://vektorflow.org/0.8.0/examples.html" rel="canonical"/><link href="/preview/0.7.5/site.css?v=9a57163da0fdcdd6" rel="stylesheet"/><link href="/preview/0.7.5/website-layout.css?v=531c8e015a592290" rel="stylesheet"/><link href="data:," rel="icon"/><link rel="stylesheet" href="examples.css"/></head><body class="remake"><a class="skip-link" href="#content">Skip to content</a><header class="site-nav"><a class="wordmark" href="index.html">Vektor Flow<span class="release-version">0.8.0</span></a><details class="site-menu"><summary>Menu</summary><nav aria-label="Main navigation"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Std Lib</a><a href="background.html">Background</a><a href="compiler.html">Compiler</a><a href="install.html">Get Started</a><a href="performance.html">Performance</a></nav></details></header><main id="content"><article class="guide-page readme"><header id="examples"><h1>Examples</h1><p>VKF draws curves, surfaces and physical models from equations and data. Edit the code and press Run to replace the preview with live output. The program keeps running until you run another example. Ctrl-drag to rotate 2D axes or a 3D view. Release to fit the new angle. Hover over an animation and press <kbd>Space</kbd> to pause or play.</p></header>
 <nav class="chapter-nav" aria-label="Examples"><a href="#plots">1. Curves and data</a><a href="#solids">2. 3D shapes and materials</a><a href="#axes">3. Axes, scales and color</a><a href="#views">4. Views and layouts</a><a href="#animation">5. Animation</a><a href="#implicit">6. Implicit curves and surfaces</a><a href="#motion">7. Physics</a><a href="#latex">8. Typeset mathematics</a></nav>
 <section class="chapter" id="plots"><h2>1. Curves and data</h2>
 <section id="interactive-rose" class="program"><h3>Example 1.1 · Five-petal rose</h3>
@@ -1335,38 +1335,40 @@ view.show()
 </code></pre>
 <figure><figcaption>Preview</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/break.vkf.jpg" alt="Billiards break · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-14-fountain" class="program"><h3>Example 7.3 · Fountain · 3D</h3>
-<pre tabindex="0"><code class="language-vkf"># Fountain · 3D
-# A ring of nozzles launches parcels at equal speed. The jets return to nozzle height under gravity.
+<pre tabindex="0"><code class="language-vkf"># A pulsed fountain. Ballistic flight without air drag.
+# The local cross section is the nozzle flow rate divided by speed.
 :.math
-
-gravity: 9.81
-speed: 6
-flight: 2 * speed / gravity
-parcel: [0..239]
-azimuth: 2 * pi * (parcel % 12) / 12
-ages: (parcel // 12) * flight / 20
-positions: azimuth &gt;&gt; [0.14 * cos($),0.14 * sin($),0]
-velocity: azimuth &gt;&gt; [1.65 * cos($),1.65 * sin($),speed]
-gravity_field: [0,0,-gravity]
-angle: [0..80] * pi / 40
-rim: 0.14 + 1.65 * flight
-base: 0 * angle
-
-physics: .physics
-world: physics.World()
-world.add(p: positions_ip, v: velocity_ip, a: gravity_field, lifetime: flight, age: ages_i)
-
-view: world.add_view(
-    camera: (pos: [5,-9,5], target: [0,0,0.6], up: [0,0,1], projection: "perspective", fov: 30.0),
-    embedding: (marker: (s: 0.04, s_unit: "world", receives_lighting: true, color: [0.57,0.89,1,1]),),
-    modes: (x: "extend", y: "extend", z: "extend"),
-    axis_type: "box",
-    grid_mode: "none",
-    show_axes: false,
-    show_coordinates: false,
-    background_color: [0.026,0.046,0.082,1]
-)
-view.add(x: (rim * cos(angle))_u, y: (rim * sin(angle))_u, z: base_u, color: [0.14,0.65,1,1], w: 5)
+g: 9.81
+up: 6
+out: 1.65
+flight: 2 * up / g
+# Eight jets, each sampled on 33 rings of eight vertices.
+vertex: [0..2111]
+age: ((vertex // 8) % 33) * flight / 32
+height: up * age - g * age^2 / 2
+vz: up - g * age
+speed: sqrt(out^2 + vz^2)
+t: [0..16] / 8
+flow: 0.008 * (1 + 0.42 * sin(2 * pi * (t_t - age_u)))
+radius: sqrt(flow_tu / (pi * speed_u))
+a: (vertex % 8) * pi / 4
+radial: radius_tu * cos(a_u) * vz_u / speed_u + 0.14 + out * age_u
+side: radius_tu * sin(a_u)
+z: -radius_tu * cos(a_u) * out / speed_u + height_u
+az: (vertex // 264) * pi / 4
+x: radial_tu * cos(az_u) - side_tu * sin(az_u)
+y: radial_tu * sin(az_u) + side_tu * cos(az_u)
+triangle(i: num):
+    j: i // 2
+    p: j + 8 * (j // 256)
+    q: p - p % 8 + (p + 1) % 8
+    [p + (i % 2) * 8, q, q + 8 - (1 - i % 2) * (q - p)]
+faces: [0..4095] &gt;&gt; triangle($)
+view: .ui.viewport
+view.add(x: x_tu, y: y_tu, z: z_tu, faces: faces_fm, t: t, color: [0.78,0.94,1,1], transparency: 0.32, reflectivity: 0.08, roughness: 0.04, optical_index: 1.333)
+view.push(camera: (pos: [5,-9,4], target: [0,0,0.8], up: [0,0,1], projection: "perspective", fov: 25), t_mode: "repeat",
+    axis_type: "box", grid_mode: "none", show_axes: false, show_coordinates: false,
+    background_color: [0.026,0.046,0.082,1])
 view.show()
 </code></pre>
 <figure><figcaption>Preview</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/14-fountain.vkf.jpg" alt="Fountain · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
@@ -1672,66 +1674,13 @@ view.show()
 </code></pre>
 <figure><figcaption>Preview</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/paired/trap.vkf.jpg" alt="Rotating trap · 3D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-pool" class="program"><h3>Example 7.14 · Water wheel · 2D</h3>
-<pre tabindex="0"><code class="language-vkf"># Water inside a one-metre wheel · 2D
-# A half-full drum. The blades drive the first sloshing mode.
+<pre tabindex="0"><code class="language-vkf"># Angular drive for the one-metre liquid wheel.
+# Drag the rim to move the baffles through the water.
 :.math
-radius: 0.5
-wind: 0.012
-t: [0..48] / 6
-angle: pi * t / 4 + 0.22
-drive: 4 * angle
-# Forced gravity wave with short wind ripples.
-k: pi / (2 * radius)
-omega: pi
-shift: 0.13 * omega^2 / (9.81 * k - omega^2)
-height(phase: num, u: num):
-    (1-u^2) * (shift * sin(pi*u) * sin(phase) + wind * sin(15*u-phase*3))
-
-u: [0..80] / 40 - 1
-x: radius * u
-y: height(drive_t, u_u)
-j: [0..161]
-q: (j // 2) / 40 - 1
-bottom: -radius * sqrt(1-q^2)
-wet: height(drive_t, q_u) * (j % 2)_u + bottom_u * (1-j % 2)_u
-faces: [0..159] &gt;&gt; [$,$+1+($%2),$+2-($%2)]
-
-water_x: 0*t_t + radius*q_u
-water_z: 0*water_x_tu
-surface_x: 0*t_t + x_u
-# Rotate the four rim blades and three interior baffles.
-ax: [0.5,0.35,0,0,-0.5,-0.35,0,0,-0.22,-0.075,0.075,0.215,-0.105,0.02]
-ay: [0,0,0.5,0.35,0,0,-0.5,-0.35,0.175,0.135,-0.055,-0.115,-0.25,-0.155]
-# Give each blade a finite thickness.
-b: [0..27]
-bx: b &gt;&gt; ax[$ // 2] + 0.06*(2*($%2)-1)*(ay[2*($//4)+1]-ay[2*($//4)])
-by: b &gt;&gt; ay[$ // 2] - 0.06*(2*($%2)-1)*(ax[2*($//4)+1]-ax[2*($//4)])
-blades: [0..13] &gt;&gt; [2*$-($%2),2*$+1,2*$+2-2*($%2)]
-blade_x: cos(angle_t)*bx_u - sin(angle_t)*by_u
-blade_y: sin(angle_t)*bx_u + cos(angle_t)*by_u
-blade_z: 0*blade_x_tu - 0.006
-# Stones behind the transparent water.
-stone(cx: num, cy: num, r: num):
-    [0..11] &gt;&gt; [cx + r*(1 + 0.13*sin(17*$))*cos(pi*$/6), cy + 0.74*r*sin(pi*$/6), -0.02]
-rocks: [stone(-0.19,-0.36,0.082),stone(-0.08,-0.425,0.054),stone(0.15,-0.385,0.073),stone(0.24,-0.34,0.045)]
-fan: [1..10] &gt;&gt; [0,$,$+1]
-view: .ui.viewport
-view.add(p: rocks_iup, faces: fan_fm, color: [0.55,0.55,0.52,1], texture: (kind: "stone", species: "warm-granite", grain_scale: 0.1))
-view.add(x: water_x_tu, y: wet_tu, z: water_z_tu, faces: faces_fm, t: t, color: [0.04,0.64,0.91,0.54])
-view.add(x: surface_x_tu, y: y_tu, t: t, color: [0.57,0.96,1,1], w: 2)
-a: [0..160] * pi / 80
-view.add(x: blade_x_tu, y: blade_y_tu, z: blade_z_tu, faces: blades_fm, t: t, color: [0.66,0.4,0.2,1])
-# Foam follows the moving crests.
-i: [0..139]
-f: 0.96*sin(0.06*sin(drive_t) + 17*i_i)
-foam_x: radius*f
-foam_y: height(drive_t,f_ti) + 0.012*sin(drive_t + 33*i_i)^3
-view.add(x: foam_x_ti, y: foam_y_ti, s: 1.8, t: t, color: [0.87,0.99,1,0.89])
-view.add(x: radius*cos(a_u), y: radius*sin(a_u), w: 5, color: [0.79,0.88,0.9,1])
-view.push(axis_type: "box", t_mode: "repeat", x_lim: [-0.68,0.68], y_lim: [-0.56,0.56],
-    camera: (pos: [0,0,1.62], target: [0,0,0], up: [0,1,0], projection: "perspective", fov: 44), grid_mode: "none", show_axes: false, show_coordinates: false,
-    background_color: [0.035,0.068,0.105,1])
-view.show()
+rpm: 6
+radians_per_second: rpm * 2 * pi / 60
+:: "liquid-wheel"
+:: radians_per_second
 </code></pre>
 <figure><figcaption>Preview</figcaption><img width="857" height="692" loading="lazy" decoding="async" src="output/physics/pool.vkf.jpg" alt="Water wheel · 2D"/><div class="readme-example-viewport" hidden></div></figure></section>
 <section id="physics-paired-pool" class="program"><h3>Example 7.15 · Stone impact · 3D</h3>

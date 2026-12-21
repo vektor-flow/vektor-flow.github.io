@@ -6545,30 +6545,37 @@
     return type === "box" || type === "open";
   }
 
-  // Over a complete orbit each corner sweeps the circumsphere. Fit its
-  // silhouette to the shorter free dimension, independently of camera pose.
+  // Keep the grab scale fixed until release. Fit the eight corners in
+  // camera coordinates, preserving the user's zoom relative to the box.
   function fitRotatingBox(geom, width, height) {
     const cfg = geom?.axis3d_runtime, camera = geom?.camera;
-    if (cfg?.axis_style?.type !== "box" || !cfg.initialTarget || !camera?.pos ||
+    if (!isBoxView(cfg) || !cfg.initialTarget || !camera?.pos || cfg.__rotating ||
         !camera.target || camera.projection_matrix || camera.view_matrix ||
         geom.axis_visible === false || !(width>1 && height>1)) return false;
     const spans = ["x","y","z"].map(axis=>cfg[axis+"_max"]-cfg[axis+"_min"]);
-    const radius = Math.hypot(...spans)/2;
+    if (!axis3DBoxEqualAspect(cfg)) spans.fill(Math.max(...spans));
     const direction = geomVec3Sub(camera.pos,camera.target);
     const distance = geomVec3Len(direction);
-    if (!(radius>0 && Number.isFinite(radius) && distance>0)) return false;
+    if (!(distance>0)) return false;
     const ortho = camera.projection === "orthographic";
     const margin = Math.min(Math.min(width,height)/4, Number(cfg.fit_margin_px) || 2*plotLabelSize());
-    const diameter = Math.min((width-2*margin)*(ortho ? camera.ortho_x_factor || 1 : 1),height-2*margin);
+    const xFactor = height/((width-2*margin)*(ortho ? camera.ortho_x_factor || 1 : 1));
+    const yFactor = height/(height-2*margin);
     const tangent = ortho ? 0 : Math.tan((camera.fov || 45)*Math.PI/360);
-    // For perspective the limiting ray is tangent to the sphere. The fit
-    // scale is the half-height of the frustum through the pivot.
-    const scale = radius*Math.hypot(height/diameter,tangent);
+    const {right,up,forward} = axis3DScreenBasis(camera);
+    let scale = 0;
+    for (let i=0; i<8; i++) {
+      const corner = spans.map((span,j)=>span * (i & (1<<j) ? 0.5 : -0.5));
+      const extent = Math.max(Math.abs(geomVec3Dot(right,corner))*xFactor,
+        Math.abs(geomVec3Dot(up,corner))*yFactor);
+      scale = Math.max(scale,extent - tangent*geomVec3Dot(forward,corner));
+    }
+    if (!(scale>0 && Number.isFinite(scale))) return false;
     const previous = camera.__vfBoxFitScale;
     const center = ["x","y","z"].map(axis=>(cfg[axis+"_min"]+cfg[axis+"_max"])/2);
     cfg.initialTarget = center;
     cfg.initialScale = scale;
-    if (previous === scale) return false;
+    if (Math.abs(previous-scale) <= scale*1e-12) return false;
     const zoom = previous ? (ortho ? camera.ortho_scale : distance*tangent)/previous : 1;
     if (!previous) camera.target = center.slice();
     if (ortho) camera.ortho_scale = zoom*scale;
@@ -9723,6 +9730,7 @@
       } else if (drag && drag.action === "select") {
         applyAxis2DSelectionZoom(fid, body, drag);
       } else if (drag) {
+        if (drag.action === "rotate") mutateAxisViewport(fid, unfreezeAxis2DBoxTickPlacement);
         schedulePlotCameraUpdate(fid);
         var frameEl = findFrameEl(geomTargetFrameId(fid));
         var geom = _lastDisplayPayload && _lastDisplayPayload.geom ? _lastDisplayPayload.geom[fid] : null;
@@ -9738,6 +9746,7 @@
       if (e.pointerType === "touch") { return; }
       var drag = body.__vfAxis2DDragState;
       if (drag) {
+        if (drag.action === "rotate") mutateAxisViewport(fid, unfreezeAxis2DBoxTickPlacement);
         schedulePlotCameraUpdate(fid);
         var frameEl = findFrameEl(geomTargetFrameId(fid));
         var geom = _lastDisplayPayload && _lastDisplayPayload.geom ? _lastDisplayPayload.geom[fid] : null;
@@ -10288,6 +10297,7 @@
 
     function rotateAxis3DDrag(geom, drag, dx, dy, refreshGeometry = true) {
       var rotCfg = axis3DBoxRuntime(geom);
+      if (geom.axis3d_runtime) geom.axis3d_runtime.__rotating = true;
       if (rotCfg && !rotCfg.__frozen_tick_values) {
         freezeAxis3DBoxTickPlacement(rotCfg);
       }
@@ -10457,9 +10467,24 @@
       }
     }
 
+    function finishBoxRotation() {
+      const geom = _lastDisplayPayload?.geom?.[fid] || geomSpec;
+      const cfg = geom.axis3d_runtime;
+      if (!cfg?.__rotating) return;
+      delete cfg.__rotating;
+      unfreezeAxis3DBoxTickPlacement(cfg);
+      const area = geomFrameRenderRect(findFrameEl(geomTargetFrameId(fid)),body,fid);
+      if (fitRotatingBox(geom,Math.floor(area.width),Math.floor(area.height))) {
+        updateViewClip(geom);
+        applyAxis3DCameraToLiveRenderers(fid,geom.camera);
+        repaintAxis3DHelperLines(fid,true);
+      }
+    }
+
     function commitAxis3DDrag(drag) {
       if (!drag) { return; }
       flushAxis3DDrag();
+      if (drag.action === "rotate") finishBoxRotation();
       if (drag.optical || drag.layer || frameRecs[fid]?.tracersPlaying?.()) return;
       var geom = _lastDisplayPayload && _lastDisplayPayload.geom ? _lastDisplayPayload.geom[fid] : null;
       var boxCfg = axis3DBoxRuntime(geom);
@@ -10672,6 +10697,7 @@
       cancelAxis3DWheelRaf(body.__vfAxis3DWheelState);
       body.__vfAxis3DWheelState = null;
       var geom = _lastDisplayPayload && _lastDisplayPayload.geom ? _lastDisplayPayload.geom[fid] : null;
+      finishBoxRotation();
       unfreezeAxis3DBoxTickPlacement(axis3DBoxRuntime(geom));
       resetAxis3DVisualLayers(fid);
       body.__vfAxis3DDragState = null;
@@ -10785,6 +10811,10 @@
           drag.y = point[1];
           rotateAxis3DDrag(_lastDisplayPayload?.geom?.[fid] || geomSpec, drag,
             point[0]-previous[0], point[1]-previous[1], false);
+        },
+        finish() {
+          finishBoxRotation();
+          commitFrameViewHistory(fid,body);
         }
       },
       hover: function (event, inspect) {
@@ -12579,7 +12609,7 @@
     var top = Math.min(h - 1, Math.max(0, topMargin));
     var right = Math.max(left + 1, w - Math.max(0, rightMargin));
     var bottom = Math.max(top + 1, h - Math.max(0, bottomMargin));
-    const orbitDiameter = Math.min(right-left,bottom-top);
+    const availableWidth = right-left, availableHeight = bottom-top;
     if (mesh.aspect === "equal" && cfg) {
       const xSpan = cfg.x_max - cfg.x_min, ySpan = cfg.y_max - cfg.y_min;
       if (xSpan > 0 && ySpan > 0) {
@@ -12589,11 +12619,11 @@
         top += dy; bottom -= dy;
       }
     }
-    // Ordinary planar plots use the whole rectangle until rotation is
-    // requested. Once rotating, even the snapped angles use the same fit.
     if (fitRotation && cfg?.rotation_deg != null && !mesh.axis_polar) {
-      // The four corners trace one circle even for a non-square plot.
-      const scale = Math.min(1,orbitDiameter/Math.hypot(right-left,bottom-top));
+      const angle = (cfg.__frozen_box_tick_state?.fitAngle ?? axis2DRotationDeg(cfg))*Math.PI/180;
+      const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
+      const scale = Math.min(availableWidth/(c*(right-left)+s*(bottom-top)),
+        availableHeight/(s*(right-left)+c*(bottom-top)));
       const dx = (right-left)*(1-scale)/2, dy = (bottom-top)*(1-scale)/2;
       left += dx; right -= dx;
       top += dy; bottom -= dy;
@@ -12603,7 +12633,7 @@
 
   function freezeAxis2DBoxTickPlacement(mesh, cfg, w, h) {
     if (!mesh || mesh.axis_box !== true || !cfg) { return; }
-    cfg.__frozen_box_tick_state = planarBoxTicks(mesh,cfg,w,h);
+    cfg.__frozen_box_tick_state = {...planarBoxTicks(mesh,cfg,w,h),fitAngle:axis2DRotationDeg(cfg)};
   }
 
   function unfreezeAxis2DBoxTickPlacement(cfg) {
@@ -12820,7 +12850,7 @@
       const font=Number(cfg.tick_label_font_size) || plotLabelSize();
       // Panned endpoints can have many more decimals than the displayed ticks.
       const length = external ? height : axisBoxRect(mesh,width,height,false).height;
-      const {ticks} = colorbarTicks(mesh,Math.max(1,length)*(mesh.colorbar_alignment ? 0.78 : 1));
+      const {ticks} = colorbarTicks(mesh,Math.max(1,length));
       const digits = Math.max(0,...ticks.labels.map(label=>stripMathLabelText(label).length));
       const title=mesh.coordinate_labels?.c || cfg.c_label;
       gutter=Math.max(gutter,Math.ceil(25+14+font*0.57*digits+(title ? Number(cfg.label_font_size)||plotLabelSize() : 0)));
@@ -12842,10 +12872,7 @@
     var far = side === "right" || side === "bottom";
     var start = vertical ? box.top : box.left;
     var available = vertical ? box.height : box.width;
-    var alignment = dock.panel ? null : mesh.colorbar_alignment;
-    var length = Math.max(1, vertical && alignment ? available * 0.78 : available);
-    var offset = alignment === "left" ? 0 : alignment === "right" ? 1 : 0.5;
-    start += (available - length) * offset;
+    var length = Math.max(1, available);
     var across = vertical ? width : height;
     var thickness = 25;
     const legend = side === "top" ? (cfg.__vf_legend_top || 0) : 0;

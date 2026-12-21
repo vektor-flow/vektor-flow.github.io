@@ -38,10 +38,11 @@ for line in (root/'downloads/SHA256SUMS.txt').read_text().splitlines():
     digest,name=line.split()
     assert sha((root/'downloads'/name).read_bytes())==digest,name
 gallery = load('examples.json')
-assert {e['file'] for e in gallery} == {str(f.relative_to(root/'examples')) for f in (root/'examples').rglob('*.vkf')}
-assert len(gallery)==len(release['examples'])==len({e['file'] for e in gallery})
-for e in gallery:
-    name=e['file']
+assert set(release['examples']) == {str(f.relative_to(root/'examples')) for f in (root/'examples').rglob('*.vkf')}
+# The curated gallery is a subset of the full downloadable collection.
+assert len(gallery)==len({e['file'] for e in gallery})
+assert {e['file'] for e in gallery} <= set(release['examples'])
+for name in release['examples']:
     assert not re.search(r'room|office|house|floor.plan',name,re.I),name
     data=(root/'examples'/name).read_bytes()
     assert sha(data)==release['examples'][name]['sha256'] and release['examples'][name]['frames']>0,name

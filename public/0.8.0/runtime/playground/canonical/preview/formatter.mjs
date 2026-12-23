@@ -624,8 +624,8 @@ var tempI64;
 // === Body ===
 
 var ASM_CONSTS = {
-  108124: ($0, $1) => { var value=globalThis.vkfWorldInputs && globalThis.vkfWorldInputs[$0]; if(Array.isArray(value) && value.length===4) for(var k=0;k<4;k++) HEAPF64[($1>>3)+k]=value[k]; },  
- 108293: ($0, $1) => { var values=globalThis.vkfWorldInputs; return values && typeof values[$0] === 'number' ? values[$0] : $1; }
+  108460: ($0, $1) => { var value=globalThis.vkfWorldInputs && globalThis.vkfWorldInputs[$0]; if(Array.isArray(value) && value.length===4) for(var k=0;k<4;k++) HEAPF64[($1>>3)+k]=value[k]; },
+ 108629: ($0, $1) => { var values=globalThis.vkfWorldInputs; return values && typeof values[$0] === 'number' ? values[$0] : $1; }
 };
 
 // end include: preamble.js

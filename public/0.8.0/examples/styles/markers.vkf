@@ -1,0 +1,9 @@
+# Lowercase outlines, uppercase fills. The center dot is one pixel.
+view: .ui.viewport
+marks: ["u","l","d","r","b","h","o",".","U","L","D","R","B","H","O"]
+view.add(x:[1,2,3,4,5,6,7,4,1,2,3,4,5,6,7]_i,
+    y:[3,3,3,3,3,3,3,2,1,1,1,1,1,1,1]_i,
+    s:18, vertex_style:marks_i, legend:marks_i,
+    color:[0.25,0.72,0.98,1], x_lim:[0,8], y_lim:[0,4])
+view.push(show_axes:false, show_coordinates:false)
+view.show()

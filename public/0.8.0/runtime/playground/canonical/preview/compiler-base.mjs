@@ -57,7 +57,7 @@ if (ENVIRONMENT_IS_NODE) {
 
 // --pre-jses are emitted after the Module integration code, so that they can
 // refer to Module (if they choose; they can also define Module)
-// include: /tmp/tmpy2lyz889.js
+// include: /tmp/tmp45yltvva.js
 
   if (!Module['expectedDataFileDownloads']) {
     Module['expectedDataFileDownloads'] = 0;
@@ -252,7 +252,7 @@ Module['FS_createPath']("/compiler/self_hosted/stdlib", "units", true, true);
 
   })();
 
-// end include: /tmp/tmpy2lyz889.js
+// end include: /tmp/tmp45yltvva.js
 
 
 // Sometimes an existing Module object exists with properties
@@ -830,9 +830,9 @@ var tempI64;
 // === Body ===
 
 var ASM_CONSTS = {
-  1098636: ($0, $1) => { var value=globalThis.vkfWorldInputs && globalThis.vkfWorldInputs[$0]; if(Array.isArray(value) && value.length===4) for(var k=0;k<4;k++) HEAPF64[($1>>3)+k]=value[k]; },  
- 1098805: ($0, $1) => { var values=globalThis.vkfWorldInputs; return values && typeof values[$0] === 'number' ? values[$0] : $1; },  
- 1098914: () => { return Module['vkf075StructuralFlowDiagnostic'] === true; }
+  1099164: ($0, $1) => { var value=globalThis.vkfWorldInputs && globalThis.vkfWorldInputs[$0]; if(Array.isArray(value) && value.length===4) for(var k=0;k<4;k++) HEAPF64[($1>>3)+k]=value[k]; },
+ 1099333: ($0, $1) => { var values=globalThis.vkfWorldInputs; return values && typeof values[$0] === 'number' ? values[$0] : $1; },
+ 1099442: () => { return Module['vkf075StructuralFlowDiagnostic'] === true; }
 };
 
 // end include: preamble.js
@@ -5347,10 +5347,10 @@ function invoke_i(index) {
   }
 }
 
-function invoke_viiiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12) {
+function invoke_viiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11) {
   var sp = stackSave();
   try {
-    getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12);
+    getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
   } catch(e) {
     stackRestore(sp);
     if (e !== e+0) throw e;
@@ -5358,10 +5358,10 @@ function invoke_viiiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12) {
   }
 }
 
-function invoke_viiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11) {
+function invoke_viiiiiiiiiiii(index,a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12) {
   var sp = stackSave();
   try {
-    getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
+    getWasmTableEntry(index)(a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11,a12);
   } catch(e) {
     stackRestore(sp);
     if (e !== e+0) throw e;

@@ -3435,6 +3435,7 @@
       out.quad_indices = spec.quad_indices;
       if (spec.drawSurface) out.drawSurface=spec.drawSurface;
     }
+    if (spec.face_style) out.face_style = spec.face_style;
     out._authored_id = spec.id == null ? null : String(spec.id);
     if (spec.pickable === false) out.pickable = false;
     else if (spec.mode3d === false && (spec.draggable === true || spec.selectable === true))
@@ -11550,7 +11551,111 @@
     }
   }
 
-  function continuousCurvePaths(indices, curvePath) {
+  function styleAt(style, index) {
+    return Array.isArray(style) ? style[index] : style;
+  }
+
+  function paintVertex(ctx, x, y, radius, style) {
+    if (style === ".") {
+      const m = ctx.getTransform();
+      ctx.save();
+      ctx.resetTransform();
+      ctx.fillRect(Math.floor(m.a*x + m.c*y + m.e), Math.floor(m.b*x + m.d*y + m.f), 1, 1);
+      ctx.restore();
+      return;
+    }
+    const shape = style?.toLowerCase();
+    const outline = !!style && style === shape;
+    const width = Math.min(radius, Math.max(1, radius * 0.22));
+    const r = outline ? radius - width / 2 : radius;
+    ctx.beginPath();
+    if (shape === "u" || shape === "d" || shape === "l" || shape === "r") {
+      // The other corners of an equilateral triangle are 120 degrees from the tip.
+      const dx = shape === "l" ? -r : shape === "r" ? r : 0;
+      const dy = shape === "u" ? -r : shape === "d" ? r : 0;
+      const k = Math.sqrt(3) / 2;
+      ctx.moveTo(x + dx, y + dy);
+      ctx.lineTo(x - dx / 2 - k * dy, y - dy / 2 + k * dx);
+      ctx.lineTo(x - dx / 2 + k * dy, y - dy / 2 - k * dx);
+      ctx.closePath();
+    } else if (shape === "h") {
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x + r, y);
+      ctx.lineTo(x, y + r);
+      ctx.lineTo(x - r, y);
+      ctx.closePath();
+    } else if (shape === "b") {
+      const half = r * Math.SQRT1_2;
+      ctx.rect(x - half, y - half, 2 * half, 2 * half);
+    } else if (shape === "o" || style == null) {
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    } else {
+      throw new Error("Unknown vertex_style mask: " + style);
+    }
+    if (!outline) { ctx.fill(); return; }
+    ctx.save();
+    ctx.strokeStyle = ctx.fillStyle;
+    ctx.lineJoin = "round";
+    ctx.lineWidth = width;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function setEdgeMask(ctx, style) {
+    const u = Math.max(1.5, ctx.lineWidth);
+    ctx.lineCap = "round";
+    ctx.setLineDash(style === "." ? [0, 3*u] :
+      style === ".-" ? [0, 3*u, 4*u, 3*u] : style === "--" ? [4*u, 3*u] : []);
+  }
+
+  function strokeStyledPaths(ctx, mesh, project, color) {
+    let edge = 0;
+    ctx.save();
+    for (const path of continuousCurvePaths(mesh.indices, mesh.curve_path, mesh.edge_style)) {
+      setEdgeMask(ctx, styleAt(mesh.edge_style, edge));
+      edge += path.length - 1;
+      if (mesh.use_vertex_color) strokeColoredCurve(ctx, mesh, path, project, color);
+      else {
+        ctx.beginPath();
+        traceCurve(ctx, path, project);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    ctx.beginPath();
+  }
+
+  function styleSwatch(entry) {
+    const canvas = document.createElement("canvas");
+    const width = entry.edge_style ? 48 : entry.face_style ? 30 : 16;
+    const ratio = Math.max(1, global.devicePixelRatio || 1);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(16 * ratio);
+    canvas.style.cssText = "width:"+width+"px;height:16px;vertical-align:middle;margin-inline-end:0.25em";
+    canvas.setAttribute("aria-hidden", "true");
+    const ctx = canvas.getContext("2d");
+    ctx.scale(canvas.width / width, canvas.height / 16);
+    ctx.fillStyle = ctx.strokeStyle = runtimeColorCss(entry.rgba);
+    if (entry.vertex_style) paintVertex(ctx, 8, 8, 7, entry.vertex_style);
+    else if (entry.edge_style) {
+      ctx.lineWidth = Math.min(4, Math.max(1, entry.width));
+      setEdgeMask(ctx, entry.edge_style);
+      ctx.moveTo(2, 8);
+      ctx.lineTo(width - 2, 8);
+      ctx.stroke();
+    } else {
+      for (let y = 0; y < 16; ++y) for (let x = 0; x < width; ++x) {
+        const mask = entry.face_style;
+        const show = mask === "solid" || (mask === "dots" ?
+          (x%8-4)**2 + (y%8-4)**2 <= 4 :
+          (x+y)%8 < 2 || (mask === "crosshatch" && (x-y+16)%8 < 2));
+        if (show) ctx.fillRect(x,y,1,1);
+      }
+    }
+    return canvas;
+  }
+
+  function continuousCurvePaths(indices, curvePath, styles) {
     var mode = String(curvePath || "");
     var grouped = mode === "grouped-continuous";
     if (mode !== "open-continuous" && !grouped) { return []; }
@@ -11567,8 +11672,9 @@
           !Number.isSafeInteger(end) || end < 0) {
         throw new Error("continuous curve indices must be non-negative integers");
       }
-      if (previous == null || start !== previous) {
-        if (previous != null && !grouped) {
+      const changed = Array.isArray(styles) && i > 0 && styles[i/2] !== styles[i/2-1];
+      if (previous == null || start !== previous || changed) {
+        if (previous != null && start !== previous && !grouped) {
           throw new Error("open continuous curve indices must form one ordered path");
         }
         current = [start, end];
@@ -13977,10 +14083,15 @@
           }
           ctx.beginPath();
           if (!uniformInk) ctx.fillStyle = runtimeColorCss(meshVertexColor(mesh, pointIndex, color));
-          ctx.arc(pointPosition[0], pointPosition[1], radius, 0, Math.PI * 2);
-          ctx.fill();
+          paintVertex(ctx, pointPosition[0], pointPosition[1], radius, styleAt(mesh.vertex_style, point));
         }
         ctx.restore();
+        ctx.restore();
+        continue;
+      }
+      if (boundController && mesh.edge_style && mesh.curve_path && !drawController.axis_polar) {
+        strokeStyledPaths(ctx, mesh, index =>
+          axis2DPlotPointPx(mesh, boundController, drawCfg, w, h, index), color);
         ctx.restore();
         continue;
       }
@@ -14052,6 +14163,11 @@
         ctx.beginPath();
         ctx.strokeStyle = runtimeColorCss(color);
         if (mesh.relation_membership === "strict") ctx.setLineDash([4, 3]);
+        if (mesh.edge_style) {
+          strokeStyledPaths(ctx, mesh, curvePoint, color);
+          ctx.restore();
+          continue;
+        }
         var curvePaths = continuousCurvePaths(mesh.indices, curvePathMode);
         if (mesh.plot_family && curvePaths.length) {
           const base=curvePaths[0];
@@ -16798,6 +16914,12 @@
     for (var mesh of meshes) {
       var project = screenLayerProjection(mesh, scene, width, height);
       var group = mesh.topology === "triangle-list" ? 3 : mesh.topology === "line-list" ? 2 : 1;
+      if (group === 2 && mesh.curve_path && mesh.edge_style) {
+        ctx.lineWidth = plotLineWidth(mesh);
+        ctx.strokeStyle = runtimeColorCss(mesh.color);
+        strokeStyledPaths(ctx, mesh, project, mesh.color);
+        continue;
+      }
       if (group === 2 && mesh.curve_path && !mesh.use_vertex_color) {
         ctx.lineWidth = plotLineWidth(mesh);
         ctx.strokeStyle = runtimeColorCss(mesh.color);
@@ -16820,8 +16942,7 @@
           ctx.fillStyle = runtimeColorCss(color);
           ctx.beginPath();
           var scale = Array.isArray(mesh.vertex_scale) ? mesh.vertex_scale[i] : (mesh.vertex_scale ?? 1);
-          ctx.arc(first[0], first[1], Number(mesh.vertex_size || 5) * scale, 0, Math.PI * 2);
-          ctx.fill();
+          paintVertex(ctx, first[0], first[1], Number(mesh.vertex_size || 5) * scale, styleAt(mesh.vertex_style, i));
         } else if (group === 2) {
           var next = mesh.indices[i + 1], second = project(next);
           if (!second) { continue; }
@@ -19607,6 +19728,8 @@ fn fsMain(in : VOut) -> @location(0) vec4<f32> {
           materialized.vertices = new Float32Array(materialized.vertices);
           paintVertexBufferColor(materialized.vertices, defaultColor);
           materialized.color = defaultColor.slice();
+          if (geometry.legend_entries) materialized.legend_entries =
+            geometry.legend_entries.map(entry => ({...entry, rgba:defaultColor.slice()}));
         }
         if (collectionName === "meshes") {
           applyConfiguredAxisPipeline(materialized);
@@ -21015,10 +21138,13 @@ fn fsMain(in : VOut) -> @location(0) vec4<f32> {
     ];
     const layoutKey = JSON.stringify(config ?? null);
     const entries = meshes.flatMap(mesh => {
+      const styles = {};
+      for (const key of ["vertex_style", "edge_style", "face_style"])
+        if (typeof mesh[key] === "string") styles[key] = mesh[key];
       const entries = mesh.legend_entries ||
         (typeof mesh.legend === "string" ? [{label:mesh.legend, rgba:Array.from(mesh.vertices?.slice(6,10) || [])}] : []);
       const width = mesh.topology === "line-list" ? plotLineWidth(mesh) : null;
-      return entries.map(entry => ({...entry, width, point:mesh.topology === "point-list"}));
+      return entries.map(entry => ({...styles, ...entry, width, point:mesh.topology === "point-list"}));
     });
     if (!entries.length) {
       legend?.remove();
@@ -21034,15 +21160,31 @@ fn fsMain(in : VOut) -> @location(0) vec4<f32> {
       list.style.cssText = "padding:0;margin:" + (axis ? "0" : "0.4em") + ";min-width:0;list-style:none;display:flex;flex-wrap:wrap;gap:0.5em";
       legend.append(list);
       if (axis) legend.__vfAxisLegend = bindAxisLegend(legend, list, frameEl, ...config);
+      else {
+        // Unboxed views have no axis layout to reserve space above the plot.
+        legend.style.cssText = "position:absolute;z-index:22;left:50%;bottom:6px;transform:translateX(-50%);width:max-content;max-width:96%;pointer-events:none;border-radius:6px";
+        list.style.justifyContent = "center";
+      }
       (axis ? frameEl : host).appendChild(legend);
+    }
+    if (!axis) {
+      const dark = activeColorTheme() === "dark";
+      legend.style.background = dark ? "rgba(25,27,32,.94)" : "rgba(255,255,255,.94)";
+      legend.style.color = dark ? "#f5f5f5" : "#202124";
     }
     const signature = JSON.stringify(entries);
     if (legend.__vfLegendSignature === signature) return;
     legend.__vfLegendSignature = signature;
     const contents = document.createDocumentFragment();
-    for (const {label, rgba, width, point} of entries) {
+    for (const entry of entries) {
+      const {label, rgba, width, point} = entry;
       const item = document.createElement("li");
       item.style.overflowWrap = "anywhere";
+      if (entry.vertex_style || entry.edge_style || entry.face_style) {
+        item.append(styleSwatch(entry), plotChromeText(label));
+        contents.appendChild(item);
+        continue;
+      }
       const swatch = document.createElement("span");
       swatch.setAttribute("aria-hidden", "true");
       swatch.style.cssText = "display:inline-block;width:0.8em;height:0.8em;margin-inline-end:0.25em";

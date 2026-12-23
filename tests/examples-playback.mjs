@@ -5,8 +5,8 @@ const browser = await chromium.launch({args:['--enable-unsafe-webgpu','--use-ang
 try {
   const page = await browser.newPage({viewport:{width:1163,height:860}});
   await page.goto(base + '/0.8.0/examples.html', {waitUntil:'domcontentloaded'});
-  await page.waitForFunction(() => document.querySelectorAll('.program textarea').length === 131);
-  assert.equal(await page.locator('.readme-example-play').count(), 131);
+  await page.waitForFunction(() => document.querySelectorAll('.program textarea').length === 134);
+  assert.equal(await page.locator('.readme-example-play').count(), 134);
   assert.equal(await page.locator('.program canvas').count(), 0);
   const output = program => program.frameLocator('iframe');
   const stop = program => program.getByRole('button', {name:'Stop',exact:true});
@@ -16,6 +16,14 @@ try {
     await program.locator('figure:not([aria-busy]) figcaption').waitFor({timeout:45000});
     assert.equal(await program.locator('figcaption').innerText(), 'Output');
     assert.ok(await stop(program).isVisible());
+  }
+  for (const [id, count] of Object.entries({markers:15, lines:4, faces:4})) {
+    const example = page.locator("#styles-" + id);
+    await run(example);
+    const samples = output(example).locator("[data-vf-mesh-legend] canvas:not(.vf-native-label-canvas)");
+    assert.equal(await samples.count(), count);
+    assert.equal(await samples.evaluateAll(cs => new Set(cs.map(c => c.toDataURL())).size), count);
+    await stop(example).click();
   }
   const animation = page.locator('#interactive-beat');
   await animation.locator('.readme-example-play').click();

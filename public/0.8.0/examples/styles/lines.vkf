@@ -1,0 +1,9 @@
+# Change w to compare all four patterns at a different width.
+view: .ui.viewport
+styles: [".",".-","--","-"]
+names: ["Dotted","Dot-dashed","Dashed","Solid"]
+view.add(x:[1,9]_u, y:[[4,4],[3,3],[2,2],[1,1]]_iu,
+    edge_style:styles_i, legend:names_i,
+    w:3, color:[0.14,0.8,0.67,1], x_lim:[0,10], y_lim:[0,5])
+view.push(show_axes:false, show_coordinates:false)
+view.show()

@@ -1277,6 +1277,7 @@ struct Vout {
   @location(3)       local_pos : vec3<f32>,
   @location(4)       screen_pos : vec4<f32>,
   @location(5)       surface_proj_pos : vec4<f32>,
+  @location(6) @interpolate(flat) face_mask : u32,
 }
 struct PixelOut {
   @builtin(position) clip:vec4f,
@@ -3467,8 +3468,9 @@ fn screenSurfaceLayer(base: vec3<f32>, baseAlpha: f32, localPos: vec3<f32>, worl
 }
 
 @vertex
-fn vs(v: Vin) -> Vout {
+fn vs(v: Vin, @builtin(instance_index) mask:u32) -> Vout {
   var o: Vout;
+  o.face_mask = mask;
   let wp = viewPosition(sc.view_clip,(sc.model * vec4f(v.pos, 1.0)).xyz);
   let rawClip = sc.mvp * vec4f(wp, 1.0);
   o.clip      = applyDepthOffset(rawClip);
@@ -3694,8 +3696,19 @@ fn planarIrradiance(at: vec2f) -> f32 {
   return light * sc.planar_light.z;
 }
 
+// Screen-space coverage is independent of material, lighting and UVs.
+fn faceVisible(mask:u32, position:vec2f) -> bool {
+  if (mask==0u) { return true; }
+  let p=vec2u(position) % vec2u(8u);
+  if (mask==3u) {
+    let q=vec2f(p)-vec2f(4);
+    return dot(q,q)<=4.0;
+  }
+  return (p.x+p.y)%8u<2u || (mask==2u && (p.x+8u-p.y)%8u<2u);
+}
 @fragment
 fn fs(i: Vout, @builtin(front_facing) front: bool) -> @location(0) vec4f {
+  if (!faceVisible(i.face_mask,i.clip.xy)) { discard; }
   if (outsideView(sc.view_clip,i.world_pos)) { discard; }
   return shadeSurface(i,front);
 }
@@ -4886,6 +4899,10 @@ fn quadFacing(in:QuadProxy, hit:QuadHit, clip:vec4f)->bool {
 
 `}
 @fragment fn fs_quad(in:QuadProxy)->DepthFragmentOut {
+  if (quad_camera.flags.z>0) {
+    let offset=(arrayLength(&quad_cells)/5u)*4u;
+    if (!faceVisible(quad_cells[offset+in.cell],in.position.xy)) { discard; }
+  }
   let hit=${intersection("sc.view_clip","sc.model")};
   let k=in.cell*4u;
   let ia=quad_cells[k]; let ib=quad_cells[k+1u];
@@ -5012,6 +5029,38 @@ struct QuadPickResult {
   var SAMPLE_COUNT = 4;
 
   var M = null;
+  function faceMask(styles, index) {
+    const code=Array.isArray(styles) ? styles[index] : styles;
+    return code==="hatch" ? 1 : code==="crosshatch" ? 2 : code==="dots" ? 3 : 0;
+  }
+
+  // Keep the vertex and index ABI intact. The first instance supplies a
+  // flat mask for a contiguous run of non-instanced triangles.
+  function drawFaces(pass, mesh, count, instances) {
+    const styles=mesh.face_style;
+    if (!styles || mesh.instance_kind || mesh.topology!=="triangle-list") {
+      pass.drawIndexed(count,instances,0,0,0);
+      return;
+    }
+    for (let start=0; start<count;) {
+      const mask=faceMask(styles,start/3);
+      let end=start+3;
+      while (end<count && faceMask(styles,end/3)===mask) end+=3;
+      pass.drawIndexed(end-start,1,start,0,mask);
+      start=end;
+    }
+  }
+
+  // Analytic grids draw a single instance per pair of source triangles.
+  // Append one coverage code per cell, leaving the shared indices untouched.
+  function quadCells(indices, styles) {
+    if (!styles) return indices;
+    const cells=new Uint32Array(indices.length+indices.length/4);
+    cells.set(indices);
+    for (let i=0;i<indices.length/4;i++) cells[indices.length+i]=faceMask(styles,2*i);
+    return cells;
+  }
+
   function getMath() {
     if (!M) { M = global.VfGeomMath; }
     if (!M) { throw new Error("VfGeomMath not loaded"); }
@@ -10381,7 +10430,7 @@ struct Query { matrix:mat4x4f, uv:vec4f };
         pass.setVertexBuffer(1, part.instanceBuf);
       }
       pass.setIndexBuffer(part.ib, "uint32");
-      pass.drawIndexed(part.ibCount, Math.max(1, Number(part.instanceCount || 0)), 0, 0, 0);
+      drawFaces(pass,partMesh,part.ibCount,Math.max(1, Number(part.instanceCount || 0)));
     },
 
     _prepareAnalyticQuad: function(mesh,owner) {
@@ -10392,7 +10441,8 @@ struct Query { matrix:mat4x4f, uv:vec4f };
         ? (surface.pipeline ??= sharedWgpu.createQuadPipeline(surface))
         : (sharedWgpu.quadPipeline ??= sharedWgpu.createQuadPipeline());
       const {layout}=pipeline;
-      if (owner.quadDraw?.source !== mesh.vertices || owner.quadDraw?.indices !== mesh.quad_indices) {
+      if (owner.quadDraw?.source !== mesh.vertices || owner.quadDraw?.indices !== mesh.quad_indices ||
+          owner.quadDraw?.styles !== mesh.face_style) {
         owner.quadDraw?.vertexBuffer.destroy();
         owner.quadDraw?.indexBuffer.destroy();
         owner.quadDraw?.cameraBuffer.destroy();
@@ -10408,13 +10458,13 @@ struct Query { matrix:mat4x4f, uv:vec4f };
           device.queue.writeBuffer(buffer,0,data);
           return buffer;
         };
-        const vertexBuffer=makeStorage(vertices), indexBuffer=makeStorage(indices);
+        const vertexBuffer=makeStorage(vertices), indexBuffer=makeStorage(quadCells(indices,mesh.face_style));
         const cameraBuffer=device.createBuffer({size:144,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
         const bindGroup=device.createBindGroup({layout,entries:[
           {binding:0,resource:{buffer:vertexBuffer}}, {binding:1,resource:{buffer:indexBuffer}},
           {binding:2,resource:{buffer:cameraBuffer}}
         ]});
-        owner.quadDraw={pipeline,surface,source:vertices,indices,vertexBuffer,indexBuffer,cameraBuffer,bindGroup,camera:new Float32Array(36)};
+        owner.quadDraw={pipeline,surface,source:vertices,indices,styles:mesh.face_style,vertexBuffer,indexBuffer,cameraBuffer,bindGroup,camera:new Float32Array(36)};
       }
       return owner.quadDraw;
     },
@@ -10464,6 +10514,7 @@ struct Query { matrix:mat4x4f, uv:vec4f };
       binding.camera.set(matrix);
       binding.camera.set(inverse,16);
       binding.camera[33]=quad.surface?.value ?? 0;
+      binding.camera[34]=mesh.face_style ? 1 : 0;
       binding.camera[32]=mesh.no_cull===true || blend || writesDepth ? 0 : 1;
       this._device.queue.writeBuffer(binding.cameraBuffer,0,binding.camera);
       pass.setPipeline(pipeline);
@@ -12125,7 +12176,7 @@ fn project(@builtin(global_invocation_id) id:vec3u,@builtin(num_workgroups) grou
         this._bindClusteredLightStorage(pass);
         pass.setVertexBuffer(0, this._vb);
         pass.setIndexBuffer(this._ib, "uint32");
-        pass.drawIndexed(this._ibCount, 1, 0, 0, 0);
+        drawFaces(pass,mesh,this._ibCount,1);
       }
       this._drawPlotGuides(pass,plotGuides);
       pass.end();

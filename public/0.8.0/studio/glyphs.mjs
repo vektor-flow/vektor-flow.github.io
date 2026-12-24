@@ -300,27 +300,85 @@ export async function fieldInk(label){
   const source=await layout(label.text),box=source.box;
   const {along_j:along,alpha_tj:alpha}=label.text_field??{};
   if(!alpha)return {width:box.width,sample:()=>label.text};
-  const runs=box.items.map(item=>{
+  const runs=box.items.map((item,index)=>{
     const {center}=envelope(item);
     const x=center[0]/box.width;
     let j=0;
     while(j+1<along.length&&along[j+1]<x)j++;
     const k=Math.min(j+1,along.length-1);
     const u=j===k?0:Math.min(1,Math.max(0,(x-along[j])/(along[k]-along[j])));
-    return (lo,hi,t)=>{
+    return (lo,hi,t,id)=>{
       const value=row=>row[j]+u*(row[k]-row[j]);
       const ink=value(alpha[lo])*(1-t)+value(alpha[hi])*t;
       if(ink<1e-6)return null;
       if(ink>1-1e-6)return item;
       const scale=Math.sqrt(ink);
-      return {...item,x:center[0]+scale*(item.x-center[0]),
-        y:center[1]+scale*(item.y-center[1]),
-        sx:(item.sx??1)*scale,sy:(item.sy??1)*scale};
+      return roundedInk(item,inkPaths(item),scale,id+'-'+index,
+        center[0]+scale*(item.x-center[0]),center[1]+scale*(item.y-center[1]));
     };
   });
   return {width:box.width,sample(t){
     const q=t*(alpha.length-1),lo=Math.floor(q),hi=Math.ceil(q);
-    const items=runs.map(fn=>fn(lo,hi,q-lo)).filter(Boolean);
-    return items.length?publish(source,box,box,items,t):'';
+    const id='vfMotion'+(++serial);
+    const items=runs.map(fn=>fn(lo,hi,q-lo,id)).filter(Boolean);
+    return items.length?publish(source,box,box,items,t,id):'';
   }};
+}
+
+// Match connected ink in reading order. Surplus pieces grow from a point
+// on a neighbour's boundary. Reversing the same plan only merges pieces.
+export async function planHeading(from,to){
+  if(!from||!to||from===to)return planLabel(from,to,[],w=>[w/2,48,1.8]);
+  const [a,b]=await Promise.all([layout(from),layout(to)]);
+  function parts(box){
+    return box.items.flatMap(item=>components(inkPaths(item)).map(({paths,box})=>({
+      ...item,patch:paths,center:item.x+box[0]+box[2]/2
+    }))).sort((p,q)=>p.center-q.center);
+  }
+  const left=parts(a.box),right=parts(b.box),reverse=left.length>right.length;
+  const [small,large]=reverse?[right,left]:[left,right];
+  if(!small.length)return planLabel(from,to,[],w=>[w/2,48,1.8]);
+  const tracks=[];
+  for(const [i,parent] of small.entries()){
+    const start=Math.round(i*large.length/small.length);
+    const end=Math.round((i+1)*large.length/small.length);
+    const keep=Math.floor((start+end-1)/2);
+    const draw=glyphPlan([parent,large[keep]],keep);
+    tracks.push((u,id)=>draw(u,id));
+    for(let j=start;j<end;j++){
+      if(j===keep)continue;
+      const child=large[j],dir=Math.sign(j-keep);
+      const tip=parent.patch[0].reduce((p,q)=>dir*(q[0]-p[0])>0?q:p);
+      const x=parent.x+tip[0],y=parent.y+tip[1];
+      tracks.push((u,id)=>{
+        const size=u;
+        if(!size)return null;
+        return roundedInk(child,child.patch,size,id+'-'+j,
+          x+(child.x-x)*size,y+(child.y-y)*size);
+      });
+    }
+  }
+  return t=>{
+    if(t<=0)return from;
+    if(t>=1)return to;
+    const id='vfMotion'+(++serial);
+    const items=tracks.map(fn=>fn(reverse?1-t:t,id)).filter(Boolean);
+    return publish(a,a.box,b.box,items,t,id);
+  };
+}
+
+// Corner cutting is confined to growing ink. At full size the original
+// outline, including counters and intentional sharp serifs, is exact.
+function roundedInk(item,paths,size,motionId,x,y){
+  const commands=[],cut=.25*(1-size);
+  for(const ring of paths){
+    let prev=ring.at(-1);
+    for(const [i,p] of ring.entries()){
+      for(const f of [cut,1-cut])commands.push([i||f!==cut?'L':'M',
+        size*(prev[0]+f*(p[0]-prev[0])),size*(prev[1]+f*(p[1]-prev[1]))]);
+      prev=p;
+    }
+    commands.push(['Z']);
+  }
+  return {...item,x,y,sx:1,sy:1,motionId,motionCommands:commands};
 }

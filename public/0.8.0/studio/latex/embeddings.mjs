@@ -91,7 +91,7 @@ async function run(usePreset=false){
   for(const id of ['run','reset','flow','scenes','play'])$(id).disabled=true;
   $('info').textContent=usePreset?'Loading VKF views…':'Compiling VKF…';
   try{
-    const api=await import(flow?'./flow.mjs?v=1':'./scenes.mjs?v=branch1');
+    const api=await import(flow?'./flow.mjs?v=2':'./scenes.mjs?v=branch2');
     const preset=flow&&usePreset?await api.preset():null;
     if(preset){
       flowSource=$('source').value=preset.source;

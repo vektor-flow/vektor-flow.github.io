@@ -67,17 +67,7 @@ export function createSmoke(container){
       grid=new Float32Array(w*h);temp=new Float32Array(w*h);
     }
     density(grid,w,h,parcels,t,now*.001);
-    for(let pass=0;pass<6;pass++){
-      for(let j=w+1;j<grid.length-w-1;j++)
-        temp[j]=(grid[j-1]+grid[j]*2+grid[j+1])*.25;
-      for(let j=w+1;j<grid.length-w-1;j++)
-        grid[j]=(temp[j-w]+temp[j]*2+temp[j+w])*.25;
-    }
-    for(let i=0;i<grid.length;i++){
-      const j=i*4;
-      image.data[j]=183;image.data[j+1]=215;image.data[j+2]=232;
-      image.data[j+3]=255*(1-Math.exp(-grid[i]));
-    }
+    resolveDensity(grid,temp,image,w,h);
     ctx.putImageData(image,0,0);
   }
   function wake(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
@@ -87,4 +77,18 @@ export function createSmoke(container){
     end(accept){if(accept)active?.commit();active=null;wake()},
     dispose(){cancelAnimationFrame(frame);canvas?.remove()}
   };
+}
+
+export function resolveDensity(grid,temp,image,w,h){
+  for(let pass=0;pass<6;pass++){
+    for(let j=w+1;j<grid.length-w-1;j++)
+      temp[j]=(grid[j-1]+grid[j]*2+grid[j+1])*.25;
+    for(let j=w+1;j<grid.length-w-1;j++)
+      grid[j]=(temp[j-w]+temp[j]*2+temp[j+w])*.25;
+  }
+  for(let i=0;i<grid.length;i++){
+    const j=i*4;
+    image.data[j]=183;image.data[j+1]=215;image.data[j+2]=232;
+    image.data[j+3]=255*(1-Math.exp(-grid[i]));
+  }
 }

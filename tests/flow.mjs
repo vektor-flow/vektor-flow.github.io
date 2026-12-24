@@ -32,7 +32,7 @@ try{
   assert.equal(await page.inputValue('#source'),source);
   assert.equal(await page.locator('#jump option').count(),10);
   const check=await page.evaluate(async()=>{
-    const {sampleLayer,preset}=await import('./flow.mjs?v=1');
+    const {sampleLayer,preset}=await import('./flow.mjs?v=2');
     const {packet:{arena,metadata:{scene:{views}}}}=await preset();
     const points=(i,k,t)=>{
       const mesh=views[i].meshes[k];
@@ -43,8 +43,13 @@ try{
     let error=0;
     for(const i of [2,3])for(const k of [0,1])for(const t of [0,.17,.5,.89,1]){
       const face=points(i,k,t),edge=points(i,k+2,t);
-      for(let j=0;j<edge.length;j+=10)for(const d of [0,1])
-        error=Math.max(error,Math.abs(face[2*j+10+d]-edge[j+d]));
+      const ref=views[i].meshes[k+2].quad_indices;
+      const quads=new Uint32Array(arena.buffer,arena.byteOffset+ref.byte_offset,ref.length);
+      const n=edge.length/10;
+      if(!quads.slice(-4).includes(0)||!quads.slice(-4).includes(n-1))
+        throw Error('Open boundary');
+      for(let j=0;j<edge.length;j+=20)for(const d of [0,1])
+        error=Math.max(error,Math.abs(face[j+10+d]-edge[j+d]));
     }
     const waist=points(0,0,.33);
     const slope=Math.abs((waist[31]-waist[11])/(waist[30]-waist[10]));
@@ -52,6 +57,19 @@ try{
       const a=points(i,1,1),b=points(i+1,1,0);
       return a.every((v,j)=>Math.abs(v-b[j])<1e-5);
     });
+    for(const k of [0,1]){
+      const a=points(4,k,1),b=points(5,k+1,0);
+      if(!a.every((v,j)=>j%10>1||Math.abs(v-b[j])<1e-5))throw Error('Seed jump');
+    }
+    const {planHeading,inspectLabel}=await import('../glyphs.mjs');
+    for(let i=0;i<views.length-1;i++){
+      const morph=await planHeading(views[i].title,views[i+1].title);
+      const counts=[];
+      for(let j=0;j<=10;j++)counts.push((await inspectLabel(morph(j/10))).components);
+      const inc=counts.at(-1)>=counts[0];
+      if(counts.some((v,j)=>j&&(inc?v<counts[j-1]:v>counts[j-1])))
+        throw Error('Non-monotone heading '+i+' '+counts);
+    }
     return {error,slope,shared};
   });
   assert.equal(check.error,0);assert.ok(check.slope<.05);assert.ok(check.shared);
@@ -61,13 +79,22 @@ try{
     },t);
     await presented(t);
   };
-  const canvas=page.locator('#plot .vf-geom-canvas').first();
+  const canvas=page.locator('#plot .vf-frame__body').first();
   for(let i=0;i<10;i++){
     const start=await canvas.screenshot();
     await scrub(i+.5);
     assert.ok(!start.equals(await canvas.screenshot()),'Frozen jump '+(i+1));
     await scrub(i+1);
   }
+  await scrub(7);
+  const smoke=page.locator('#plot canvas[data-material=gas]');
+  assert.ok(await smoke.isVisible());
+  const cloud=await smoke.screenshot();
+  await smoke.evaluate(c=>c.style.opacity="0");
+  assert.ok(!cloud.equals(await smoke.screenshot()),"Smoke obscured by plot");
+  await smoke.evaluate(c=>c.style.removeProperty("opacity"));
+  await scrub(7.5);assert.ok(!cloud.equals(await smoke.screenshot()));
+  await scrub(7);assert.ok(cloud.equals(await smoke.screenshot()));
   await page.setViewportSize({width:370,height:780});
   await scrub(7.5);await scrub(7);await scrub(6.5);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

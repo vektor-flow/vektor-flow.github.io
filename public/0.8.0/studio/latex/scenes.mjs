@@ -1,6 +1,6 @@
 import {compile} from '../compile.mjs';
 import {initialize,mount,unpack} from '../plot.mjs';
-import {planLabel,smokeLayer} from '../glyphs.mjs';
+import {planHeading,smokeLayer} from '../glyphs.mjs';
 import {scenePlan} from './scene-plan.mjs';
 
 // Pack the interpolated attributes for the same retained renderer as endpoints.
@@ -21,7 +21,7 @@ export async function open(source,plot,old){
   const {interpolation,duration,views:stack}=packet.metadata.scene;
   if(interpolation!=='embedding'||!(stack?.length>1))
     throw Error('Push at least two views and use show(interpolation:"embedding").');
-  const views=unpack(packet).map(v=>({...v,background:[.046,.078,.115,1],coordinates_visible:false}));
+  const views=unpack(packet).map(v=>({...v,background:[9/255,15/255,22/255,1],coordinates_visible:false}));
   function read(ref,C){return new C(packet.arena.buffer,packet.arena.byteOffset+ref.byte_offset,ref.length)}
   const data=views.map(v=>({...v,meshes:v.meshes.map(m=>({...m,
     vertices:read(m.vertices,Float32Array),indices:read(m.indices,Uint32Array)}))}));
@@ -47,9 +47,9 @@ export async function open(source,plot,old){
           await player.render(views[i+t]);
         }
         else {
-          const u=t*t*(3-2*t);
-          const heading=await (headings[i]??=planLabel(views[i].view_title,
-            views[i+1].view_title,events[i],w=>[w/2,48,1.8],null,plot));
+          const u=t<.5?2*t*t:1-2*(1-t)**2;
+          const heading=await (headings[i]??=planHeading(views[i].view_title,
+            views[i+1].view_title));
           if(closed||pending)continue;
           if(active!==i){
             if(active!==-1)smoke.end(false);

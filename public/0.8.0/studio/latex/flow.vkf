@@ -1,7 +1,7 @@
 :.math
 v: .ui.viewport
 time: [0..24]/24
-q: time*time*(3-2*time)
+q: time
 mint: [0.23,0.93,0.76,1]
 gold: [1,0.68,0.27,1]
 ice: [0.86,0.97,1,1]
@@ -15,15 +15,17 @@ sign: abs(k-85)-abs(k-84)
 u: (1-cos(pi*(84.5-abs(k-84.5))/84))/2
 h: 2*u-1
 round: sqrt(1-h*h)
-pinch: (1+2*q-abs(1-2*q))/2
-travel: 2*q-pinch
+close: (1+2*q-abs(1-2*q))/2
+open: 2*q-close
+pinch: close*(2-close)
+travel: open*open
 neck: (1-pinch)^2
 tip: u_U^2/sqrt(u_U^2+1.65*neck_t+0.000000000001)
 a: (1+u_U)*neck_t+4*tip_Ut*(1-neck_t)
 radius: 1.42-0.42*pinch+0.65*pinch*(1-pinch)
 span: u_U*(1.42+0.58*pinch_t)+0.8*travel_t-0.012*neck_t*(1-u_U)
 half: sign_U*sqrt((1-u_U)*a_Ut)*radius_t
-centre: 0.71+1.09*q
+centre: 0.71+0.29*pinch+0.8*travel
 v.add(x:-(span_Ut-centre_t)*unit_v-centre_t,y:half_Ut*unit_v,
     z:0,t:time,color:mint,
     interpolation:"linear",receives_lighting:false)
@@ -46,14 +48,17 @@ v.add(x:h_U*unit_v+1.8,y:sign_U*rise_Ut*unit_v,
 v.push(view_name:"Twins",title:"Two drops",show_axes:false,
     x_lim:limits,y_lim:height)
 
-# One loop drives both the face and its outer edge.
+# Shared inner vertices and a closed outer ring keep every join sealed.
+rim: [1,1.067]
 flat: sign_U*(diamond_U*(1-q_t)+hex_U*q_t)
 v.add(x:h_U*unit_v-1.8,y:flat_Ut*unit_v,z:0,t:time,color:mint,
     interpolation:"linear",receives_lighting:false)
 v.add(x:h_U*unit_v+1.8,y:flat_Ut*unit_v,z:0,t:time,color:mint,
     interpolation:"linear",receives_lighting:false,alpha:(1-q)_t)
-v.add(x:(h-1.8)_U,y:flat_Ut,t:time,color:ice,w:3,alpha:q_t)
-v.add(x:(h+1.8)_U,y:flat_Ut,t:time,color:mint,w:3,alpha:q_t)
+v.add(x:h_U*rim_v-1.8,y:flat_Ut*rim_v,z:0,t:time,color:ice,
+    interpolation:"linear",receives_lighting:false,alpha:q_t)
+v.add(x:h_U*rim_v+1.8,y:flat_Ut*rim_v,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false,alpha:q_t)
 v.push(view_name:"Diamonds",title:"Four corners",show_axes:false,
     x_lim:limits,y_lim:height)
 
@@ -62,8 +67,10 @@ v.add(x:h_U*unit_v-1.8,y:arc_Ut*unit_v,z:0,t:time,color:mint,
     interpolation:"linear",receives_lighting:false)
 v.add(x:h_U*unit_v+1.8,y:arc_Ut*unit_v,z:0,t:time,color:mint,
     interpolation:"linear",receives_lighting:false,alpha:q_t)
-v.add(x:(h-1.8)_U,y:arc_Ut,t:time,color:ice,w:3,alpha:(1-q)_t)
-v.add(x:(h+1.8)_U,y:arc_Ut,t:time,color:mint,w:3,alpha:(1-q)_t)
+v.add(x:h_U*rim_v-1.8,y:arc_Ut*rim_v,z:0,t:time,color:ice,
+    interpolation:"linear",receives_lighting:false,alpha:(1-q)_t)
+v.add(x:h_U*rim_v+1.8,y:arc_Ut*rim_v,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false,alpha:(1-q)_t)
 v.push(view_name:"Hexagons",title:"Edge and face",show_axes:false,
     x_lim:limits,y_lim:height)
 
@@ -89,14 +96,21 @@ phase: (time_t-delay_i-0.44*s_j)/0.15
 gate: (1+abs(phase_tij)-abs(phase_tij-1))/2
 ink: 0.5-0.5*cos(pi*gate_tij)
 v.add(p:places_pi,text:words_i,text_along:s_j,alpha:ink_tij,t:time)
-front: (time_t-delay_i-0.075)/0.44
-zeta: (1+abs(front_ti)-abs(front_ti-1))/2
-v.add(x:(5.2*zeta_ti-2.6),y:(0*zeta_ti+0.92-1.84*delay_i/0.41),
-    t:time,color:mint,s:6,alpha:(1-zeta_ti))
+# Retain the same two radial meshes until their ink has been deposited.
+lead: (time-0.075)/0.44
+trail: (time-0.485)/0.44
+top: (1+abs(lead)-abs(lead-1))/2
+bottom: (1+abs(trail)-abs(trail-1))/2
+ax: h_U*unit_v*0.125
+ay: sign_U*round_U*unit_v*0.125
+v.add(x:ax_Uv*(1-top_t)+5.2*top_t-2.6,y:ay_Uv*(1-top_t)+0.92,
+    z:0,t:time,color:mint,interpolation:"linear",receives_lighting:false)
+v.add(x:ax_Uv*(1-bottom_t)+5.2*bottom_t-2.6,y:ay_Uv*(1-bottom_t)-0.92,
+    z:0,t:time,color:mint,interpolation:"linear",receives_lighting:false)
 v.push(view_name:"Seeds",title:"Writing front",show_axes:false,
     x_lim:limits,y_lim:height)
 
-# Ink becomes a spiral of point impostors. The same particles return.
+# These samples transport smoke density. The same material returns.
 mist: [0..16]/16
 n: [0..1535]
 row: cos(pi*n)

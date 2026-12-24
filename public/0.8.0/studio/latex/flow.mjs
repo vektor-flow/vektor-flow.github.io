@@ -1,9 +1,10 @@
 import {compile} from '../compile.mjs';
 import {initialize,mount,unpack} from '../plot.mjs';
-import {fieldInk,planLabel} from '../glyphs.mjs';
+import {plume} from './mist.mjs';
+import {fieldInk,planHeading} from '../glyphs.mjs';
 
 export async function preset(){
-  const response=await fetch(new URL('flow.bin?v=1',import.meta.url));
+  const response=await fetch(new URL('flow.bin?v=2',import.meta.url));
   if(!response.ok)throw Error('Could not load the compiled VKF sequence');
   const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
   const {metadata,arena,source}=await new Response(stream).json();
@@ -31,13 +32,20 @@ export function sampleLayer(mesh,arena,t){
   }
   if(Array.isArray(alpha)){
     layer.transparent=true;
-    layer.use_vertex_color=true;
     if(!Array.isArray(alpha[lo])){
       layer.alpha=alpha[lo]*(1-f)+alpha[hi]*f;
+      // Preserve the single closed stroke. Per-vertex paint strokes each
+      // index pair separately and leaves butt-cap gaps at corners.
+      if(mesh.curve_path){
+        layer.color=[...mesh.color.slice(0,3),layer.alpha];
+        layer.use_vertex_color=false;
+        return layer;
+      }
       for(let j=9;j<v.length;j+=10)v[j]=layer.alpha;
       if(layer.alpha<=0)layer.visible=false;
       return layer;
     }
+    layer.use_vertex_color=true;
     layer.depth_write=false;
     for(let i=0;i<v.length/10;i++)
       v[10*i+9]=(alpha[lo][i]??alpha[lo])*(1-f)+(alpha[hi][i]??alpha[hi])*f;
@@ -52,10 +60,20 @@ export async function open(source,plot,old,packet){
   const {duration}=packet.metadata.scene;
   if(views.length<2)throw Error('Push two or more VKF views');
   const rows=await Promise.all(views.map(v=>Promise.all(v.texts.map(fieldInk))));
+  const smoke=plume(plot);
+  let field;
   function sample(i,t,view_title){
+    field=null;
     const view=views[i];
     const meshes=view.meshes.map(m=>{
       const layer=sampleLayer(m,arena,t);
+      if(view.texts[0]?.text_field?.alpha_tj?.length&&m.topology==='point-list'&&Array.isArray(m.alpha?.[0])){
+        const vertices=new Float32Array(arena.buffer,arena.byteOffset+m.vertices.byte_offset,
+          m.vertices.length);
+        const coverage=view.texts[0].text_field.alpha_tj;
+        field={mesh:m,vertices,phase:coverage[0][0]>coverage.at(-1)[0]?t:1-t};
+        return null;
+      }
       if(view.texts.some(row=>row.layer_id===m.layer_id)){
         layer.use_vertex_color=true;
         const data=new Float32Array(arena.buffer,arena.byteOffset+m.vertices.byte_offset,
@@ -64,7 +82,7 @@ export async function open(source,plot,old,packet){
         delete layer.theme_default_cmap;
       }
       return layer;
-    });
+    }).filter(Boolean);
     const texts=view.texts.map(({text_field,...row},j)=>{
       const run=rows[i][j];
       const canvas=plot.querySelector('.vf-geom-canvas')??plot;
@@ -74,7 +92,7 @@ export async function open(source,plot,old,packet){
       const scale=axes?width/(axes.x_max-axes.x_min):1;
       return {...row,anchor:[.5,.5],font_size:52*scale/run.width,text:run.sample(t)};
     }).filter(row=>row.text);
-    return {...view,meshes,texts,view_title,background:[.046,.078,.115,1]};
+    return {...view,meshes,texts,view_title,background:[9/255,15/255,22/255,1]};
   }
   old?.dispose();
   const player=mount(plot,{...packet,arena},sample(0,0,views[0].view_title));
@@ -88,19 +106,20 @@ export async function open(source,plot,old,packet){
       while(pending&&!closed){
         let {i,t}=pending;pending=null;
         if(t===1){i++;t=0}
+        const u=t<.5?2*t*t:1-2*(1-t)**2;
         let title=views[i].view_title;
         if(t){
-          const morph=await (headings[i]??=planLabel(title,views[i+1].view_title,
-            [],w=>[w/2,48,1.8],null,plot));
+          const morph=await (headings[i]??=planHeading(title,views[i+1].view_title));
           if(closed||pending)continue;
-          title=morph(t*t*(3-2*t));
+          title=morph(u);
         }
-        await player.render(sample(i,t,title),arena);
+        await player.render(sample(i,u,title),arena);
+        smoke.paint(field);
         if(t)plot.querySelector('.vf-plot-title')?.setAttribute('aria-label',
           views[i].view_title+' → '+views[i+1].view_title);
         plot.dataset.time=String(i+t);
       }
     }finally{busy=false}
   }
-  return {views,duration,draw,flow:true,dispose(){closed=true;player.dispose()}};
+  return {views,duration,draw,flow:true,dispose(){closed=true;smoke.dispose();player.dispose()}};
 }

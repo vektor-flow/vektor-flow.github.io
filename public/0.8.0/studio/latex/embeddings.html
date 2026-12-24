@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeddings · Vektor Flow</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:900px;padding:0 16px 30px;background:#090f16;color:#e5edf5;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}
+header,nav,section,footer,.row{display:flex;align-items:center;gap:12px}
+header{padding:18px 0;justify-content:space-between}
+a,summary,output{color:#69e8d0;text-decoration:none}
+nav{background:#121d29;border-radius:12px;padding:4px;gap:3px}
+button,select{cursor:pointer;border:none;background:#1a2939;color:inherit;font:inherit;border-radius:9px;min-height:42px;padding:0 12px}
+nav button{flex:1;background:none;padding:0 3px}
+[aria-pressed=true]{background:#21453f;color:#83f8de}
+section{margin:14px 0;justify-content:center;min-height:44px}
+select{max-width:42%}
+canvas{display:block;width:100%;height:clamp(268px,48vh,480px);background:radial-gradient(ellipse,#132231,#0c141e);border-radius:14px;border:1px solid #263648}
+output{font-variant-numeric:tabular-nums;min-width:45px;text-align:right}
+#play{background:#73ebd2;color:#09241e;font-weight:650;width:80px}
+input{min-width:0;flex:1;accent-color:#73ebd2;height:38px;margin:0}
+footer{justify-content:center;flex-wrap:wrap;font-size:14px;gap:14px}
+label{display:flex;align-items:center;gap:5px}
+p,details,#info{color:#a6bacf;font-size:14px}
+#info{text-align:center;min-height:22px;margin-top:8px;font-variant-numeric:tabular-nums}
+details{border-top:1px solid #24313f;margin-top:16px;padding:14px 0}
+summary{cursor:pointer}
+[hidden]{display:none}
+@media(max-width:500px){body{padding:0 10px}header{font-size:14px}section{margin:9px 0}footer{gap:9px}#info{font-size:13px}}
+</style>
+<header><a href="./">‹ Vektor Flow</a><strong>Embedding playground</strong></header>
+<nav><button id="cells">Cell split</button><button id="corners">Polygons</button><button id="glyphs">Glyphs</button></nav>
+<section id="division">Pinch at <input type="range" id="pinch" min="25" max="90" value="65" aria-label="Pinch time"><output id="event"></output></section>
+<section id="pair" hidden><select id="from" aria-label="From"></select><button id="swap" aria-label="Swap endpoints">⇄</button><select id="to" aria-label="To"></select></section>
+<canvas aria-label="Intermediate embedding"></canvas>
+<div id="info" role="status">Loading outlines…</div>
+<section><button id="play">Play</button><input id="time" type="range" min="0" max="1000" value="500" aria-label="Transition"><output id="progress"></output></section>
+<footer>
+<label><input type="checkbox" id="box" checked>Bounds</label>
+<label id="meshLabel"><input type="checkbox" id="mesh" checked>Mesh</label>
+<label id="rawLabel" hidden><input type="checkbox" id="raw">Raw blend</label>
+<label id="isoLabel" hidden><input type="checkbox" id="iso">Contours</label>
+<button id="reverse" aria-label="Reverse playback">Reverse</button>
+</footer>
+<details><summary>How this embedding works</summary><p id="method"></p>
+<p>The dashed rectangle interpolates the four sides of the endpoint boxes. The constrained view fits the current outline to that box. This keeps the extrema fixed at each step, but can change the aspect ratio.</p></details>
+<script type="module" src="embeddings.mjs"></script>
+</html>

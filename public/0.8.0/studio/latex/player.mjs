@@ -89,6 +89,7 @@ async function start(){
     if(studyMode)location.assign('?part='+(i+1));else select(first(i));
   }));
   nav.append(...tabs);
+  nav.prepend(button('Embeddings',()=>location.assign('embeddings.html')));
   const graphicTab=button('2D Graphics',()=>{
     if(graphics)select(0);else window.open('?part=6','_blank','noopener');
   });

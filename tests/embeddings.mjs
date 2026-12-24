@@ -1,5 +1,26 @@
 import assert from 'node:assert/strict';
 import {divide,field,interpolate,match} from '../public/0.8.0/studio/latex/embedding.mjs';
+import {scenePlan} from '../public/0.8.0/studio/latex/scene-plan.mjs';
+function layer(key,ys){
+  return {embedding_key:key,topology:key.split('/')[0],edge_width:3,vertex_size:9,
+    embedding_samples:ys.map((_,i)=>i),
+    vertices:Float32Array.from(ys.flatMap((y,x)=>[x,y,0,0,0,0,1,1,1,1]))};
+}
+const single={meshes:[layer('line-list/0',[1,2,3])]};
+const pair={meshes:[...single.meshes,layer('line-list/1',[5,6,7])]};
+const split=scenePlan(single,pair,[]),merge=scenePlan(pair,single,[]);
+assert.equal(split(0),single);
+assert.equal(split(1),pair);
+assert.equal(split(.25).meshes[1].vertices[11],3);
+assert.deepEqual(split(.25).meshes[1].vertices,merge(.75).meshes[1].vertices);
+const dots={meshes:[layer('point-list/0',[1,2,3])]};
+const connect=scenePlan(dots,{meshes:[...dots.meshes,...single.meshes]},[]);
+assert.equal(connect(.5).meshes[1].vertices[20],1);
+const sink=scenePlan(dots,single,[]);
+assert.equal(sink(.5).meshes[0].vertex_size,6);
+const smoke=[];
+scenePlan({meshes:[]},single,smoke);
+assert.equal(smoke.length,3);
 const a=field(Uint8Array.from({length:25},(_,i)=>Number(i===12)),5);
 assert.ok(Math.abs(a.d[0]-(Math.sqrt(8)-.5))<1e-6);
 assert.equal(a.d[12],-.5);

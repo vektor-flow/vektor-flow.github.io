@@ -7,7 +7,7 @@ const raster=document.createElement('canvas');
 raster.width=raster.height=n;
 const pen=raster.getContext('2d',{willReadFrequently:true});
 const modes={
-  scenes:'Run VKF compiles the source in WebAssembly. Each view retains its own point and line layers. At intermediate times the renderer follows the sample correspondence from show(interpolation:"embedding"). Each marker is one indexed point. A plain curve has line samples and no point layer.',
+  scenes:'Run VKF compiles the source in WebAssembly. Each view retains its own point and line layers. At intermediate times the renderer follows the sample correspondence from show(interpolation:"embedding"). New curves split from an existing curve or unfold from a marker. Markers merge into the nearest graph sample. Each marker is one indexed point. A plain curve has line samples and no point layer.',
   cells:'Two triangular fans start as half discs. The arc angle grows from 180° to 360°. Their common chord shrinks to a point at the chosen time, then the two closed boundaries separate. The seam is paired explicitly. An injective continuous deformation alone cannot change connectivity.',
   corners:'The VKF polygon samples define the corners. A cyclic minimum-cost path matches them in boundary order. Repeated matches create coincident vertices at one endpoint. Each pair moves linearly, then the entire fan is fitted to the moving box. The centre and every edge use the same positions. These examples are star-shaped.',
   glyphs:'The VKF outlines are registered to a common box. For each pixel we blend signed Euclidean distances, D = (1 − t)D₀ + tD₁. Raw blend cuts at zero. The constrained view mixes in a smoothed copy with weight 4t(1 − t), so the endpoints stay exact on the grid. The adjusted level selects the interpolated ink count on this grid before fitting the box. Contours show equal values of D. The blend need not be a true distance or preserve individual holes.'
@@ -88,7 +88,7 @@ async function run(){
   $('run').disabled=true;
   $('info').textContent='Compiling VKF…';
   try{
-    const {open}=await import('./scenes.mjs?v=heading1');
+    const {open}=await import('./scenes.mjs?v=branch1');
     const next=await open($('source').value,$('plot'),stack);
     stack=next;loading=false;
     $('jump').replaceChildren(...stack.views.slice(1).map((v,i)=>

@@ -29,10 +29,10 @@ try{
     await page.reload();await presented(0);
   }
   assert.equal(JSON.parse(gunzipSync(await readFile(file))).source,source);
-  assert.equal(await page.inputValue('#source'),source);
-  assert.equal(await page.locator('#jump option').count(),10);
+  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=3')).preset()).source),source);
+  assert.equal(await page.locator('#jump option').count(),11);
   const check=await page.evaluate(async()=>{
-    const {sampleLayer,preset}=await import('./flow.mjs?v=2');
+    const {sampleLayer,preset}=await import('./flow.mjs?v=3');
     const {packet:{arena,metadata:{scene:{views}}}}=await preset();
     const points=(i,k,t)=>{
       const mesh=views[i].meshes[k];

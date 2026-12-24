@@ -1,4 +1,3 @@
-import {compile} from '../compile.mjs';
 import {initialize,mount,unpack} from '../plot.mjs';
 import {plume} from './mist.mjs';
 import {fieldInk,planHeading} from '../glyphs.mjs';
@@ -53,9 +52,8 @@ export function sampleLayer(mesh,arena,t){
   return layer;
 }
 
-export async function open(source,plot,old,packet){
-  if(!packet)[packet]=await compile(source,new URL('./embedding-compiler/',import.meta.url));
-  await initialize();
+export async function open(plot){
+  const [{packet}]=await Promise.all([preset(),initialize()]);
   const views=unpack(packet),arena=packet.arena.slice(),headings=[];
   const {duration}=packet.metadata.scene;
   if(views.length<2)throw Error('Push two or more VKF views');
@@ -94,7 +92,6 @@ export async function open(source,plot,old,packet){
     }).filter(row=>row.text);
     return {...view,meshes,texts,view_title,background:[9/255,15/255,22/255,1]};
   }
-  old?.dispose();
   const player=mount(plot,{...packet,arena},sample(0,0,views[0].view_title));
   await player.ready;
   let busy=false,pending,closed=false;

@@ -43,68 +43,27 @@ try{
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/0.8.0/studio/latex/embeddings.html');
-  await page.waitForSelector('#cells[aria-pressed=true]');
-  const scrub=value=>page.locator('#time').evaluate((el,v)=>{
-    el.value=v;el.dispatchEvent(new Event('input'));
-  },value);
-  for(const [t,label] of [[0,'Joined'],[650,'Pinch'],[900,'Separated']]){
-    await scrub(t);
-    assert.match(await page.innerText('#info'),new RegExp(label+' .*132 vertices .*130 faces'));
-  }
-  await page.click('#corners');
-  await scrub(0);assert.match(await page.innerText('#info'),/^3 corners/);
-  await scrub(500);assert.match(await page.innerText('#info'),/^4 corners/);
-  await page.click('#glyphs');
-  const snapshot=()=>page.locator('canvas').evaluate(el=>el.toDataURL());
-  const mid=await snapshot();
-  await page.click('#raw');assert.notEqual(mid,await snapshot());
-  await scrub(1000);const end=await snapshot();
-  await page.click('#raw');assert.equal(end,await snapshot());
-  await page.click('#swap');assert.equal(end,await snapshot());
-  await page.click('#iso');assert.notEqual(end,await snapshot());
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.click('#play');await page.waitForFunction(()=>Number(document.querySelector('#time').value)>0);
-  await page.click('#scenes');
   const presented=time=>page.waitForFunction(t=>document.querySelector('#plot').dataset.time===String(t),time,{timeout:60000});
   await presented(0);
-  assert.match(await page.innerText('#info'),/1 → 2 markers/);
-  const output=page.locator('#plot canvas.vf-geom-canvas').first();
-  assert.ok(await output.isVisible());
-  assert.equal(await page.locator('#jump option').count(),10);
-  const title=page.locator('#plot .vf-plot-title');
-  for(let i=0;i<10;i++){
-    await page.selectOption('#jump',String(i));
-    assert.equal(await page.inputValue('#time'),String(i*1000));
-    await presented(i);
-    if(i===3)assert.match(await page.innerText('#info'),/4 → 0 markers/);
-    if(i>=4&&i<9)assert.match(await page.innerText('#info'),/0 → 0 markers/);
-    const startTitle=await title.screenshot();
-    const start=await output.screenshot();
-    await scrub(i*1000+500);
-    await presented(i+.5);
-    assert.ok(!start.equals(await output.screenshot()));
-    const midTitle=await title.screenshot();
-    assert.ok(!midTitle.equals(startTitle));
-    assert.match(await title.getAttribute('aria-label'),/ → /);
-    await page.click('#next');
-    await presented(i+1);
-    assert.ok(!midTitle.equals(await title.screenshot()));
-    assert.equal(await page.inputValue('#time'),String((i+1)*1000));
-  }
-  assert.ok(await page.isDisabled('#next'));
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.click('#reverse');
-  await page.waitForFunction(()=>Number(document.querySelector('#time').value)<9950);
-  await page.click('#prev');
-  assert.equal(await page.inputValue('#time'),'9000');
-  await page.click('#editor summary');
-  const source=await page.inputValue('#source');
-  await page.fill('#source',source.replace('Seed','Recompiled').replace('x:[0]_i,y:[0]_i','x:[-1,1]_i,y:[0,0]_i'));
-  await page.click('#run');
-  await page.waitForFunction(()=>document.querySelector('#jump').options[0]?.text.includes('Recompiled'));
+  assert.equal(await page.locator('#jump option').count(),11);
+  assert.equal(await page.locator('body>canvas,#editor,#cells,#glyphs,#scenes').count(),0);
+  assert.ok(!await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>/\/(ink.json|polygons.vkf|compile.mjs)$/.test(e.name))));
+  const between=()=>page.waitForFunction(()=>{
+    const t=Number(document.querySelector('#plot').dataset.time);
+    return t>0&&t<1;
+  });
+  await page.click('#next');
+  await between();
+  await presented(1);
+  await page.selectOption('#jump','0');
+  await between();
   await presented(0);
-  assert.match(await page.innerText('#info'),/2 → 2 markers/);
-  await page.click('#cells');
-  assert.equal(await page.inputValue('#time'),'500');
+  await page.locator('#time').evaluate(el=>{el.value=10000;el.dispatchEvent(new Event('input'))});
+  await presented(10);
+  assert.ok(await page.isDisabled('#next'));
+  await page.click('#prev');
+  await presented(9);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
+  console.log('PASS single view player, animated navigation and mobile layout');
 }finally{await browser.close()}

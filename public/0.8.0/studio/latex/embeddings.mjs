@@ -1,3 +1,4 @@
+import {sceneAt,geometry,jumps} from './scenes.mjs';
 import {mix,bounds,fit,match,divide,field,interpolate} from './embedding.mjs';
 const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
@@ -6,6 +7,7 @@ const raster=document.createElement('canvas');
 raster.width=raster.height=n;
 const pen=raster.getContext('2d',{willReadFrequently:true});
 const modes={
+  scenes:'Eight tracks share positions at the start. Each split separates siblings, and each merge brings them together. Curves interpolate corresponding samples between nodes. The dashed box tracks the discs. Each title uses a signed distance field from the browser font. The timeline covers all ten jumps.',
   cells:'Two triangular fans start as half discs. The arc angle grows from 180° to 360°. Their common chord shrinks to a point at the chosen time, then the two closed boundaries separate. The seam is paired explicitly. An injective continuous deformation alone cannot change connectivity.',
   corners:'The VKF polygon samples define the corners. A cyclic minimum-cost path matches them in boundary order. Repeated matches create coincident vertices at one endpoint. Each pair moves linearly, then the entire fan is fitted to the moving box. The centre and every edge use the same positions. These examples are star-shaped.',
   glyphs:'The VKF outlines are registered to a common box. For each pixel we blend signed Euclidean distances, D = (1 − t)D₀ + tD₁. Raw blend cuts at zero. The constrained view mixes in a smoothed copy with weight 4t(1 − t), so the endpoints stay exact on the grid. The adjusted level selects the interpolated ink count on this grid before fitting the box. Contours show equal values of D. The blend need not be a true distance or preserve individual holes.'
@@ -23,15 +25,31 @@ function glyph(key){
     pen.closePath();
   }
   pen.fillStyle='white';pen.fill();
+  return capture(key,w);
+}
+function word(key){
+  if(cache.has(key))return cache.get(key);
+  pen.clearRect(0,0,n,n);
+  pen.save();
+  pen.font='bold 100px sans-serif';
+  const m=pen.measureText(key),size=n-2*pad;
+  const w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft;
+  const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  pen.translate(pad,pad);pen.scale(size/w,size/h);
+  pen.fillText(key,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent);
+  pen.restore();
+  return capture(key,w/h);
+}
+function capture(key,w){
   const data=pen.getImageData(0,0,n,n).data;
   const mask=Uint8Array.from({length:n*n},(_,i)=>Number(data[4*i+3]>=128));
   const result={...field(mask,n),box:[-w,-1,w,1]};
   cache.set(key,result);
   return result;
 }
-function drawField(t,[x,y,r,bottom]){
-  const raw=$('raw').checked,iso=$('iso').checked;
-  const {d,level}=interpolate(a,b,t,!raw);
+function drawField(t,[x,y,r,bottom],source=a,target=b){
+  const raw=mode==='glyphs'&&$('raw').checked,iso=mode==='glyphs'&&$('iso').checked;
+  const {d,level}=interpolate(source,target,t,!raw);
   const img=pen.createImageData(n,n);
   let l=n,u=n,h=-1,v=-1,count=0;
   for(let i=0;i<d.length;i++){
@@ -50,7 +68,7 @@ function drawField(t,[x,y,r,bottom]){
     const dx=(r-x)/(h-l+1),dy=(bottom-y)/(v-u+1);
     ctx.drawImage(raster,x-l*dx,y-u*dy,n*dx,n*dy);
   }
-  $('info').textContent='Grid ink '+(100*count/(n-2*pad)**2).toFixed(1)+'%   ·   Level '+level.toFixed(2)+' px';
+  if(mode==='glyphs')$('info').textContent='Grid ink '+(100*count/(n-2*pad)**2).toFixed(1)+'%   ·   Level '+level.toFixed(2)+' px';
 }
 function drawMesh(t,box){
   const cell=mode==='cells',pinch=$('pinch').value/100;
@@ -78,6 +96,21 @@ function drawMesh(t,box){
     new Set(points.map(p=>p.map(v=>v.toFixed(5)).join())).size+' corners';
   $('info').textContent=state+'   ·   '+(points.length+rings.length)+' vertices   ·   '+points.length+' faces';
 }
+function drawScene(time,w,h){
+  const scene=sceneAt(time),{i,t,a,b}=scene;
+  $('jump').selectedIndex=i;
+  $('prev').disabled=time===0;$('next').disabled=time===jumps;
+  $('progress').value=Math.round(t*100)+'%';
+  $('info').textContent='Jump '+(i+1)+' / '+jumps+'   ·   '+a.count+' → '+b.count+' objects';
+  const scale=Math.min(w/336,h/310);
+  ctx.save();ctx.scale(scale,scale);
+  const left=word(a.word),right=word(b.word);
+  const width=15*mix(left.box[2],right.box[2],t);
+  drawField(t,[-width,-137,width,-107],left,right);
+  ctx.translate(0,27);
+  geometry(ctx,scene,$('mesh').checked,$('box').checked);
+  ctx.restore();
+}
 function draw(){
   const t=$('time').value/1000;
   $('progress').value=(100*t).toFixed(1).replace(/\.0$/,'')+'%';
@@ -86,10 +119,11 @@ function draw(){
   if(canvas.width!==Math.round(w*k)||canvas.height!==Math.round(h*k)){
     canvas.width=Math.round(w*k);canvas.height=Math.round(h*k);
   }
+  ctx.setTransform(k,0,0,k,w*k/2,h*k/2);ctx.clearRect(-w,-h,2*w,2*h);
+  if(mode==='scenes')return drawScene(t,w,h);
   const scale=Math.min((w-48)/Math.max(a.box[2]-a.box[0],b.box[2]-b.box[0]),
     (h-48)/Math.max(a.box[3]-a.box[1],b.box[3]-b.box[1]));
   const box=a.box.map((v,i)=>mix(v,b.box[i],t)*scale);
-  ctx.setTransform(k,0,0,k,w*k/2,h*k/2);ctx.clearRect(-w,-h,2*w,2*h);
   if($('box').checked){
     ctx.strokeStyle='#9fb7cd99';ctx.lineWidth=1;ctx.setLineDash([4,5]);
     ctx.strokeRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);ctx.setLineDash([]);
@@ -110,15 +144,22 @@ function pause(){
   cancelAnimationFrame(frame);frame=null;$('play').textContent='Play';
 }
 function tick(now){
-  const value=Number($('time').value)+direction*(now-last)/4;
+  const value=Number($('time').value)+direction*(now-last)/(mode==='scenes'?2.4:4);
   last=now;$('time').value=Math.round(value);draw();
-  if(value<=0||value>=1000)pause();else frame=requestAnimationFrame(tick);
+  if(value<=0||value>=Number($('time').max))pause();else frame=requestAnimationFrame(tick);
 }
 function select(key){
-  pause();mode=key;
+  pause();direction=1;
+  const sequence=key==='scenes';
+  if(sequence||mode==='scenes'){
+    $('time').max=sequence?1000*jumps:1000;
+    $('time').value=sequence?0:500;
+  }
+  mode=key;
+  $('sequence').hidden=!sequence;$('boxHelp').hidden=sequence;
   for(const id in modes)$(id).setAttribute('aria-pressed',id===mode);
   $('method').textContent=modes[key];
-  $('division').hidden=mode!=='cells';$('pair').hidden=mode==='cells';
+  $('division').hidden=mode!=='cells';$('pair').hidden=sequence||mode==='cells';
   $('meshLabel').hidden=mode==='glyphs';
   $('rawLabel').hidden=$('isoLabel').hidden=mode!=='glyphs';
   const names=mode==='glyphs'?Array.from('0123456789'):Object.keys(polygons);
@@ -148,10 +189,21 @@ async function load(){
   for(const id of ['pinch','mesh','box','raw','iso'])$(id).oninput=draw;
   $('play').onclick=()=>{
     if(frame)return pause();
-    if(Number($('time').value)===(direction>0?1000:0))$('time').value=direction>0?0:1000;
+    const max=Number($('time').max);
+    if(Number($('time').value)===(direction>0?max:0))$('time').value=direction>0?0:max;
     last=performance.now();frame=requestAnimationFrame(tick);$('play').textContent='Pause';
   };
   $('reverse').onclick=()=>{direction*=-1;if(!frame)$('play').click()};
-  select('cells');new ResizeObserver(draw).observe(canvas);
+  for(let i=0;i<jumps;i++){
+    const {a,b}=sceneAt(i);
+    $('jump').add(new Option((i+1)+' · '+a.word+' → '+b.word,i));
+  }
+  function seek(index){
+    pause();direction=1;$('time').value=index*1000;draw();
+  }
+  $('jump').onchange=()=>seek($('jump').selectedIndex);
+  $('prev').onclick=()=>seek(Math.ceil($('time').value/1000)-1);
+  $('next').onclick=()=>seek(Math.floor($('time').value/1000)+1);
+  select(location.hash==='#scenes'?'scenes':'cells');new ResizeObserver(draw).observe(canvas);
 }
 load().catch(error=>{$('info').textContent=error.message});

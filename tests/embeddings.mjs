@@ -14,6 +14,16 @@ for(const t of [0,.5,.65,.8,1]){
   assert.ok(Math.abs(left[0][1]+right[0][1])<1e-10);
   assert.equal(Math.abs(left[0][1])<1e-10,t>=.65);
 }
+import {sceneAt,jumps} from '../public/0.8.0/studio/latex/scenes.mjs';
+assert.equal(jumps,10);
+for(let step=0;step<=100;step++){
+  const {nodes,path}=sceneAt(step/10);
+  if(step%10===0){
+    const count=new Set(nodes.map(p=>p.join())).size;
+    assert.equal(count,[1,2,4,8,8,8,8,8,4,2,1][step/10]);
+  }
+  nodes.forEach(([x,y],i)=>assert.ok(Math.hypot(path[i*16][0]-x,path[i*16][1]-y)<1e-8));
+}
 const {chromium}=await import(process.env.VKF_PLAYWRIGHT_MODULE??'playwright');
 const base=process.env.VKF_SITE_URL??'http://127.0.0.1:8857';
 const browser=await chromium.launch();
@@ -43,5 +53,24 @@ try{
   await page.click('#iso');assert.notEqual(end,await snapshot());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.click('#play');await page.waitForFunction(()=>Number(document.querySelector('#time').value)>0);
+  await page.click('#scenes');
+  assert.equal(await page.locator('#jump option').count(),10);
+  for(let i=0;i<10;i++){
+    await page.selectOption('#jump',String(i));
+    assert.equal(await page.inputValue('#time'),String(i*1000));
+    const start=await snapshot();
+    await scrub(i*1000+500);
+    assert.notEqual(start,await snapshot());
+    await page.click('#next');
+    assert.equal(await page.inputValue('#time'),String((i+1)*1000));
+  }
+  assert.ok(await page.isDisabled('#next'));
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.click('#reverse');
+  await page.waitForFunction(()=>Number(document.querySelector('#time').value)<9950);
+  await page.click('#prev');
+  assert.equal(await page.inputValue('#time'),'9000');
+  await page.click('#cells');
+  assert.equal(await page.inputValue('#time'),'500');
   assert.deepEqual(errors,[]);
 }finally{await browser.close()}

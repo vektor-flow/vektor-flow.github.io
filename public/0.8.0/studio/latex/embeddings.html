@@ -28,11 +28,13 @@ details{border-top:1px solid #24313f;margin-top:16px;padding:14px 0}
 summary{cursor:pointer}
 [hidden]{display:none}
 @media(max-width:500px){body{padding:0 10px}header{font-size:14px}section{margin:9px 0}footer{gap:9px}#info{font-size:13px}}
+#jump{max-width:65%;font-size:14px}#sequence button{width:44px;font-size:22px}
 </style>
 <header><a href="./">‹ Vektor Flow</a><strong>Embedding playground</strong></header>
-<nav><button id="cells">Cell split</button><button id="corners">Polygons</button><button id="glyphs">Glyphs</button></nav>
+<nav><button id="cells">Cell split</button><button id="corners">Polygons</button><button id="glyphs">Glyphs</button><button id="scenes">Scenes</button></nav>
 <section id="division">Pinch at <input type="range" id="pinch" min="25" max="90" value="65" aria-label="Pinch time"><output id="event"></output></section>
 <section id="pair" hidden><select id="from" aria-label="From"></select><button id="swap" aria-label="Swap endpoints">⇄</button><select id="to" aria-label="To"></select></section>
+<section id="sequence" hidden><button id="prev" aria-label="Previous scene">‹</button><select id="jump" aria-label="Jump"></select><button id="next" aria-label="Next scene">›</button></section>
 <canvas aria-label="Intermediate embedding"></canvas>
 <div id="info" role="status">Loading outlines…</div>
 <section><button id="play">Play</button><input id="time" type="range" min="0" max="1000" value="500" aria-label="Transition"><output id="progress"></output></section>
@@ -44,6 +46,6 @@ summary{cursor:pointer}
 <button id="reverse" aria-label="Reverse playback">Reverse</button>
 </footer>
 <details><summary>How this embedding works</summary><p id="method"></p>
-<p>The dashed rectangle interpolates the four sides of the endpoint boxes. The constrained view fits the current outline to that box. This keeps the extrema fixed at each step, but can change the aspect ratio.</p></details>
-<script type="module" src="embeddings.mjs"></script>
+<p id="boxHelp">The dashed rectangle interpolates the four sides of the endpoint boxes. The constrained view fits the current outline to that box. This keeps the extrema fixed at each step, but can change the aspect ratio.</p></details>
+<script type="module" src="embeddings.mjs?v=10"></script>
 </html>

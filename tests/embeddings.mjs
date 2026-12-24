@@ -14,19 +14,9 @@ for(const t of [0,.5,.65,.8,1]){
   assert.ok(Math.abs(left[0][1]+right[0][1])<1e-10);
   assert.equal(Math.abs(left[0][1])<1e-10,t>=.65);
 }
-import {sceneAt,jumps} from '../public/0.8.0/studio/latex/scenes.mjs';
-assert.equal(jumps,10);
-for(let step=0;step<=100;step++){
-  const {nodes,path}=sceneAt(step/10);
-  if(step%10===0){
-    const count=new Set(nodes.map(p=>p.join())).size;
-    assert.equal(count,[1,2,4,8,8,8,8,8,4,2,1][step/10]);
-  }
-  nodes.forEach(([x,y],i)=>assert.ok(Math.hypot(path[i*16][0]-x,path[i*16][1]-y)<1e-8));
-}
 const {chromium}=await import(process.env.VKF_PLAYWRIGHT_MODULE??'playwright');
 const base=process.env.VKF_SITE_URL??'http://127.0.0.1:8857';
-const browser=await chromium.launch();
+const browser=await chromium.launch({args:['--enable-unsafe-webgpu','--use-angle=vulkan','--enable-features=Vulkan','--enable-unsafe-swiftshader']});
 try{
   const page=await browser.newPage({viewport:{width:370,height:750}});
   const errors=[];
@@ -54,13 +44,22 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.click('#play');await page.waitForFunction(()=>Number(document.querySelector('#time').value)>0);
   await page.click('#scenes');
+  const presented=time=>page.waitForFunction(t=>document.querySelector('#plot').dataset.time===String(t),time,{timeout:60000});
+  await presented(0);
+  assert.match(await page.innerText('#info'),/1 → 2 markers/);
+  const output=page.locator('#plot canvas.vf-geom-canvas').first();
+  assert.ok(await output.isVisible());
   assert.equal(await page.locator('#jump option').count(),10);
   for(let i=0;i<10;i++){
     await page.selectOption('#jump',String(i));
     assert.equal(await page.inputValue('#time'),String(i*1000));
-    const start=await snapshot();
+    await presented(i);
+    if(i===3)assert.match(await page.innerText('#info'),/4 → 0 markers/);
+    if(i>=4&&i<9)assert.match(await page.innerText('#info'),/0 → 0 markers/);
+    const start=await output.screenshot();
     await scrub(i*1000+500);
-    assert.notEqual(start,await snapshot());
+    await presented(i+.5);
+    assert.ok(!start.equals(await output.screenshot()));
     await page.click('#next');
     assert.equal(await page.inputValue('#time'),String((i+1)*1000));
   }
@@ -70,6 +69,13 @@ try{
   await page.waitForFunction(()=>Number(document.querySelector('#time').value)<9950);
   await page.click('#prev');
   assert.equal(await page.inputValue('#time'),'9000');
+  await page.click('#editor summary');
+  const source=await page.inputValue('#source');
+  await page.fill('#source',source.replace('Seed','Recompiled').replace('x:[0]_i,y:[0]_i','x:[-1,1]_i,y:[0,0]_i'));
+  await page.click('#run');
+  await page.waitForFunction(()=>document.querySelector('#jump').options[0]?.text.includes('Recompiled'));
+  await presented(0);
+  assert.match(await page.innerText('#info'),/2 → 2 markers/);
   await page.click('#cells');
   assert.equal(await page.inputValue('#time'),'500');
   assert.deepEqual(errors,[]);

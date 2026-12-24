@@ -1,5 +1,5 @@
-export {ensureInlineRenderer,prepareInlineLabelRuntime} from './inline-renderer-loader.mjs?sha256=a2a95547c2e44aba6089db391c4c4422a34f90bf35adebd81a84d2b1fc7e72b7';
-import {dispatchRetainedExecution,cancelRetainedExecutions,registerRetainedCompilerRun,retainedPresentationFor,closeRetainedPresentations,retainedExecutionsSettled} from './playground/vkf-retained-window-execution.mjs?sha256=f06607676bc9011775c000a8f22db8f6205131fe7e6025dcc260b011e62a625e';
+export {ensureInlineRenderer,prepareInlineLabelRuntime} from './inline-renderer-loader.mjs?sha256=fc9d8c4e9ab840e43512ef4ffc00f4cb454d66f06194cd0b639af7195945ed5e';
+import {dispatchRetainedExecution,cancelRetainedExecutions,registerRetainedCompilerRun,retainedPresentationFor,closeRetainedPresentations,retainedExecutionsSettled} from './playground/vkf-retained-window-execution.mjs?sha256=32acd52b7fef101f27422b1d46c927cb99624a7aa5ef4d721ddf03554e1b4352';
 import {ensureBrowserIsolation} from './vkf-browser-isolation.mjs?sha256=fbc572b2cefba4144daf6e45fbba185e7d035cdd2f1874cc373a589f9d7d2a01';
 const DEFAULT_WASM_URL=new URL('../../runtime/playground/canonical/compiler.wasm',import.meta.url);
 const WORKER_URL=new URL('./canonical-inline-worker.mjs?sha256=c25dee0f5988f69a384f4cd6179320ea374a519ac23d62b9d2991b0859d6f22e',import.meta.url);

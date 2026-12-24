@@ -1,6 +1,6 @@
 import {mountCurrentPlotToolbar} from '../vf-ui/vf-current-plot-toolbar.mjs?sha256=69a2f9c90c297c427b09f292e684c2c662921ba91ed41226210ed2b6c3d551e8';
 import {prepareNormalPhysicsLifetime,classifyNormalImports} from './vkf-normal-physics-lifetime.mjs?sha256=7db652e4e100f1bba04f50fa35ee570762d8cb9dd1950d811e4b1f3afc0f4340';
-import {ensureInlineRenderer} from '../inline-renderer-loader.mjs?sha256=a2a95547c2e44aba6089db391c4c4422a34f90bf35adebd81a84d2b1fc7e72b7';
+import {ensureInlineRenderer} from '../inline-renderer-loader.mjs?sha256=fc9d8c4e9ab840e43512ef4ffc00f4cb454d66f06194cd0b639af7195945ed5e';
 import {createRetainedExecutionControl} from './vkf-retained-execution-control.mjs';
 // Retained programs require genuine DOM/render owners. The compiler worker
 // delegates only emitted WASM+manifest, then receives owned VM output bytes.
@@ -8,7 +8,7 @@ const loads=new Map();
 // Tickets exist only inside the actual compiler-worker dispatch closure. A
 // manifest, bytes, worker id or guest-supplied field cannot create one.
 const physicsTickets=new WeakMap();
-const scriptVersions={"vf-display.js": "efbd3dc0ad0b8e251677c79e570d7fd015f2333fc9d8f99a0ac6e202ce079e8c", "vf-runtime-scene.js": "18997ade7efcfffaf34b5247b6953aedbd999f5d5989a530bc99a0b4eb5ea1a6", "vf-retained-vm-bridge.js": "09b5cd8b83a90523229407dbcde8ceeaa1a2d097b231918679e36f1ee50f0f51"};
+const scriptVersions={"vf-display.js": "efbd3dc0ad0b8e251677c79e570d7fd015f2333fc9d8f99a0ac6e202ce079e8c", "vf-runtime-scene.js": "03a91ab8a53c25b3f153ee3fabad1ebabb3bf4433099f55b59afbd2a615302dc", "vf-retained-vm-bridge.js": "09b5cd8b83a90523229407dbcde8ceeaa1a2d097b231918679e36f1ee50f0f51"};
 function script(name,globalName){
  if(globalThis[globalName])return Promise.resolve();
  const url=new URL('../vf-ui/'+name+(scriptVersions[name]?'?sha256='+scriptVersions[name]:''),import.meta.url).href;

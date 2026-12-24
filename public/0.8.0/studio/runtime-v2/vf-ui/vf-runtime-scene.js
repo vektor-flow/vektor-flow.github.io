@@ -757,6 +757,10 @@
           throw new TypeError("View selector label requires str");
         
       // The compiled scene carries these settings to the transition player.
+      if (options.interpolation === "embedding" && options.transition === undefined) {
+        options.transition = "morph";
+        delete options.interpolation;
+      }
       if (options.transition !== undefined && options.transition !== "morph")
         throw new TypeError("Expected morph transition");
       if (options.duration !== undefined &&

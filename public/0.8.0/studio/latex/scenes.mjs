@@ -1,5 +1,6 @@
 import {compile} from '../compile.mjs';
 import {initialize,mount,unpack} from '../plot.mjs';
+import {planLabel} from '../glyphs.mjs';
 import {embeddingPlan} from './view-embedding.mjs';
 
 // Pack the interpolated attributes for the same retained renderer as endpoints.
@@ -29,6 +30,7 @@ export async function open(source,plot,old){
   old?.dispose();
   const player=mount(plot,packet,views[0]);
   await player.ready;
+  const headings=[];
   let busy=false,pending,closed=false;
   async function draw(i,t){
     pending={i,t};
@@ -38,7 +40,16 @@ export async function open(source,plot,old){
       while(pending&&!closed){
         const {i,t}=pending;pending=null;
         if(t===0||t===1)await player.render(views[i+t]);
-        else await player.render(...pack(plans[i](t*t*(3-2*t))));
+        else {
+          const u=t*t*(3-2*t);
+          const heading=await (headings[i]??=planLabel(views[i].view_title,
+            views[i+1].view_title,[],w=>[w/2,48,1.8],null,plot));
+          if(closed||pending)continue;
+          await player.render(...pack({...plans[i](u),view_title:heading(u)}));
+          const title=plot.querySelector('.vf-plot-title');
+          if(title)title.setAttribute('aria-label',
+            views[i].view_title+' → '+views[i+1].view_title);
+        }
         plot.dataset.time=String(i+t);
       }
     }finally{busy=false}

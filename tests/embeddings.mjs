@@ -50,17 +50,24 @@ try{
   const output=page.locator('#plot canvas.vf-geom-canvas').first();
   assert.ok(await output.isVisible());
   assert.equal(await page.locator('#jump option').count(),10);
+  const title=page.locator('#plot .vf-plot-title');
   for(let i=0;i<10;i++){
     await page.selectOption('#jump',String(i));
     assert.equal(await page.inputValue('#time'),String(i*1000));
     await presented(i);
     if(i===3)assert.match(await page.innerText('#info'),/4 → 0 markers/);
     if(i>=4&&i<9)assert.match(await page.innerText('#info'),/0 → 0 markers/);
+    const startTitle=await title.screenshot();
     const start=await output.screenshot();
     await scrub(i*1000+500);
     await presented(i+.5);
     assert.ok(!start.equals(await output.screenshot()));
+    const midTitle=await title.screenshot();
+    assert.ok(!midTitle.equals(startTitle));
+    assert.match(await title.getAttribute('aria-label'),/ → /);
     await page.click('#next');
+    await presented(i+1);
+    assert.ok(!midTitle.equals(await title.screenshot()));
     assert.equal(await page.inputValue('#time'),String((i+1)*1000));
   }
   assert.ok(await page.isDisabled('#next'));

@@ -88,7 +88,7 @@ async function run(){
   $('run').disabled=true;
   $('info').textContent='Compiling VKF…';
   try{
-    const {open}=await import('./scenes.mjs');
+    const {open}=await import('./scenes.mjs?v=heading1');
     const next=await open($('source').value,$('plot'),stack);
     stack=next;loading=false;
     $('jump').replaceChildren(...stack.views.slice(1).map((v,i)=>

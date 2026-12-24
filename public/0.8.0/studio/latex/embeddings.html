@@ -38,7 +38,7 @@ textarea{width:100%;height:52vh;background:#0d1620;color:#e5edf5;border:1px soli
 #info{overflow-wrap:anywhere}
 </style>
 <header><a href="./">‹ Vektor Flow</a><strong>Embedding playground</strong></header>
-<nav><button id="cells">Cell split</button><button id="corners">Polygons</button><button id="glyphs">Glyphs</button><button id="scenes">Scenes</button></nav>
+<nav><button id="cells">Split</button><button id="corners">Polygons</button><button id="glyphs">Glyphs</button><button id="scenes">Graphs</button><button id="flow">Flow</button></nav>
 <section id="division">Pinch at <input type="range" id="pinch" min="25" max="90" value="65" aria-label="Pinch time"><output id="event"></output></section>
 <section id="pair" hidden><select id="from" aria-label="From"></select><button id="swap" aria-label="Swap endpoints">⇄</button><select id="to" aria-label="To"></select></section>
 <section id="sequence" hidden><button id="prev" aria-label="Previous scene">‹</button><select id="jump" aria-label="Jump"></select><button id="next" aria-label="Next scene">›</button></section>
@@ -116,5 +116,5 @@ v.show(interpolation:"embedding",duration:2.4)
 </textarea></details>
 <details><summary>How this embedding works</summary><p id="method"></p>
 <p id="boxHelp">The dashed rectangle interpolates the four sides of the endpoint boxes. The constrained view fits the current outline to that box. This keeps the extrema fixed at each step, but can change the aspect ratio.</p></details>
-<script type="module" src="embeddings.mjs?v=compiled3"></script>
+<script type="module" src="embeddings.mjs?v=flow1"></script>
 </html>

@@ -1,0 +1,163 @@
+:.math
+v: .ui.viewport
+time: [0..24]/24
+q: time*time*(3-2*time)
+mint: [0.23,0.93,0.76,1]
+gold: [1,0.68,0.27,1]
+ice: [0.86,0.97,1,1]
+limits: [-3.4,3.4]
+height: [-3.4,3.4]
+unit: [0,1]
+
+# Cluster samples at both tips. The profile has zero slope at the waist.
+k: [0..169]
+sign: abs(k-85)-abs(k-84)
+u: (1-cos(pi*(84.5-abs(k-84.5))/84))/2
+h: 2*u-1
+round: sqrt(1-h*h)
+pinch: (1+2*q-abs(1-2*q))/2
+travel: 2*q-pinch
+neck: (1-pinch)^2
+tip: u_U^2/sqrt(u_U^2+1.65*neck_t+0.000000000001)
+a: (1+u_U)*neck_t+4*tip_Ut*(1-neck_t)
+radius: 1.42-0.42*pinch+0.65*pinch*(1-pinch)
+span: u_U*(1.42+0.58*pinch_t)+0.8*travel_t-0.012*neck_t*(1-u_U)
+half: sign_U*sqrt((1-u_U)*a_Ut)*radius_t
+centre: 0.71+1.09*q
+v.add(x:-(span_Ut-centre_t)*unit_v-centre_t,y:half_Ut*unit_v,
+    z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.add(x:(span_Ut-centre_t)*unit_v+centre_t,y:half_Ut*unit_v,
+    z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.push(view_name:"Drop",title:"Surface tension",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# Two discs become diamonds. The stroke samples the same profiles.
+diamond: 1-abs(h)
+hex: 1.5-abs(h)-abs(abs(h)-0.5)
+rise: round_U*(1-q_t)+diamond_U*q_t
+v.add(x:h_U*unit_v-1.8,y:sign_U*rise_Ut*unit_v,
+    z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.add(x:h_U*unit_v+1.8,y:sign_U*rise_Ut*unit_v,
+    z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.push(view_name:"Twins",title:"Two drops",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# One loop drives both the face and its outer edge.
+flat: sign_U*(diamond_U*(1-q_t)+hex_U*q_t)
+v.add(x:h_U*unit_v-1.8,y:flat_Ut*unit_v,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.add(x:h_U*unit_v+1.8,y:flat_Ut*unit_v,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false,alpha:(1-q)_t)
+v.add(x:(h-1.8)_U,y:flat_Ut,t:time,color:ice,w:3,alpha:q_t)
+v.add(x:(h+1.8)_U,y:flat_Ut,t:time,color:mint,w:3,alpha:q_t)
+v.push(view_name:"Diamonds",title:"Four corners",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+arc: sign_U*(hex_U*(1-q_t)+round_U*q_t)
+v.add(x:h_U*unit_v-1.8,y:arc_Ut*unit_v,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.add(x:h_U*unit_v+1.8,y:arc_Ut*unit_v,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false,alpha:q_t)
+v.add(x:(h-1.8)_U,y:arc_Ut,t:time,color:ice,w:3,alpha:(1-q)_t)
+v.add(x:(h+1.8)_U,y:arc_Ut,t:time,color:mint,w:3,alpha:(1-q)_t)
+v.push(view_name:"Hexagons",title:"Edge and face",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# Move the two drops to the start of the two lines.
+size: 1-0.875*q
+cx: 1.8*cos(pi*q/2)
+cy: 0.92*sin(pi*q/2)
+dx: h_U*size_t*unit_v-2.6*q_t
+dy: sign_U*round_U*size_t*unit_v
+v.add(x:dx_Utv-cx_t,y:dy_Utv+cy_t,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.add(x:dx_Utv+cx_t,y:dy_Utv-cy_t,z:0,t:time,color:mint,
+    interpolation:"linear",receives_lighting:false)
+v.push(view_name:"Orbit",title:"Two paths",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# A writing front travels down two rows. Each drop feeds one row.
+places: [[0.0,0.0],[0.92,-0.92]]
+words: ["MOVING","MATTER"]
+s: [0..24]/24
+delay: [0,0.41]
+phase: (time_t-delay_i-0.44*s_j)/0.15
+gate: (1+abs(phase_tij)-abs(phase_tij-1))/2
+ink: 0.5-0.5*cos(pi*gate_tij)
+v.add(p:places_pi,text:words_i,text_along:s_j,alpha:ink_tij,t:time)
+front: (time_t-delay_i-0.075)/0.44
+zeta: (1+abs(front_ti)-abs(front_ti-1))/2
+v.add(x:(5.2*zeta_ti-2.6),y:(0*zeta_ti+0.92-1.84*delay_i/0.41),
+    t:time,color:mint,s:6,alpha:(1-zeta_ti))
+v.push(view_name:"Seeds",title:"Writing front",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# Ink becomes a spiral of point impostors. The same particles return.
+mist: [0..16]/16
+n: [0..1535]
+row: cos(pi*n)
+along: (1+sin(2.399963*n))/2
+start: 0.205*(1-row)+0.44*along
+jitter: sin(17*n)
+r: sqrt((n+0.5)/1536)
+angle: 2.399963*n+1.6*sin(n/43)
+px: 5.2*along-2.6
+py: 0.92*row+0.26*jitter
+sx: 2.82*r*cos(angle)
+sy: 1.52*r*sin(angle)*(0.72+0.28*cos(3*angle))+0.52*sin(1.7*sx)
+away: (mist_t-0.69*start_i)/0.41
+clamped: (1+abs(away_ti)-abs(away_ti-1))/2
+out: 0.5-0.5*cos(pi*clamped_ti)
+curl: 4*out_ti*(1-out_ti)
+xx: out_ti*(sx_i-px_i)+px_i+0.43*curl_ti*sin(angle_i)
+yy: out_ti*(sy_i-py_i)+py_i+0.66*curl_ti*cos(angle_i)
+density: 0.071*out_ti+0.22*curl_ti
+release: (time_t-0.69*delay_i-0.3036*s_j)/0.15
+leaving: (1+abs(release_tij)-abs(release_tij-1))/2
+fade: 0.5+0.5*cos(pi*leaving_tij)
+arrive: release_tij-1.74
+writing: (1+abs(arrive_tij)-abs(arrive_tij-1))/2
+reveal: 0.5-0.5*cos(pi*writing_tij)
+v.add(p:places_pi,text:words_i,text_along:s_j,alpha:fade_tij,t:time)
+v.add(x:xx_ti,y:yy_ti,t:mist,color:mint,s:5,alpha:density_ti)
+v.push(view_name:"Matter",title:"Into smoke",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# Arrival is staggered along both baselines, with a bright moving crest.
+next: ["FOLLOW","THE FLOW"]
+toward: (mist_t-0.69*start_i)/0.41
+g: (1+abs(toward_ti)-abs(toward_ti-1))/2
+back: 0.5+0.5*cos(pi*g_ti)
+spin: 4*back_ti*(1-back_ti)
+bx: back_ti*(sx_i-px_i)+px_i-0.48*spin_ti*sin(angle_i)
+by: back_ti*(sy_i-py_i)+py_i-0.64*spin_ti*cos(angle_i)
+light: 0.071*back_ti+0.22*spin_ti
+v.add(p:places_pi,text:next_i,text_along:s_j,alpha:reveal_tij,t:time)
+v.add(x:bx_ti,y:by_ti,t:mist,color:mint,s:5,alpha:light_ti)
+v.push(view_name:"Vapour",title:"Gather",show_axes:false,
+    x_lim:limits,y_lim:height)
+
+# A second pass moves right to left through a golden cloud.
+mirror: (time_t-0.69*delay_i-0.3036*(1-s_j))/0.15
+fall: (1+abs(mirror_tij)-abs(mirror_tij-1))/2
+exit: 0.5+0.5*cos(pi*fall_tij)
+riseBack: mirror_tij-1.74
+enter: (1+abs(riseBack_tij)-abs(riseBack_tij-1))/2
+shine: 0.5-0.5*cos(pi*enter_tij)
+v.add(p:places_pi,text:next_i,text_along:s_j,alpha:exit_tij,t:time)
+v.add(x:-xx_ti,y:yy_ti,t:mist,color:gold,s:5,alpha:density_ti)
+v.push(view_name:"Flow",title:"Release",show_axes:false,
+    x_lim:limits,y_lim:height)
+last: ["WAVE","AFTER WAVE"]
+v.add(p:places_pi,text:last_i,text_along:s_j,alpha:shine_tij,t:time)
+v.add(x:-bx_ti,y:by_ti,t:mist,color:gold,s:5,alpha:light_ti)
+v.push(view_name:"Cloud",title:"Reform",show_axes:false,
+    x_lim:limits,y_lim:height)
+v.add(p:places_pi,text:last_i)
+v.push(view_name:"Wave",title:"Afterglow",show_axes:false,
+    x_lim:limits,y_lim:height)
+v.show(transition:"morph",duration:3.6)

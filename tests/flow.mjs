@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {gunzipSync,gzipSync} from 'node:zlib';
+const dir=new URL('../public/0.8.0/studio/latex/',import.meta.url);
+const file=new URL('flow.bin',dir);
+const source=await readFile(new URL('flow.vkf',dir),'utf8');
+const {chromium}=await import(process.env.VKF_PLAYWRIGHT_MODULE??'playwright');
+const base=process.env.VKF_SITE_URL??'http://127.0.0.1:8857';
+const browser=await chromium.launch({args:['--enable-unsafe-webgpu','--use-angle=vulkan',
+  '--enable-features=Vulkan','--enable-unsafe-swiftshader']});
+try{
+  const page=await browser.newPage({viewport:{width:807,height:850}});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/0.8.0/studio/latex/embeddings.html#flow');
+  const presented=t=>page.waitForFunction(t=>document.querySelector('#plot').dataset.time===String(t),t,{timeout:60000});
+  await presented(0);
+  if(process.argv.includes('--build')){
+    if(!await page.evaluate(()=>crossOriginIsolated)){
+      await Promise.all([page.waitForNavigation(),page.evaluate(()=>import('../compile.mjs').then(m=>m.compile(':: 1'))).catch(()=>{})]);
+      await presented(0);
+    }
+    const compiled=await page.evaluate(async source=>{
+      const {compile}=await import('../compile.mjs');
+      const [p]=await compile(source,new URL('./embedding-compiler/',location.href));
+      return {metadata:p.metadata,arena:btoa(Array.from(p.arena,c=>String.fromCharCode(c)).join('')),source};
+    },source);
+    await writeFile(file,gzipSync(JSON.stringify(compiled),{level:9}));
+    await page.reload();await presented(0);
+  }
+  assert.equal(JSON.parse(gunzipSync(await readFile(file))).source,source);
+  assert.equal(await page.inputValue('#source'),source);
+  assert.equal(await page.locator('#jump option').count(),10);
+  const check=await page.evaluate(async()=>{
+    const {sampleLayer,preset}=await import('./flow.mjs?v=1');
+    const {packet:{arena,metadata:{scene:{views}}}}=await preset();
+    const points=(i,k,t)=>{
+      const mesh=views[i].meshes[k];
+      sampleLayer(mesh,arena,t);
+      return new Float32Array(arena.buffer,arena.byteOffset+mesh.vertices.byte_offset,
+        mesh.vertices.length).slice();
+    };
+    let error=0;
+    for(const i of [2,3])for(const k of [0,1])for(const t of [0,.17,.5,.89,1]){
+      const face=points(i,k,t),edge=points(i,k+2,t);
+      for(let j=0;j<edge.length;j+=10)for(const d of [0,1])
+        error=Math.max(error,Math.abs(face[2*j+10+d]-edge[j+d]));
+    }
+    const waist=points(0,0,.33);
+    const slope=Math.abs((waist[31]-waist[11])/(waist[30]-waist[10]));
+    const shared=[6,8].every(i=>{
+      const a=points(i,1,1),b=points(i+1,1,0);
+      return a.every((v,j)=>Math.abs(v-b[j])<1e-5);
+    });
+    return {error,slope,shared};
+  });
+  assert.equal(check.error,0);assert.ok(check.slope<.05);assert.ok(check.shared);
+  const scrub=async t=>{
+    await page.locator('#time').evaluate((el,t)=>{
+      el.value=t*1000;el.dispatchEvent(new Event('input'));
+    },t);
+    await presented(t);
+  };
+  const canvas=page.locator('#plot .vf-geom-canvas').first();
+  for(let i=0;i<10;i++){
+    const start=await canvas.screenshot();
+    await scrub(i+.5);
+    assert.ok(!start.equals(await canvas.screenshot()),'Frozen jump '+(i+1));
+    await scrub(i+1);
+  }
+  await page.setViewportSize({width:370,height:780});
+  await scrub(7.5);await scrub(7);await scrub(6.5);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.click('#reverse');
+  await page.waitForFunction(()=>Number(document.querySelector('#plot').dataset.time)<6.4);
+  await page.click('#play');
+  assert.deepEqual(errors,[]);
+  console.log('PASS 10 VKF jumps, shared edges, smooth seam, smoke continuity and reverse');
+}finally{await browser.close()}

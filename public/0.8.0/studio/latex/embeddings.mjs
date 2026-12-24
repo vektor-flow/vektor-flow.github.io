@@ -1,4 +1,6 @@
-let stack,loading;
+let stack,loading,flow=false;
+const drafts=new Map();
+let flowSource;
 import {mix,bounds,fit,match,divide,field,interpolate} from './embedding.mjs';
 const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
@@ -83,13 +85,22 @@ function drawMesh(t,box){
     new Set(points.map(p=>p.map(v=>v.toFixed(5)).join())).size+' corners';
   $('info').textContent=state+'   ·   '+(points.length+rings.length)+' vertices   ·   '+points.length+' faces';
 }
-async function run(){
+async function run(usePreset=false){
   pause();
-  $('run').disabled=true;
-  $('info').textContent='Compiling VKF…';
+  loading=true;
+  for(const id of ['run','reset','flow','scenes','play'])$(id).disabled=true;
+  $('info').textContent=usePreset?'Loading VKF views…':'Compiling VKF…';
   try{
-    const {open}=await import('./scenes.mjs?v=branch1');
-    const next=await open($('source').value,$('plot'),stack);
+    const api=await import(flow?'./flow.mjs?v=1':'./scenes.mjs?v=branch1');
+    const preset=flow&&usePreset?await api.preset():null;
+    if(preset){
+      flowSource=$('source').value=preset.source;
+      // The first browser compile can reload for cross-origin isolation.
+      const {restoreBrowserDrafts}=await import('../runtime-v2/vkf-browser-isolation.mjs');
+      restoreBrowserDrafts();
+    }
+    const next=await api.open($('source').value,$('plot'),stack,
+      $('source').value===flowSource?preset?.packet:undefined);
     stack=next;loading=false;
     $('jump').replaceChildren(...stack.views.slice(1).map((v,i)=>
       new Option((i+1)+' · '+stack.views[i].view_name+' → '+v.view_name,i)));
@@ -98,7 +109,10 @@ async function run(){
       seek(0);
     }
   }catch(error){$('info').textContent=error.message}
-  finally{$('run').disabled=false;loading=false}
+  finally{
+    for(const id of ['run','reset','flow','scenes','play'])$(id).disabled=false;
+    loading=false;
+  }
 }
 function seek(index){
   pause();direction=1;$('time').value=index*1000;draw();
@@ -112,7 +126,9 @@ function drawScene(time){
   stack.draw(i,t).catch(error=>{pause();$('info').textContent=error.message});
   const count=v=>v.meshes.filter(m=>m.topology==='point-list').reduce((n,m)=>n+m.indices.length,0);
   const a=count(stack.views[i]),b=count(stack.views[i+1]);
-  $('info').textContent='Jump '+(i+1)+' / '+jumps+'   ·   '+a+' → '+b+' markers';
+  const detail=stack.flow?stack.views[i].title+' → '+stack.views[i+1].title:
+    a+' → '+b+' markers';
+  $('info').textContent='Jump '+(i+1)+' / '+jumps+'   ·   '+detail;
 }
 function draw(){
   const t=$('time').value/1000;
@@ -154,7 +170,15 @@ function tick(now){
 }
 function select(key){
   pause();direction=1;
-  const sequence=key==='scenes';
+  const sequence=key==='scenes'||key==='flow';
+  if(sequence&&flow!==(key==='flow')){
+    drafts.set(flow,$('source').value);
+    flow=key==='flow';
+    stack?.dispose();stack=null;
+    $('source').value=drafts.get(flow)??'';
+    delete $('plot').dataset.time;
+  }
+  if(sequence)key='scenes';
   if(sequence||mode==='scenes'){
     $('time').max=sequence&&stack?1000*(stack.views.length-1):1000;
     $('time').value=sequence?0:500;
@@ -162,13 +186,16 @@ function select(key){
   mode=key;
   $('sequence').hidden=!sequence;$('boxHelp').hidden=sequence;
   for(const id in modes)$(id).setAttribute('aria-pressed',id===mode);
-  $('method').textContent=modes[key];
+  $('flow').setAttribute('aria-pressed',sequence&&flow);
+  if(sequence&&flow)$('scenes').setAttribute('aria-pressed',false);
+  $('method').textContent=sequence&&flow?
+    'VKF supplies the animated vertices, face grids, edge loops and two text fields. Scrub the first jump to inspect the neck, then jumps 7 and 8 to follow the same particles into the next writing front.':modes[key];
   $('division').hidden=mode!=='cells';$('pair').hidden=sequence||mode==='cells';
   $('meshLabel').hidden=sequence||mode==='glyphs';
   $('box').parentElement.hidden=sequence;
   $('plot').hidden=$('editor').hidden=!sequence;
   canvas.hidden=sequence;
-  if(sequence&&!stack&&!loading){loading=true;run()}
+  if(sequence&&!stack&&!loading){loading=true;run(flow&&(!drafts.has(true)||$('source').value===flowSource))}
   $('rawLabel').hidden=$('isoLabel').hidden=mode!=='glyphs';
   const names=mode==='glyphs'?Array.from('0123456789'):Object.keys(polygons);
   for(const id of ['from','to'])$(id).replaceChildren(...names.map(x=>new Option(x,x)));
@@ -206,11 +233,12 @@ async function load(){
     last=performance.now();frame=requestAnimationFrame(tick);$('play').textContent='Pause';
   };
   $('reverse').onclick=()=>{direction*=-1;if(!frame)$('play').click()};
-  $('run').onclick=run;
-  $('reset').onclick=()=>{$('source').value=$('source').defaultValue;run()};
+  $('flow').onclick=()=>{history.replaceState(null,'','#flow');select('flow')};
+  $('run').onclick=()=>run();
+  $('reset').onclick=()=>{if(!flow)$('source').value=$('source').defaultValue;run(flow)};
   $('jump').onchange=()=>seek($('jump').selectedIndex);
   $('prev').onclick=()=>seek(Math.ceil($('time').value/1000)-1);
   $('next').onclick=()=>seek(Math.floor($('time').value/1000)+1);
-  select(location.hash==='#scenes'?'scenes':'cells');new ResizeObserver(draw).observe(canvas);
+  select(location.hash==='#flow'?'flow':location.hash==='#scenes'?'scenes':'cells');new ResizeObserver(draw).observe(canvas);
 }
 load().catch(error=>{$('info').textContent=error.message});

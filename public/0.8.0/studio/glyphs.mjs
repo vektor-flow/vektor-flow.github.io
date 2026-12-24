@@ -294,3 +294,33 @@ export async function inspectLabel(text){
   });
   return result;
 }
+
+// Sample the compiled VKF text_along field at each native glyph's centre.
+export async function fieldInk(label){
+  const source=await layout(label.text),box=source.box;
+  const {along_j:along,alpha_tj:alpha}=label.text_field??{};
+  if(!alpha)return {width:box.width,sample:()=>label.text};
+  const runs=box.items.map(item=>{
+    const {center}=envelope(item);
+    const x=center[0]/box.width;
+    let j=0;
+    while(j+1<along.length&&along[j+1]<x)j++;
+    const k=Math.min(j+1,along.length-1);
+    const u=j===k?0:Math.min(1,Math.max(0,(x-along[j])/(along[k]-along[j])));
+    return (lo,hi,t)=>{
+      const value=row=>row[j]+u*(row[k]-row[j]);
+      const ink=value(alpha[lo])*(1-t)+value(alpha[hi])*t;
+      if(ink<1e-6)return null;
+      if(ink>1-1e-6)return item;
+      const scale=Math.sqrt(ink);
+      return {...item,x:center[0]+scale*(item.x-center[0]),
+        y:center[1]+scale*(item.y-center[1]),
+        sx:(item.sx??1)*scale,sy:(item.sy??1)*scale};
+    };
+  });
+  return {width:box.width,sample(t){
+    const q=t*(alpha.length-1),lo=Math.floor(q),hi=Math.ceil(q);
+    const items=runs.map(fn=>fn(lo,hi,q-lo)).filter(Boolean);
+    return items.length?publish(source,box,box,items,t):'';
+  }};
+}

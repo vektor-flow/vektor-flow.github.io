@@ -29,10 +29,10 @@ try{
     await page.reload();await presented(0);
   }
   assert.equal(JSON.parse(gunzipSync(await readFile(file))).source,source);
-  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=4')).preset()).source),source);
+  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=5')).preset()).source),source);
   assert.equal(await page.locator('#jump option').count(),22);
   const check=await page.evaluate(async()=>{
-    const {sampleLayer,preset}=await import('./flow.mjs?v=4');
+    const {sampleLayer,preset}=await import('./flow.mjs?v=5');
     const {packet:{arena,metadata:{scene:{views}}}}=await preset();
     const drop=views.findIndex(v=>v.title==='Surface tension');
     if(drop!==11||views.slice(0,drop).some(v=>!v.axis_visible||!v.meshes[0].axis_ticks.grid))

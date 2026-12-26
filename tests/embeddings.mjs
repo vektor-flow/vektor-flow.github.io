@@ -48,16 +48,26 @@ try{
   assert.equal(await page.locator('#jump option').count(),22);
   assert.equal(await page.locator('body>canvas,#editor,#cells,#glyphs,#scenes').count(),0);
   assert.ok(!await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>/\/(ink.json|polygons.vkf|compile.mjs)$/.test(e.name))));
-  const between=()=>page.waitForFunction(()=>{
-    const t=Number(document.querySelector('#plot').dataset.time);
-    return t>0&&t<1;
+  // Observe presented frames rather than the slider, which can run ahead
+  // while titles, grids and cameras are being prepared.
+  await page.evaluate(()=>{
+    const plot=document.querySelector('#plot');
+    window.samples=[0];
+    new MutationObserver(()=>samples.push(Math.round(1000*Number(plot.dataset.time))))
+      .observe(plot,{attributes:true,attributeFilter:['data-time']});
   });
   await page.click('#next');
-  await between();
   await presented(1);
+  await page.selectOption('#jump','3');
+  await presented(3);
   await page.selectOption('#jump','0');
-  await between();
   await presented(0);
+  const frames=await page.evaluate(()=>window.samples);
+  assert.deepEqual(frames.filter(t=>t%1000===0),[0,1000,2000,3000,2000,1000,0]);
+  for(let i=1;i<frames.length;i++){
+    const step=Math.abs(frames[i]-frames[i-1]);
+    assert.ok(step<=(frames[i-1]%1000===0?5:15),'Skipped frames at '+frames[i-1]);
+  }
   await page.locator('#time').evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event('input'))});
   await presented(21);
   assert.ok(await page.isDisabled('#next'));

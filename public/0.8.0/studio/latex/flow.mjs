@@ -160,61 +160,60 @@ export async function open(plot){
   const plans=[];
   const resize=new ResizeObserver(()=>{plans.length=0});
   resize.observe(plot);
-  let busy=false,pending,closed=false;
-  async function draw(i,t){
+  let rendering,pending,closed=false;
+  function draw(i,t){
     pending={i,t};
-    if(busy)return;
-    busy=true;
-    try{
-      while(pending&&!closed){
-        let {i,t}=pending;pending=null;
-        if(t===1){i++;t=0}
-        const u=t<.5?2*t*t:1-2*(1-t)**2;
-        let title=views[i].view_title;
-        if(t){
-          const morph=await (headings[i]??=planHeading(title,views[i+1].view_title));
-          if(closed||pending)continue;
-          title=morph(u);
-        }
-        const scene=sample(i,u,title);
-        if(t&&staticGeometry[i]){
-          const a=views[i],b=views[i+1];
-          const plan=await (plans[i]??=viewPlan(packet,a,b,plot).then(view=>({
-            view,layers:transition(packet,arena,a,b)
-          })));
-          if(closed||pending)continue;
-          const {camera,steps,depth,labels}=plan.view.sample(u);
-          if(camera)scene.camera=camera;
-          scene.motionView={steps,depth,labels};
-          scene.meshes=plan.layers(u);
-          if(camera){
-            // Carry the actual visible planar limits into the volume grid.
-            const left=plan.view.left.axes.get(a.meshes[0]);
-            const right=plan.view.right.axes.get(b.meshes[0]);
-            const ticks={...scene.meshes[0].axis_ticks};
-            for(const k of ['x_min','x_max','y_min','y_max','z_min','z_max']){
-              const x=k[0]==='z'&&!a.camera?0:left[k];
-              const y=k[0]==='z'&&!b.camera?0:right[k];
-              ticks[k]=x+u*(y-x);
-            }
-            for(const layer of scene.meshes)layer.axis_ticks=ticks;
-          }
-        }
-        // Endpoints always use the immutable compiled geometry, even after
-        // scrubbing backwards through a layer that shares its buffer.
-        const buffer=!t&&staticGeometry[i]?packet.arena:arena;
-        try{await player.render(scene,buffer)}
-        catch(error){
-          if(closed||error.message!=='Frame presentation was superseded')throw error;
-          if(pending)continue;
-          await player.render(scene,buffer);
-        }
-        smoke.paint(field);
-        if(t)plot.querySelector('.vf-plot-title')?.setAttribute('aria-label',
-          views[i].view_title+' → '+views[i+1].view_title);
-        plot.dataset.time=String(i+t);
+    return rendering??=present().finally(()=>{rendering=null});
+  }
+  async function present(){
+    while(pending&&!closed){
+      let {i,t}=pending;pending=null;
+      if(t===1){i++;t=0}
+      const u=t<.5?2*t*t:1-2*(1-t)**2;
+      let title=views[i].view_title;
+      if(t){
+        const morph=await (headings[i]??=planHeading(title,views[i+1].view_title));
+        if(closed||pending)continue;
+        title=morph(u);
       }
-    }finally{busy=false}
+      const scene=sample(i,u,title);
+      if(staticGeometry[i]&&(t||scene.camera)){
+        const a=views[i],b=views[i+1];
+        const plan=await (plans[i]??=viewPlan(packet,a,b,plot).then(view=>({
+          view,layers:transition(packet,arena,a,b)
+        })));
+        if(closed||pending)continue;
+        const {camera,steps,depth,labels}=plan.view.sample(u);
+        if(camera)scene.camera=camera;
+        scene.motionView={steps,depth,labels};
+        if(t)scene.meshes=plan.layers(u);
+        if(camera){
+          // Carry the actual visible planar limits into the volume grid.
+          const left=plan.view.left.axes.get(a.meshes[0]);
+          const right=plan.view.right.axes.get(b.meshes[0]);
+          const ticks={...scene.meshes[0].axis_ticks};
+          for(const k of ['x_min','x_max','y_min','y_max','z_min','z_max']){
+            const x=k[0]==='z'&&!a.camera?0:left[k];
+            const y=k[0]==='z'&&!b.camera?0:right[k];
+            ticks[k]=x+u*(y-x);
+          }
+          for(const layer of scene.meshes)layer.axis_ticks=ticks;
+        }
+      }
+      // Endpoints always use the immutable compiled geometry, even after
+      // scrubbing backwards through a layer that shares its buffer.
+      const buffer=!t&&staticGeometry[i]?packet.arena:arena;
+      try{await player.render(scene,buffer)}
+      catch(error){
+        if(closed||error.message!=='Frame presentation was superseded')throw error;
+        if(pending)continue;
+        await player.render(scene,buffer);
+      }
+      smoke.paint(field);
+      if(t)plot.querySelector('.vf-plot-title')?.setAttribute('aria-label',
+        views[i].view_title+' → '+views[i+1].view_title);
+      plot.dataset.time=String(i+t);
+    }
   }
   return {views,duration,draw,flow:true,dispose(){closed=true;resize.disconnect();smoke.dispose();player.dispose()}};
 }

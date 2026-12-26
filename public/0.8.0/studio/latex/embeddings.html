@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Views · Vektor Flow</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="flow.bin?v=3" as="fetch" crossorigin>
+<link rel="preload" href="flow.bin?v=4" as="fetch" crossorigin>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:900px;padding:12px;background:#090f16;color:#e5edf5;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}
@@ -13,6 +13,8 @@ body{margin:auto;max-width:900px;padding:12px;background:#090f16;color:#e5edf5;c
 #plot .readme-example-retained-layer{position:relative;flex:1;overflow:hidden}
 #plot .vf-frame{inset:0;width:100%;height:100%;min-width:0;min-height:0}
 #plot .vf-frame__body{padding:0}
+.stage{position:absolute;inset:0;display:flex;isolation:isolate}
+.stage[inert]{opacity:0;pointer-events:none}
 nav,section{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0}
 button,select{cursor:pointer;border:none;background:#1a2939;color:inherit;font:inherit;border-radius:9px;min-height:44px;padding:0 12px}
 button:disabled,select:disabled{opacity:.45;cursor:default}
@@ -21,9 +23,30 @@ select{min-width:0;max-width:65%;text-align:center}
 #play{background:#73ebd2;color:#09241e;font-weight:650;width:76px}
 input{min-width:0;flex:1;accent-color:#73ebd2;height:38px;margin:0}
 #info{text-align:center;color:#a6bacf;font-size:14px;min-height:22px;overflow-wrap:anywhere}
+#slide{display:grid;grid-template-columns: minmax(265px,34%) minmax(0,1fr);align-items:center;gap:12px}
+#plot{height:min(64vw,calc(100svh - 174px),570px);min-height:320px}
+#lesson{position:relative;min-height:320px;overflow:hidden}
+article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+article[hidden]{display:none}
+small{color:#7ed4ff;font-size:11px;letter-spacing:.16em;font-weight:650}
+h2{font-size:clamp(21px,2.4vw,27px);line-height:1.15;letter-spacing:-.03em;margin:10px 0}
+p{font-size:15px;line-height:1.45;color:#bfd0de;margin:0 0 16px}
+article div{font:18px/1.6 Georgia,serif;color:#ffb454}
+article div+div{color:#80caff}
+article div+div+div{color:#66efcb}
+.stage .vf-plot-title{filter:brightness(.8) sepia(1) saturate(3) hue-rotate(110deg)}
+.stage.ink .vf-frame__body .vf-native-label-canvas{filter:brightness(.72) sepia(1) saturate(4) hue-rotate(148deg)}
+@media(max-width:700px){
+ #slide{grid-template-columns:1fr;gap:0}
+ #lesson{min-height:192px}
+ #plot{height:clamp(265px,calc(100svh - 360px),calc(100vw + 68px));min-height:0}
+ h2{margin:5px 0}p{font-size:14px;margin-bottom:6px}
+ article div{font-size:17px;line-height:1.4}
+}
 </style>
 <main>
-<div id="plot"></div>
+<div id="slide"><aside id="lesson" aria-label="Worked steps"></aside>
+<div id="plot"></div></div>
 <div id="info" role="status">Loading views…</div>
 <nav aria-label="Views">
 <button disabled id="prev" aria-label="Previous view">‹</button>
@@ -36,5 +59,5 @@ input{min-width:0;flex:1;accent-color:#73ebd2;height:38px;margin:0}
 <button disabled id="reverse">Reverse</button>
 </section>
 </main>
-<script type="module" src="embeddings.mjs?v=views3"></script>
+<script type="module" src="embeddings.mjs?v=views4"></script>
 </html>

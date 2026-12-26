@@ -45,7 +45,7 @@ try{
   await page.goto(base+'/0.8.0/studio/latex/embeddings.html');
   const presented=time=>page.waitForFunction(t=>document.querySelector('#plot').dataset.time===String(t),time,{timeout:60000});
   await presented(0);
-  assert.equal(await page.locator('#jump option').count(),22);
+  assert.equal(await page.locator('#jump option').count(),25);
   assert.equal(await page.locator('body>canvas,#editor,#cells,#glyphs,#scenes').count(),0);
   assert.ok(!await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>/\/(ink.json|polygons.vkf|compile.mjs)$/.test(e.name))));
   // Observe presented frames rather than the slider, which can run ahead
@@ -56,6 +56,10 @@ try{
     new MutationObserver(()=>samples.push(Math.round(1000*Number(plot.dataset.time))))
       .observe(plot,{attributes:true,attributeFilter:['data-time']});
   });
+  assert.equal(await page.locator('#lesson article').count(),25);
+  const wave=await page.locator('#plot').screenshot();
+  await page.waitForTimeout(300);
+  assert.ok(!wave.equals(await page.locator('#plot').screenshot()),'Frozen signal');
   await page.click('#next');
   await presented(1);
   await page.selectOption('#jump','3');
@@ -69,10 +73,10 @@ try{
     assert.ok(step<=(frames[i-1]%1000===0?5:15),'Skipped frames at '+frames[i-1]);
   }
   await page.locator('#time').evaluate(el=>{el.value=el.max;el.dispatchEvent(new Event('input'))});
-  await presented(21);
+  await presented(24);
   assert.ok(await page.isDisabled('#next'));
   await page.click('#prev');
-  await presented(20);
+  await presented(23);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
   console.log('PASS single view player, animated navigation and mobile layout');

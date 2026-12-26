@@ -29,15 +29,20 @@ try{
     await page.reload();await presented(0);
   }
   assert.equal(JSON.parse(gunzipSync(await readFile(file))).source,source);
-  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=5')).preset()).source),source);
-  assert.equal(await page.locator('#jump option').count(),22);
+  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=6')).preset()).source),source);
+  assert.equal(await page.locator('#jump option').count(),25);
   const check=await page.evaluate(async()=>{
-    const {sampleLayer,preset}=await import('./flow.mjs?v=5');
+    const {sampleLayer,preset}=await import('./flow.mjs?v=6');
     const {packet:{arena,metadata:{scene:{views}}}}=await preset();
+    for(const v of views.slice(0,3)){
+      const waves=v.meshes.filter(m=>m._layer_time);
+      if(waves.length<2||waves.some(m=>m._layer_time.coordinates.length<32))
+        throw Error('Missing moving traces');
+    }
     const drop=views.findIndex(v=>v.title==='Surface tension');
-    if(drop!==11||views.slice(0,drop).some(v=>!v.axis_visible||!v.meshes[0].axis_ticks.grid))
+    if(drop!==14||views.slice(1,drop).some(v=>!v.axis_visible||!v.meshes[0].axis_ticks.grid))
       throw Error('Missing native grid');
-    for(const i of [2,3,4,6,7,8,9]){
+    for(const i of [5,6,7,9,10,11,12]){
       const {camera,meshes:[m]}=views[i];
       const v=new Float32Array(arena.buffer,arena.byteOffset+m.vertices.byte_offset,m.vertices.length);
       if(!camera||!m.quad_indices||!v.some((x,j)=>j%10===2&&Math.abs(x)>.5))
@@ -88,34 +93,34 @@ try{
     },t);
     await presented(t);
   };
-  const canvas=page.locator('#plot .vf-frame__body').first();
-  await scrub(2);
+  const canvas=page.locator('#plot .stage:not([inert]) .vf-frame__body').first();
+  await scrub(5);
   const surface=await canvas.screenshot();
-  await scrub(1.5);
-  await scrub(2);
+  await scrub(4.5);
+  await scrub(5);
   assert.ok(surface.equals(await canvas.screenshot()),'Surface changed on replay');
   await scrub(0);
-  for(let i=0;i<21;i++){
+  for(let i=0;i<24;i++){
     const start=await canvas.screenshot();
     await scrub(i+.5);
     assert.ok(!start.equals(await canvas.screenshot()),'Frozen jump '+(i+1));
     await scrub(i+1);
   }
-  await scrub(18);
-  const smoke=page.locator('#plot canvas[data-material=gas]');
+  await scrub(21);
+  const smoke=page.locator('#plot .stage:not([inert]) canvas[data-material=gas]');
   assert.ok(await smoke.isVisible());
   const cloud=await smoke.screenshot();
   await smoke.evaluate(c=>c.style.opacity="0");
   assert.ok(!cloud.equals(await smoke.screenshot()),"Smoke obscured by plot");
   await smoke.evaluate(c=>c.style.removeProperty("opacity"));
-  await scrub(18.5);assert.ok(!cloud.equals(await smoke.screenshot()));
-  await scrub(18);assert.ok(cloud.equals(await smoke.screenshot()));
+  await scrub(21.5);assert.ok(!cloud.equals(await smoke.screenshot()));
+  await scrub(21);assert.ok(cloud.equals(await smoke.screenshot()));
   await page.setViewportSize({width:370,height:780});
-  await scrub(18.5);await scrub(18);await scrub(17.5);
+  await scrub(21.5);await scrub(21);await scrub(20.5);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.click('#reverse');
-  await page.waitForFunction(()=>Number(document.querySelector('#plot').dataset.time)<17.4);
+  await page.waitForFunction(()=>Number(document.querySelector('#plot').dataset.time)<20.4);
   await page.click('#play');
   assert.deepEqual(errors,[]);
-  console.log('PASS 21 VKF jumps, native grids, 3D surfaces, shared edges, smooth seam, smoke continuity and reverse');
+  console.log('PASS 24 VKF jumps, native grids, 3D surfaces, shared edges, smooth seam, smoke continuity and reverse');
 }finally{await browser.close()}

@@ -14,6 +14,37 @@ line: 3*([0..160]/80-1)
 low: 1.5*sin(2*line)
 high: 0.65*cos(4*line)
 signal: low+high
+# A shared clock lets both signals keep moving as their axes converge.
+cycle: [0..32]/32
+signalPhase: 2*pi*cycle
+abscissa: 0*signalPhase_t+line_u
+tone: 1.5*sin(2*abscissa_tu-signalPhase_t)
+overtone: 0.65*cos(4*abscissa_tu-2*signalPhase_t)
+combined: tone_tu+overtone_tu
+blue: [0.35,0.75,1,1]
+guide: [0.39,0.51,0.63,1]
+spanX: [-3,3]
+originX: [0,0]
+originY: [0,0]
+spanY: [-1.4,1.4]
+v.add(x:spanX_u,y:originY_u+1.6,color:guide,w:1)
+v.add(x:originX_u,y:spanY_u+1.6,color:guide,w:1)
+v.add(x:spanX_u,y:originY_u-1.6,color:guide,w:1)
+v.add(x:originX_u,y:spanY_u-1.6,color:guide,w:1)
+v.add(x:abscissa_tu,y:0.8*tone_tu+1.6,t:cycle,color:gold,w:3)
+v.add(x:abscissa_tu,y:0.8*overtone_tu-1.6,t:cycle,color:blue,w:3)
+v.push(title:"Two signals",show_axes:false,x_lim:limits,y_lim:height)
+
+v.add(x:abscissa_tu,y:tone_tu,t:cycle,color:gold,w:3)
+v.add(x:abscissa_tu,y:overtone_tu,t:cycle,color:blue,w:3)
+v.push(title:"One axis",show_axes:true,grid_mode:"lines",
+    x_lim:limits,y_lim:height)
+
+v.add(x:abscissa_tu,y:tone_tu,t:cycle,color:gold,w:3)
+v.add(x:abscissa_tu,y:overtone_tu,t:cycle,color:ice,w:2)
+v.add(x:abscissa_tu,y:combined_tu,t:cycle,color:mint,w:4)
+v.push(title:"Superposition",show_axes:true,grid_mode:"lines",
+    x_lim:limits,y_lim:height)
 v.add(x:line_u,y:low_u,color:gold,w:3)
 v.add(x:line_u,y:high_u,color:ice,w:2)
 v.add(x:line_u,y:signal_u,color:mint,w:4)

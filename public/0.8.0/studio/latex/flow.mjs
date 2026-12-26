@@ -1,9 +1,10 @@
 import {initialize,mount,unpack,viewPlan} from '../plot.mjs?v=views2';
+import {lesson} from './lesson.mjs';
 import {plume} from './mist.mjs';
 import {fieldInk,planHeading} from '../glyphs.mjs';
 
 export async function preset(){
-  const response=await fetch(new URL('flow.bin?v=3',import.meta.url));
+  const response=await fetch(new URL('flow.bin?v=4',import.meta.url));
   if(!response.ok)throw Error('Could not load the compiled VKF sequence');
   const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
   const {metadata,arena,source}=await new Response(stream).json();
@@ -113,13 +114,59 @@ function transition(packet,arena,a,b){
   };
 }
 
+// Both VKF clocks sample the same phase, independently of the view blend.
+function signals(views,packet,arena,i,u,phase){
+  const read=(m,bytes=arena)=>new Float32Array(bytes.buffer,
+    bytes.byteOffset+m.vertices.byte_offset,m.vertices.length);
+  const a=views[i],b=views[i+1];
+  const clock=phase-Math.floor(phase);
+  const layers=a.meshes.map(m=>sampleLayer(m,arena,clock));
+  const next=b.meshes.map(m=>sampleLayer(m,arena,clock));
+  if(i===2)return layers;
+  if(i===0){
+    // Slide both origins and the two traces in the same world coordinates.
+    for(const m of layers.slice(0,4)){
+      const v=read(m),src=read(m,packet.arena);
+      const center=(src[1]+src[11])/2;
+      for(const j of [1,11])v[j]=src[j]-center*u;
+      m.color=[...m.color.slice(0,3),1-u];
+      m.transparent=true;
+      m.alpha=1-u;
+      v[9]=v[19]=1-u;
+    }
+  }
+  const waves=layers.slice(-2);
+  for(const [k,m] of waves.entries()){
+    const v=read(m),to=read(next[k]);
+    for(let j=1;j<v.length;j+=10)v[j]+=u*(to[j]-v[j]);
+    m.color=m.color.map((c,j)=>c+u*(next[k].color[j]-c));
+    m.edge_width+=u*(next[k].edge_width-m.edge_width);
+  }
+  if(i===1){
+    // Split the sum from the fundamental by adding the second signal.
+    const sum=next[2],v=read(sum),from=read(waves[0]);
+    for(let j=1;j<v.length;j+=10)v[j]=from[j]+u*(v[j]-from[j]);
+    sum.edge_width*=u;
+    sum.transparent=true;
+    sum.alpha=u;
+    sum.color=[...sum.color.slice(0,3),u];
+    if(u>0)layers.push(sum);
+  }else if(u>0){
+    for(const m of layers){
+      m.axis_visible=true;
+      m.axis_ticks={...next[0].axis_ticks,guideFraction:u};
+    }
+  }
+  return layers;
+}
+
 export async function open(plot){
   const [{packet}]=await Promise.all([preset(),initialize()]);
   const views=unpack(packet),arena=packet.arena.slice(),headings=[];
   const {duration}=packet.metadata.scene;
   if(views.length<2)throw Error('Push two or more VKF views');
   const rows=await Promise.all(views.map(v=>Promise.all(v.texts.map(fieldInk))));
-  const smoke=plume(plot);
+
   let field;
   function sample(i,t,view_title){
     field=null;
@@ -153,21 +200,37 @@ export async function open(plot){
     }).filter(row=>row.text);
     return {...view,meshes,texts,view_title,background:[9/255,15/255,22/255,1]};
   }
-  const player=mount(plot,{...packet,arena},sample(0,0,views[0].view_title));
-  await player.ready;
+  // A renderer can clear its canvases while replacing a pipeline or laying
+  // out new glyphs. Only exchange the two native frames after presentation.
+  const explain=lesson(document.getElementById('lesson'));
+  explain(0,0);
+  const slots=[];
+  async function createSlot(){
+    const host=document.createElement('div');
+    host.className='stage';
+    host.inert=true;
+    plot.append(host);
+    const player=mount(host,{...packet,arena},sample(0,0,views[0].view_title));
+    await player.ready;
+    slots.push({host,player,smoke:plume(host)});
+  }
+  await createSlot();
+  let front=0;
+  slots[front].host.inert=false;
+  await createSlot();
   // Animated VKF layers already carry their own path to the next view.
   const staticGeometry=views.map(v=>!v.texts.length&&!v.meshes.some(m=>m._layer_time));
   const plans=[];
   const resize=new ResizeObserver(()=>{plans.length=0});
   resize.observe(plot);
   let rendering,pending,closed=false;
-  function draw(i,t){
-    pending={i,t};
+  function draw(i,t,phase=0){
+    pending={i,t,phase};
     return rendering??=present().finally(()=>{rendering=null});
   }
   async function present(){
     while(pending&&!closed){
-      let {i,t}=pending;pending=null;
+      let {i,t,phase}=pending;pending=null;
       if(t===1){i++;t=0}
       const u=t<.5?2*t*t:1-2*(1-t)**2;
       let title=views[i].view_title;
@@ -177,6 +240,10 @@ export async function open(plot){
         title=morph(u);
       }
       const scene=sample(i,u,title);
+      if(i<3){
+        scene.meshes=signals(views,packet,arena,i,u,phase);
+        if(i===0&&t)scene.axis_visible=true;
+      }
       if(staticGeometry[i]&&(t||scene.camera)){
         const a=views[i],b=views[i+1];
         const plan=await (plans[i]??=viewPlan(packet,a,b,plot).then(view=>({
@@ -203,6 +270,7 @@ export async function open(plot){
       // Endpoints always use the immutable compiled geometry, even after
       // scrubbing backwards through a layer that shares its buffer.
       const buffer=!t&&staticGeometry[i]?packet.arena:arena;
+      const {host,player,smoke}=slots[1-front];
       try{await player.render(scene,buffer)}
       catch(error){
         if(closed||error.message!=='Frame presentation was superseded')throw error;
@@ -210,10 +278,15 @@ export async function open(plot){
         await player.render(scene,buffer);
       }
       smoke.paint(field);
-      if(t)plot.querySelector('.vf-plot-title')?.setAttribute('aria-label',
+      if(t)host.querySelector('.vf-plot-title')?.setAttribute('aria-label',
         views[i].view_title+' → '+views[i+1].view_title);
-      plot.dataset.time=String(i+t);
+      host.classList.toggle('ink',views[i].texts.length>0);
+      explain(i,u);
+      slots[front].host.inert=true;
+      host.inert=false;
+      front=1-front;
+      if(plot.dataset.time!==String(i+t))plot.dataset.time=String(i+t);
     }
   }
-  return {views,duration,draw,flow:true,dispose(){closed=true;resize.disconnect();smoke.dispose();player.dispose()}};
+  return {views,duration,draw,flow:true,dispose(){closed=true;resize.disconnect();for(const s of slots){s.smoke.dispose();s.player.dispose();s.host.remove()}}};
 }

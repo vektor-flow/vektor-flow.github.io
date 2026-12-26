@@ -54,6 +54,6 @@ function controls(stack){
 }
 
 try{
-  const {open}=await import('./flow.mjs?v=3');
+  const {open}=await import('./flow.mjs?v=4');
   controls(await open($('plot')));
 }catch(error){info.textContent=error.message}

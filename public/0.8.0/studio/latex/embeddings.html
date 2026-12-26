@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Views · Vektor Flow</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="flow.bin?v=2" as="fetch" crossorigin>
+<link rel="preload" href="flow.bin?v=3" as="fetch" crossorigin>
 <style>
 *{box-sizing:border-box}
 body{margin:auto;max-width:900px;padding:12px;background:#090f16;color:#e5edf5;color-scheme:dark;font:15px/1.5 system-ui,sans-serif}
-#plot{height:clamp(280px,calc(100dvh - 174px),680px);position:relative;overflow:hidden}
+#plot{max-height:calc(100vw + 68px);height:clamp(280px,calc(100dvh - 174px),680px);position:relative;overflow:hidden}
 #plot,#plot .readme-example-viewport:not([hidden]){display:flex;flex:1}
 #plot .readme-example-retained-layer{position:relative;flex:1;overflow:hidden}
 #plot .vf-frame{inset:0;width:100%;height:100%;min-width:0;min-height:0}
@@ -36,5 +36,5 @@ input{min-width:0;flex:1;accent-color:#73ebd2;height:38px;margin:0}
 <button disabled id="reverse">Reverse</button>
 </section>
 </main>
-<script type="module" src="embeddings.mjs?v=views1"></script>
+<script type="module" src="embeddings.mjs?v=views2"></script>
 </html>

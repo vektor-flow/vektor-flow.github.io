@@ -1,9 +1,9 @@
-import {initialize,mount,unpack} from '../plot.mjs';
+import {initialize,mount,unpack,viewPlan} from '../plot.mjs?v=views2';
 import {plume} from './mist.mjs';
 import {fieldInk,planHeading} from '../glyphs.mjs';
 
 export async function preset(){
-  const response=await fetch(new URL('flow.bin?v=2',import.meta.url));
+  const response=await fetch(new URL('flow.bin?v=3',import.meta.url));
   if(!response.ok)throw Error('Could not load the compiled VKF sequence');
   const stream=response.body.pipeThrough(new DecompressionStream('gzip'));
   const {metadata,arena,source}=await new Response(stream).json();
@@ -52,6 +52,67 @@ export function sampleLayer(mesh,arena,t){
   return layer;
 }
 
+// The compiler stores four vertices per UV cell. Keep those indices, and
+// sample the planar trace at each column before opening its depth.
+function transition(packet,arena,a,b){
+  const read=(m,bytes=packet.arena)=>new Float32Array(bytes.buffer,
+    bytes.byteOffset+m.vertices.byte_offset,m.vertices.length);
+  const target=b.meshes[0],end=read(target);
+  const layers=a.meshes.map(m=>{
+    const start=read(m),opening=!m.quad_indices&&target.quad_indices;
+    const inflate=!a.camera&&b.camera&&m.quad_indices;
+    const mesh=opening||inflate?target:m,out=read(mesh,arena);
+    let from=start,to=end;
+    if(opening){
+      from=end.slice();
+      for(let j=0;j<end.length;j+=10){
+        const p=(end[j]-start[0])/(start.at(-10)-start[0])*(start.length/10-1);
+        const k=Math.max(0,Math.min(start.length/10-2,Math.floor(p)));
+        from[j+1]=start[k*10+1]+(p-k)*(start[k*10+11]-start[k*10+1]);
+        from[j+2]=0;
+      }
+    }else if(inflate){
+      // The front and back of the shell share a silhouette at zero depth.
+      from=end.slice();
+      for(let j=2;j<from.length;j+=10)from[j]=0;
+    }else if(start.length!==end.length){
+      // A single disc hands off to two touching half discs.
+      const radius=meshes=>Math.max(...meshes.map(layer=>{
+        const v=read(layer);
+        let r=0;
+        for(let j=0;j<v.length;j+=10)r=Math.max(r,Math.hypot(v[j],v[j+1]));
+        return r;
+      }));
+      const scale=radius(b.meshes)/radius(a.meshes);
+      to=start.slice();
+      for(let j=0;j<to.length;j+=10){to[j]*=scale;to[j+1]*=scale}
+    }
+    return t=>{
+      for(let j=0;j<out.length;j++)out[j]=from[j]+t*(to[j]-from[j]);
+      const layer={...mesh};
+      if(mesh.color&&target.color)layer.color=mesh.color.map((v,j)=>v+t*(target.color[j]-v));
+      if(mesh.edge_width)layer.edge_width=mesh.edge_width+t*(target.edge_width-mesh.edge_width);
+      if(a.camera||b.camera){
+        layer.mode3d=true;
+        layer.spatial_axes=['x','y','z'];
+        layer.no_lighting=false;
+        layer.motionUnlit=a.camera?(b.camera?0:t):1-t;
+      }
+      if(!b.axis_visible)layer.axis_ticks={...mesh.axis_ticks,guideFraction:1-t};
+      return layer;
+    };
+  });
+  return t=>{
+    const meshes=layers.map(layer=>layer(t));
+    const trace=a.meshes[0];
+    if(!trace.quad_indices&&target.quad_indices&&t<.25){
+      meshes.push({...trace,mode3d:true,spatial_axes:['x','y','z'],
+        edge_width:trace.edge_width*(1-4*t),plot_topology_overlay:true});
+    }
+    return meshes;
+  };
+}
+
 export async function open(plot){
   const [{packet}]=await Promise.all([preset(),initialize()]);
   const views=unpack(packet),arena=packet.arena.slice(),headings=[];
@@ -94,6 +155,11 @@ export async function open(plot){
   }
   const player=mount(plot,{...packet,arena},sample(0,0,views[0].view_title));
   await player.ready;
+  // Animated VKF layers already carry their own path to the next view.
+  const staticGeometry=views.map(v=>!v.texts.length&&!v.meshes.some(m=>m._layer_time));
+  const plans=[];
+  const resize=new ResizeObserver(()=>{plans.length=0});
+  resize.observe(plot);
   let busy=false,pending,closed=false;
   async function draw(i,t){
     pending={i,t};
@@ -110,7 +176,39 @@ export async function open(plot){
           if(closed||pending)continue;
           title=morph(u);
         }
-        await player.render(sample(i,u,title),arena);
+        const scene=sample(i,u,title);
+        if(t&&staticGeometry[i]){
+          const a=views[i],b=views[i+1];
+          const plan=await (plans[i]??=viewPlan(packet,a,b,plot).then(view=>({
+            view,layers:transition(packet,arena,a,b)
+          })));
+          if(closed||pending)continue;
+          const {camera,steps,depth,labels}=plan.view.sample(u);
+          if(camera)scene.camera=camera;
+          scene.motionView={steps,depth,labels};
+          scene.meshes=plan.layers(u);
+          if(camera){
+            // Carry the actual visible planar limits into the volume grid.
+            const left=plan.view.left.axes.get(a.meshes[0]);
+            const right=plan.view.right.axes.get(b.meshes[0]);
+            const ticks={...scene.meshes[0].axis_ticks};
+            for(const k of ['x_min','x_max','y_min','y_max','z_min','z_max']){
+              const x=k[0]==='z'&&!a.camera?0:left[k];
+              const y=k[0]==='z'&&!b.camera?0:right[k];
+              ticks[k]=x+u*(y-x);
+            }
+            for(const layer of scene.meshes)layer.axis_ticks=ticks;
+          }
+        }
+        // Endpoints always use the immutable compiled geometry, even after
+        // scrubbing backwards through a layer that shares its buffer.
+        const buffer=!t&&staticGeometry[i]?packet.arena:arena;
+        try{await player.render(scene,buffer)}
+        catch(error){
+          if(closed||error.message!=='Frame presentation was superseded')throw error;
+          if(pending)continue;
+          await player.render(scene,buffer);
+        }
         smoke.paint(field);
         if(t)plot.querySelector('.vf-plot-title')?.setAttribute('aria-label',
           views[i].view_title+' → '+views[i+1].view_title);
@@ -118,5 +216,5 @@ export async function open(plot){
       }
     }finally{busy=false}
   }
-  return {views,duration,draw,flow:true,dispose(){closed=true;smoke.dispose();player.dispose()}};
+  return {views,duration,draw,flow:true,dispose(){closed=true;resize.disconnect();smoke.dispose();player.dispose()}};
 }

@@ -9,6 +9,101 @@ limits: [-3.4,3.4]
 height: [-3.4,3.4]
 unit: [0,1]
 
+# Three signals meet at one section of the sheet.
+line: 3*([0..160]/80-1)
+low: 1.5*sin(2*line)
+high: 0.65*cos(4*line)
+signal: low+high
+v.add(x:line_u,y:low_u,color:gold,w:3)
+v.add(x:line_u,y:high_u,color:ice,w:2)
+v.add(x:line_u,y:signal_u,color:mint,w:4)
+v.push(title:"Harmonics",show_axes:true,grid_mode:"lines",
+    x_lim:limits,y_lim:height)
+
+# Expand the same planar graph across depth, keeping its middle fixed.
+sx0: [0..64]/32-1
+sz0: [0..40]/20-1
+ax0: 3*sx0_u+0*sz0_v
+az0: 0*sx0_u+2.4*sz0_v
+profile: 1.5*sin(2*ax0_uv)+0.65*cos(4*ax0_uv)
+wave: profile_uv*cos(1.4*az0_uv)
+saddle: 1.65*(sx0_u^2-sz0_v^2)
+rad: sqrt(ax0_uv^2+az0_uv^2)
+rings: 1.85*cos(4*rad_uv)/(1+0.38*rad_uv^2)
+v.add(x:line_u,y:signal_u,color:mint,w:4)
+v.push(title:"Wave profile",show_axes:true,grid_mode:"lines",
+    x_lim:limits,y_lim:height,z_lim:[-2.6,2.6])
+
+v.add(x:ax0_uv,y:wave_uv,z:az0_uv,color:mint)
+v.push(title:"Standing wave",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:[-2.6,2.6],
+    camera:(pos:[4,5,8],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:4.15))
+
+v.add(x:ax0_uv,y:saddle_uv,z:az0_uv,color:gold)
+v.push(title:"Saddle",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:[-2.6,2.6],
+    camera:(pos:[-5,6,6],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:4.15))
+
+# Map the square to a disc without tearing its perimeter.
+discX: 2.7*sx0_u*sqrt(1-sz0_v^2/2)
+discY: 2.7*sqrt(1-sx0_u^2/2)*sz0_v
+v.add(x:ax0_uv,y:rings_uv,z:az0_uv,color:mint)
+v.push(title:"Ripples",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:[-2.6,2.6],
+    camera:(pos:[0,8,5],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:3.9))
+
+v.add(x:discX_uv,y:-discY_uv,z:0,color:mint,receives_lighting:false)
+v.push(title:"Projection",show_axes:true,grid_mode:"lines",
+    x_lim:limits,y_lim:height)
+
+# The two hemispheres coincide in projection. Open them along z.
+lon: 2*pi*[0..64]/64
+lat: pi*([0..32]/32-0.5)
+gx: cos(lon)
+gy: sin(lon)
+ballX: 2.7*gx_u*cos(lat_v)
+ballY: 2.7*gy_u*cos(lat_v)
+ballZ: 0*gx_u+2.7*sin(lat_v)
+v.add(x:ballX_uv,y:ballY_uv,z:ballZ_uv,color:mint)
+v.push(title:"Sphere",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:limits,
+    camera:(pos:[3,4,8],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:3.9))
+
+# The poles open into the same inner circle. Each longitude stays fixed.
+tube: 1.83+0.78*cos(2*lat)
+ringX: gx_u*tube_v
+ringY: gy_u*tube_v
+ringZ: 0*gx_u+0.78*sin(2*lat_v)
+sky: [0.26,0.64,1,1]
+v.add(x:ringX_uv,y:ringY_uv,z:ringZ_uv,color:sky)
+v.push(title:"Torus",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:limits,
+    camera:(pos:[-3,7,5],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:3.9))
+
+petal: 1.85+0.34*cos(5*lon)
+flute: petal_u+0.54*cos(2*lat_v)
+v.add(x:gx_u*flute_uv,y:gy_u*flute_uv,
+    z:0.65*sin(5*lon_u)+0.54*sin(2*lat_v),color:gold)
+v.push(title:"Five folds",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:limits,
+    camera:(pos:[5,-3,7],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:3.9))
+
+v.add(x:ballX_uv,y:ballY_uv,z:ballZ_uv,color:mint)
+v.push(title:"Closed shell",show_axes:true,grid_mode:"lines",axis_type:"cross",
+    x_lim:limits,y_lim:height,z_lim:limits,
+    camera:(pos:[-3,-4,8],target:[0,0,0],up:[0,1,0],
+        projection:"orthographic",ortho_scale:3.9))
+
+v.add(x:ballX_uv,y:ballY_uv,z:0,color:mint,receives_lighting:false)
+v.push(title:"Silhouette",show_axes:true,grid_mode:"lines",
+    x_lim:limits,y_lim:height)
+
 # Cluster samples at both tips. The profile has zero slope at the waist.
 k: [0..169]
 sign: abs(k-85)-abs(k-84)

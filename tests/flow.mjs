@@ -29,13 +29,22 @@ try{
     await page.reload();await presented(0);
   }
   assert.equal(JSON.parse(gunzipSync(await readFile(file))).source,source);
-  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=3')).preset()).source),source);
-  assert.equal(await page.locator('#jump option').count(),11);
+  assert.equal(await page.evaluate(async()=> (await (await import('./flow.mjs?v=4')).preset()).source),source);
+  assert.equal(await page.locator('#jump option').count(),22);
   const check=await page.evaluate(async()=>{
-    const {sampleLayer,preset}=await import('./flow.mjs?v=3');
+    const {sampleLayer,preset}=await import('./flow.mjs?v=4');
     const {packet:{arena,metadata:{scene:{views}}}}=await preset();
+    const drop=views.findIndex(v=>v.title==='Surface tension');
+    if(drop!==11||views.slice(0,drop).some(v=>!v.axis_visible||!v.meshes[0].axis_ticks.grid))
+      throw Error('Missing native grid');
+    for(const i of [2,3,4,6,7,8,9]){
+      const {camera,meshes:[m]}=views[i];
+      const v=new Float32Array(arena.buffer,arena.byteOffset+m.vertices.byte_offset,m.vertices.length);
+      if(!camera||!m.quad_indices||!v.some((x,j)=>j%10===2&&Math.abs(x)>.5))
+        throw Error('Missing 3D surface '+i);
+    }
     const points=(i,k,t)=>{
-      const mesh=views[i].meshes[k];
+      const mesh=views[drop+i].meshes[k];
       sampleLayer(mesh,arena,t);
       return new Float32Array(arena.buffer,arena.byteOffset+mesh.vertices.byte_offset,
         mesh.vertices.length).slice();
@@ -43,7 +52,7 @@ try{
     let error=0;
     for(const i of [2,3])for(const k of [0,1])for(const t of [0,.17,.5,.89,1]){
       const face=points(i,k,t),edge=points(i,k+2,t);
-      const ref=views[i].meshes[k+2].quad_indices;
+      const ref=views[drop+i].meshes[k+2].quad_indices;
       const quads=new Uint32Array(arena.buffer,arena.byteOffset+ref.byte_offset,ref.length);
       const n=edge.length/10;
       if(!quads.slice(-4).includes(0)||!quads.slice(-4).includes(n-1))
@@ -80,27 +89,33 @@ try{
     await presented(t);
   };
   const canvas=page.locator('#plot .vf-frame__body').first();
-  for(let i=0;i<10;i++){
+  await scrub(2);
+  const surface=await canvas.screenshot();
+  await scrub(1.5);
+  await scrub(2);
+  assert.ok(surface.equals(await canvas.screenshot()),'Surface changed on replay');
+  await scrub(0);
+  for(let i=0;i<21;i++){
     const start=await canvas.screenshot();
     await scrub(i+.5);
     assert.ok(!start.equals(await canvas.screenshot()),'Frozen jump '+(i+1));
     await scrub(i+1);
   }
-  await scrub(7);
+  await scrub(18);
   const smoke=page.locator('#plot canvas[data-material=gas]');
   assert.ok(await smoke.isVisible());
   const cloud=await smoke.screenshot();
   await smoke.evaluate(c=>c.style.opacity="0");
   assert.ok(!cloud.equals(await smoke.screenshot()),"Smoke obscured by plot");
   await smoke.evaluate(c=>c.style.removeProperty("opacity"));
-  await scrub(7.5);assert.ok(!cloud.equals(await smoke.screenshot()));
-  await scrub(7);assert.ok(cloud.equals(await smoke.screenshot()));
+  await scrub(18.5);assert.ok(!cloud.equals(await smoke.screenshot()));
+  await scrub(18);assert.ok(cloud.equals(await smoke.screenshot()));
   await page.setViewportSize({width:370,height:780});
-  await scrub(7.5);await scrub(7);await scrub(6.5);
+  await scrub(18.5);await scrub(18);await scrub(17.5);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.click('#reverse');
-  await page.waitForFunction(()=>Number(document.querySelector('#plot').dataset.time)<6.4);
+  await page.waitForFunction(()=>Number(document.querySelector('#plot').dataset.time)<17.4);
   await page.click('#play');
   assert.deepEqual(errors,[]);
-  console.log('PASS 10 VKF jumps, shared edges, smooth seam, smoke continuity and reverse');
+  console.log('PASS 21 VKF jumps, native grids, 3D surfaces, shared edges, smooth seam, smoke continuity and reverse');
 }finally{await browser.close()}

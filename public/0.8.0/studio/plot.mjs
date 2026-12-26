@@ -106,7 +106,7 @@ function delta(track,position,t,k){
 
 // Lay out both complete Views before sampling. The scratch arena is used
 // only for presentation. Authored world coordinates stay in the packet.
-async function viewPlan(packet,a,b,container){
+export async function viewPlan(packet,a,b,container){
   const canvases=[...container.querySelectorAll('.vf-frame canvas')];
   const canvas=canvases.sort((p,q)=>q.clientWidth*q.clientHeight-p.clientWidth*p.clientHeight)[0];
   const w=canvas?.clientWidth||container.clientWidth,h=canvas?.clientHeight||container.clientHeight;

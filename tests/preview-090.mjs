@@ -26,6 +26,8 @@ const physicsOutputs = {
 };
 const lessonOutputs = {
   ...physicsOutputs,
+  'lib-interpolation.html':'50',
+  'lib-collections.html':'12',
   'lib-stat.html':'12.5',
   'lib-regex.html':'BK',
   'lib-utf8.html':'10\n東京'
@@ -220,7 +222,7 @@ for (const engine of [chromium, webkit]) {
     }
     assert.deepEqual(denied,[]);
     assert.deepEqual(errors,[]);
-    assert.equal(programsRun, 20);
+    assert.equal(programsRun, 22);
     console.log(engine.name(), `${docs.length} pages, ${programsRun} default programs, line packets, edits and rejection passed`);
   } finally { await browser.close(); }
 }

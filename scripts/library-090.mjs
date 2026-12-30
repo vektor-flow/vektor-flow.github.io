@@ -55,6 +55,12 @@ const implementation = ['physics.preparation','physics.convex_preparation','phys
 const unitVariants = ['physics.units.si','units','units.si'];
 
 const lessons = {
+  interpolation: ['Fade a light', 'Find the brightness halfway from 20 to 80. Change 0.5 to 0.25 to see the brightness a quarter of the way through the fade.',
+    `i:.interpolation
+:: i.lerp(20,80,0.5)`],
+  collections: ['Read a score', 'Team B scored 8 and 12. Index 1 selects the second score. Try index 0 to see the first.',
+    `c:.collections
+:: c.map(a:5,b:[8,12]).b.1`],
   stat: ['Average wait time', 'Two customers waited 10 and 15 minutes. Their mean wait was 12.5 minutes. Add a third time and run the example again.',
     `s:.stat
 :: s.mean([10,15])`],

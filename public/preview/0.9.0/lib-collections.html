@@ -6,7 +6,15 @@
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
 <main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Collections</h1><p class="lead">Group named fields in a map or pass values through a queue.</p>
-<p class="module"><code>.collections</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<h2>Read a score</h2><p>Team B scored 8 and 12. Index 1 selects the second score. Try index 0 to see the first.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">c:.collections
+:: c.map(a:5,b:[8,12]).b.1</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p class="module"><code>.collections</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
 <ul class="members"><li><code>list</code></li><li><code>map</code></li><li><code>queue</code></li><li><code>queue.empty</code></li><li><code>queue.get</code></li><li><code>queue.put</code></li></ul></main>
 <footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

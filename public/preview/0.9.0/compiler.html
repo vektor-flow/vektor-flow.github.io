@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The compiler · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>The compiler · Vektor Flow</title>
+<meta name="description" content="The compiler is a VKF program. It can compile its own source for WebAssembly and Linux."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
-<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a></nav></details></header>
-<main id="content" tabindex="-1"><h1>The compiler</h1><p class="lead">The 0.9.0 preview compiler can compile its own source on Linux and WebAssembly.</p>
-<h2>How it rebuilds itself</h2><p>A working compiler builds the next compiler from VKF source. That compiler reads the same source and repeats the build.</p><h3>WebAssembly</h3><p>A C++ seed starts the first build. The VKF compiler then emits a WebAssembly module for its own source. Running that module on the same input produces identical bytes.</p><h3>Linux x86-64</h3><p>The compiler emits WebAssembly as an intermediate step. A code generator written in VKF turns it into native executables. Two successive native rebuilds produced identical executables for both tools.</p></main>
-<footer><nav aria-label="More"><a href="compiler.html" aria-current="page">Compiler</a><a href="performance.html">Verification</a><a href="background.html">Background</a></nav></footer>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html" aria-current="page">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>The compiler</h1><p class="lead">The compiler is a VKF program. It can compile its own source for WebAssembly and Linux.</p>
+<h2>What happens when you press Run?</h2><p>The browser compiles your program to WebAssembly on this device. It runs the result and displays the numbers or plot. If compilation fails, you see the diagnostic.</p><ul class="topics"><li><a href="bootstrap.html">Self-hosting and native code</a><span>Trace the seed, WebAssembly and Linux builds.</span></li><li><a href="optimization.html">Optimization research</a><span>Explore a shared model with separate target predictions.</span></li><li><a href="performance.html">Verification</a><span>See what we test and what remains open.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

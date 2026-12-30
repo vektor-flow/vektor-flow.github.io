@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Syntax · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>Learn Vektor Flow · Vektor Flow</title>
+<meta name="description" content="Start with a function, run it and change the input."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
-<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html">Overview</a><a href="syntax.html" aria-current="page">Syntax</a><a href="stdlib.html">Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a></nav></details></header>
-<main id="content" tabindex="-1"><h1>Syntax</h1><p class="lead">Bind a value with a colon. Use :: to print an expression.</p>
-<h2>Define a function</h2><p>A number next to a variable multiplies it. Here 2x means 2 times x. Change the argument to see how the result changes.</p><section class="editor" aria-label="Run Vektor Flow">
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html" aria-current="page">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>Learn Vektor Flow</h1><p class="lead">Start with a function, run it and change the input.</p>
+<h2>Read a formula</h2><p>The colon gives the function its definition. In the expression, 2x means 2 times x and ^ means “raised to the power of”. The last line prints the result.</p><section class="editor" aria-label="Run Vektor Flow">
 
 <label for="source">VKF source</label>
 <textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">f(x): 2x + 4x^2
@@ -14,6 +15,7 @@
 <div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
 <pre id="result" aria-live="polite">Ready</pre>
 <canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
-</section><script type="module" src="app.mjs"></script></main>
-<footer><nav aria-label="More"><a href="compiler.html">Compiler</a><a href="performance.html">Verification</a><a href="background.html">Background</a></nav></footer>
+</section><script type="module" src="app.mjs"></script><p>For <code>f(3)</code>, the two terms are 6 and 36. You should see <samp>42</samp>. Try <code>f(2)</code> for <samp>20</samp>.</p><h2>Name a value</h2><p>Replace the last line with the two lines below. A single colon binds the name. A double colon prints the result.</p><pre><code>input: 3
+:: f(input)</code></pre><ul class="topics"><li><a href="lib-linalg.html">Use a library</a><span>Solve two equations together.</span></li><li><a href="notation.html">Work with arrays</a><span>Sum rows and select a diagonal.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

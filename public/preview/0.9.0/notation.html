@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading indexed expressions · Vektor Flow</title>
+<meta name="description" content="An index tells you which part of a calculation changes and which part stays fixed."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html" aria-current="location">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="background.html">Design</a><h1>Reading indexed expressions</h1><p class="lead">An index tells you which part of a calculation changes and which part stays fixed.</p>
+<h2>Where did the transfers go?</h2><p>Each row represents a sender and each column a receiver. The first expression sums over receivers. The second selects entries where sender and receiver coincide.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">transfers: [[12, 2, 1], [3, 18, 2], [1, 4, 15]]
+
+:: sum_j(transfers_ij)
+:: transfers_ii</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><h2>Read the two results</h2><p>In <code>sum_j(transfers_ij)</code>, the index <code>j</code> disappears when you add across columns. The three row totals are <samp>[15, 23, 20]</samp>.</p><p>In <code>transfers_ii</code>, both positions use the same index. The diagonal is <samp>[12, 18, 15]</samp>. Change the 2 in the first row to 7. Only the first total should change.</p><ul class="topics"><li><a href="examples.html">Plot a formula</a><span>See indexed values become a curve.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

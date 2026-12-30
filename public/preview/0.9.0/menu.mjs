@@ -3,7 +3,7 @@ const wide = matchMedia('(min-width: 860px)');
 function layout() { menu.open = wide.matches; }
 layout();
 wide.addEventListener('change', layout);
-document.addEventListener('click', event => {
+document.addEventListener('pointerdown', event => {
   if (!wide.matches && !menu.contains(event.target)) menu.open = false;
 });
 document.addEventListener('keydown', event => {

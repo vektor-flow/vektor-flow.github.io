@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear algebra · Vektor Flow</title>
+<meta name="description" content="Work with matrices and vectors. Solve equations, factor a matrix or inspect a residual."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Linear algebra</h1><p class="lead">Work with matrices and vectors. Solve equations, factor a matrix or inspect a residual.</p>
+<h2>Solve two equations</h2><p>The first line names the linear algebra library la. Each row of the matrix gives the coefficients of one equation. The readings give the two right-hand sides.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="6">la: .linalg
+
+calibration: [[1, 2], [3, 5]]
+readings: [8, 21]
+
+:: la.solve(calibration, readings)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p>The solution is <samp>[2, 3]</samp>. Check the first row by adding 2 and twice 3 to get 8. The prefix in <code>la.solve</code> tells you which module provides the solver.</p><p class="module"><code>.linalg</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<ul class="members"><li><code>cholesky(matrix:[[num:n]:n],tolerance:num=0.000000000001)</code></li><li><code>condition_number(matrix:[[num:n]:n],tolerance:num=0.000000000001)</code></li><li><code>cross(left:[num:3],right:[num:3])</code></li><li><code>determinant(matrix:[[num:n]:n],tolerance:num=0.000000000001)</code></li><li><code>diag(values:[num:n])</code></li><li><code>dot(left:[num:n],right:[num:n])</code></li><li><code>dot(left:[expression:n],right:[expression:n])</code></li><li><code>eigen(matrix:[[num:n]:n],tolerance:num=0.000000000001,max_sweeps:num=64,verify_result:bit=true)</code></li><li><code>inverse(matrix:[[num:n]:n],tolerance:num=0.000000000001)</code></li><li><code>least_squares(matrix:[[num:c]:r],values:[num:r],tolerance:num=0.000000000001)</code></li><li><code>lu(matrix:[[num:n]:n],tolerance:num=0.000000000001)</code></li><li><code>matmul(left:[[num:k]:r],right:[[num:c]:k])</code></li><li><code>null_space(matrix:[[num:c]:r],tolerance:num=0.000000000001)</code></li><li><code>outer(left:[num:n],right:[num:m])</code></li><li><code>qr(matrix:[[num:c]:r],tolerance:num=0.000000000001)</code></li><li><code>rank(matrix:[[num:c]:r],tolerance:num=0.000000000001)</code></li><li><code>relative_residual(matrix:[[num:c]:r],values:[num:c],targets:[num:r])</code></li><li><code>residual(matrix:[[num:c]:r],values:[num:c],targets:[num:r])</code></li><li><code>rref(matrix:[[num:c]:r],tolerance:num=0.000000000001)</code></li><li><code>solution_space(matrix:[[num:c]:r],values:[num:r],tolerance:num=0.000000000001)</code></li><li><code>solve(matrix:[[num:n]:n],values:[num:n],tolerance:num=0.000000000001)</code></li><li><code>svd(matrix:[[num:c]:r],tolerance:num=0.000000000001,max_sweeps:num=64,verify_result:bit=true)</code></li><li><code>trace(matrix:[[num:n]:n])</code></li><li><code>transpose(matrix:[[num:c]:r])</code></li><li><code>verify_solution(matrix:[[num:n]:n],values:[num:n],targets:[num:n],tolerance:num=0.000000001,condition_limit:num=1000000000000)</code></li></ul><ul class="topics"><li><a href="notation.html">Read indexed data</a><span>See how indices select and combine values.</span></li><li><a href="studio.html">Open Studio</a><span>Try your own system of equations.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

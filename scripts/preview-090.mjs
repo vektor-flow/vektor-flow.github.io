@@ -1,5 +1,6 @@
 // Rebuild the preview HTML from its own sources. No release package is mounted.
 import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {addLibrary} from './library-090.mjs';
 import {join} from 'node:path';
 
 const output = process.argv[2];
@@ -7,38 +8,70 @@ if (!output) throw Error('Supply an output directory');
 mkdirSync(output, {recursive:true});
 const programs = JSON.parse(readFileSync(new URL('../public/preview/0.9.0/programs.json', import.meta.url)));
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const primary = {index:'Overview', syntax:'Syntax', stdlib:'Library', examples:'Examples', studio:'Studio'};
-const more = {compiler:'Compiler', performance:'Verification', background:'Background'};
-const quaternion = 'i:1\nj:2\nk:3\nq:num(4,i,j,k)\n:: q';
+const primary = {syntax:'Learn', stdlib:'Standard Library', examples:'Examples', studio:'Studio', compiler:'Compiler', background:'Design'};
+const sections = {bootstrap:'compiler', optimization:'compiler', performance:'compiler', notation:'background', numbers:'background'};
 const pages = {
-  index: ['Scientific programming in Vektor Flow',
-    'Write equations, analyze data and plot the results in your browser. This preview runs a compiler written in Vektor Flow.',
-    'Build a quaternion', 'Use num(w,x,y,z) for the real part and three imaginary components. Try changing i, j or k, then run the program.', quaternion],
-  syntax: ['Syntax', 'Bind a value with a colon. Use :: to print an expression.',
-    'Define a function', 'A number next to a variable multiplies it. Here 2x means 2 times x. Change the argument to see how the result changes.', programs['syntax.html#syntax-function-calculation']],
-  stdlib: ['Standard library', 'Import a module by giving it a local name. Use that name to call a function.',
-    'Solve a linear system', 'The rows of the calibration matrix describe two measurements. The solver recovers the two unknown values from the readings.', programs['stdlib.html#stdlib-linalg-solve']],
-  examples: ['Examples', 'Try a program that runs in this preview, or explore a source that still needs compiler support.',
-    'Explore a program', 'Choose a source, edit it and run it locally.', programs['examples/stress/06.vkf']],
-  studio: ['Studio', 'Edit a program and run it on this device. Choose a starting point or write your own.',
-    'Working copy', 'Start with Curves, or edit a source that still needs compiler support.', programs['studio/curves.vkf']],
-  compiler: ['The compiler', 'The 0.9.0 preview compiler can compile its own source on Linux and WebAssembly.',
-    'How it rebuilds itself', 'A working compiler builds the next compiler from VKF source. That compiler reads the same source and repeats the build.'],
-  performance: ['Verification', 'We check native and WebAssembly builds against the same 1,339 language tests.',
-    'What the tests cover', 'The baseline includes 1,271 output checks and 68 diagnostics. Library coverage and browser examples are checked separately.'],
-  background: ['Background', 'Vektor Flow brings mathematical notation and executable programs together.',
-    'From a formula to a result', 'A single program can describe a measurement, compute a transformation and plot the result. Explore the syntax guide or try a program in Studio.']
+  index: ['Vektor Flow', 'A scientific programming language for equations, data and plots. Try a calculation in your browser.',
+    'How high does the ball go?', 'A ball leaves the ground at 20 metres per second. With gravity rounded to 10 metres per second squared, this program gives its height after one second. Change 1 to 2 and run it again.',
+    'height(t): 20t - 5t^2\n:: height(1)'],
+  syntax: ['Learn Vektor Flow', 'Start with a function, run it and change the input.',
+    'Read a formula', 'The colon gives the function its definition. In the expression, 2x means 2 times x and ^ means “raised to the power of”. The last line prints the result.',
+    programs['syntax.html#syntax-function-calculation']],
+  'lib-linalg': ['Linear algebra', 'Work with matrices and vectors. Solve equations, factor a matrix or inspect a residual.',
+    'Solve two equations', 'The first line names the linear algebra library la. Each row of the matrix gives the coefficients of one equation. The readings give the two right-hand sides.',
+    programs['stdlib.html#stdlib-linalg-solve']],
+  examples: ['Examples', 'Choose a program, edit the source and run it here.',
+    'Two waves', 'The starting program draws sine in red and cosine in blue. Try changing the frequency of one wave. Sources marked “In development” still need preview support.', programs['examples/stress/06.vkf']],
+  studio: ['Studio', 'Write and run VKF on this device.',
+    'Working copy', 'Choose a starting point or replace the text. Reset restores the selected program.', programs['studio/curves.vkf']],
+  compiler: ['The compiler', 'The compiler is a VKF program. It can compile its own source for WebAssembly and Linux.',
+    'What happens when you press Run?', 'The browser compiles your program to WebAssembly on this device. It runs the result and displays the numbers or plot. If compilation fails, you see the diagnostic.'],
+  background: ['Language design', 'Why put equations, data and plots in the same language?',
+    'Keep the model in view', 'A scientist might write a formula on paper, translate it into loops and then copy the results into a plotting tool. In VKF, a formula can name a function, act on a set of measurements and supply points to a plot.'],
+  numbers: ['Four numbers, one rotation', 'A quaternion stores a real part and three imaginary components. Unit quaternions can describe rotations in three dimensions.',
+    'Build a quaternion', 'Here i, j and k are ordinary variable names. The four arguments to num give the real part followed by the coefficients of the three imaginary axes.',
+    'i:1\nj:2\nk:3\nq:num(4,i,j,k)\n:: q'],
+  notation: ['Reading indexed expressions', 'An index tells you which part of a calculation changes and which part stays fixed.',
+    'Where did the transfers go?', 'Each row represents a sender and each column a receiver. The first expression sums over receivers. The second selects entries where sender and receiver coincide.',
+    programs['syntax.html#more-example-1']],
+  bootstrap: ['How the compiler builds itself', 'Self-hosting means the compiler can translate the VKF source that defines the compiler itself.',
+    'Start with a seed', 'The first build needs an existing compiler. A C++ seed produces the first working compiler from the VKF source. That compiler can now build its successor.'],
+  optimization: ['Choosing an optimization', 'A smaller program and a faster program can require different decisions. The best choice can also depend on where the code runs.',
+    'A loop is a useful example', 'Repeating a loop body several times in the compiled program can reduce the number of branches. It also adds instructions. The saved work may justify those extra bytes on one target and cost time on another.'],
+  performance: ['How we verify VKF', 'We check language behavior, repeatability and browser support separately.',
+    'Language behavior', 'The baseline has 1,339 cases. For 1,271 programs we compare printed output. For 68 invalid inputs we check the diagnostic. The same cases run on Linux and WebAssembly.']
 };
+// Each topic has one short introduction. Longer explanations have their own URLs.
+const topics = {
+  index: [['syntax','Learn the syntax','Read your first function.'],['examples','Explore examples','Edit a plot and run it.'],['background','Language design','See why VKF uses mathematical notation.'],['compiler','Inside the compiler','Follow a program from source to execution.']],
+  syntax: [['lib-linalg','Use a library','Solve two equations together.'],['notation','Work with arrays','Sum rows and select a diagonal.']],
+  'lib-linalg': [['notation','Read indexed data','See how indices select and combine values.'],['studio','Open Studio','Try your own system of equations.']],
+  background: [['notation','Indices instead of nested loops','Follow a small table of transfers.'],['numbers','Numbers for rotations','Build a quaternion from four components.'],['lib-linalg','Why modules have local names','See where a solver comes from.'],['examples','From formulas to plots','Compare two waves in one view.'],['compiler','A compiler written in VKF','See how the language builds its own tools.']],
+  compiler: [['bootstrap','Self-hosting and native code','Trace the seed, WebAssembly and Linux builds.'],['optimization','Optimization research','Explore a shared model with separate target predictions.'],['performance','Verification','See what we test and what remains open.']],
+  bootstrap: [['performance','Reproducibility checks','Learn what matching bytes establish.']],
+  optimization: [['performance','What counts as evidence?','Compare program results before comparing speed.']],
+  performance: [['examples','Try the preview','Find programs that run today.']],
+  notation: [['examples','Plot a formula','See indexed values become a curve.']]
+};
+const notes = {
+  index: '<p>The initial result is <samp>15</samp> metres. At two seconds the ball reaches its peak of <samp>20</samp> metres.</p>',
+  syntax: '<p>For <code>f(3)</code>, the two terms are 6 and 36. You should see <samp>42</samp>. Try <code>f(2)</code> for <samp>20</samp>.</p><h2>Name a value</h2><p>Replace the last line with the two lines below. A single colon binds the name. A double colon prints the result.</p><pre><code>input: 3\n:: f(input)</code></pre>',
+  'lib-linalg': '<p>The solution is <samp>[2, 3]</samp>. Check the first row by adding 2 and twice 3 to get 8. The prefix in <code>la.solve</code> tells you which module provides the solver.</p>',
+  numbers: '<p>The result is <samp>4 + i + 2j + 3k</samp>. Change the value of j to see which coefficient changes. This example constructs a general quaternion. It has not been normalized to represent a rotation.</p>',
+  notation: '<h2>Read the two results</h2><p>In <code>sum_j(transfers_ij)</code>, the index <code>j</code> disappears when you add across columns. The three row totals are <samp>[15, 23, 20]</samp>.</p><p>In <code>transfers_ii</code>, both positions use the same index. The diagonal is <samp>[12, 18, 15]</samp>. Change the 2 in the first row to 7. Only the first total should change.</p>',
+  bootstrap: '<h2>Rebuild in WebAssembly</h2><p>Run the new compiler on the same VKF source. It emits another WebAssembly module. Repeat the build and compare the modules byte for byte. Once the first module exists, these builds no longer call the seed.</p><h2>Build native tools on Linux</h2><p>A second program written in VKF translates WebAssembly into Linux x86-64 executables. Build the compiler and the translator, then use those native tools to rebuild both. These later stages run without a WebAssembly engine.</p>',
+  optimization: '<h2>An experiment with shared neurons</h2><p>A small network written in VKF uses the frequency of loops and indexed accesses to describe code. One shared neuron feeds two predictions. One estimates which setting will run faster on Linux, the other does the same for WebAssembly.</p><h2>How to test the idea</h2><p>The shared model and two independent models pass synthetic training checks. We still need to time the same workloads on both targets and compare predictions on programs the models have never seen. A speed advantage remains unproven. The experiment leaves compiler defaults unchanged.</p>',
+  performance: '<h2>Repeatable builds</h2><p>Successive rebuilds must produce identical bytes for each target. That tells us the build repeats. The language tests check whether the programs it produces behave correctly.</p><h2>Browser support</h2><p>The gallery groups programs by whether they ran in Chromium. A run alone cannot establish that every number or image is correct. The preview currently draws 2D line plots.</p>'
+};
+addLibrary({pages, sections, notes, topics, programs, escape});
 for (const [page, [title, intro, heading, body, source]] of Object.entries(pages)) {
-  const links = items => Object.entries(items).map(([id,label]) =>
-    `<a href="${id}.html"${id === page ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+  const links = Object.entries(primary).map(([id,label]) =>
+    `<a href="${id}.html"${id === page ? ' aria-current="page"' : id === sections[page] ? ' aria-current="location"' : ''}>${label}</a>`).join('');
+  const parent = sections[page];
+  const crumb = parent ? `<a class="parent" href="${parent}.html">${primary[parent]}</a>` : '';
+  const related = topics[page] ? `<ul class="topics">${topics[page].map(([id,label,description]) =>
+    `<li><a href="${id}.html">${label}</a><span>${description}</span></li>`).join('')}</ul>` : '';
   const picker = page === 'examples' || page === 'studio';
-  const details = {
-    index: '<p>Expected output <samp>4 + i + 2j + 3k</samp></p>',
-    compiler: '<h3>WebAssembly</h3><p>A C++ seed starts the first build. The VKF compiler then emits a WebAssembly module for its own source. Running that module on the same input produces identical bytes.</p><h3>Linux x86-64</h3><p>The compiler emits WebAssembly as an intermediate step. A code generator written in VKF turns it into native executables. Two successive native rebuilds produced identical executables for both tools.</p>',
-    performance: '<h3>Browser checks</h3><p>The preview uses one self-hosted compiler. An unsupported program stops with a diagnostic. Check the result of your own program before relying on it.</p>',
-    background: '<p><a href="syntax.html">Read the syntax guide</a> or <a href="studio.html">open Studio</a>.</p>'
-  };
   const editor = source ? `<section class="editor" aria-label="Run Vektor Flow">
 ${picker ? '<label for="program">Program</label><select id="program"></select>' : ''}
 <label for="source">VKF source</label>
@@ -49,12 +82,13 @@ ${picker ? '<label for="program">Program</label><select id="program"></select>' 
 </section><script type="module" src="app.mjs"></script>` : '';
   writeFileSync(join(output, page+'.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escape(title)} · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>${page === 'index' ? 'Vektor Flow · Scientific programming' : escape(title)+' · Vektor Flow'}</title>
+<meta name="description" content="${escape(intro).replaceAll('"','&quot;')}"><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
-<details class="site-menu"><summary>Menu</summary><nav aria-label="Main">${links(primary)}</nav></details></header>
-<main id="content" tabindex="-1"><h1>${escape(title)}</h1><p class="lead">${escape(intro)}</p>
-<h2>${escape(heading)}</h2><p>${escape(body)}</p>${editor}${details[page] ?? ''}</main>
-<footer><nav aria-label="More">${links(more)}</nav></footer>
+<header><a class="brand" href="index.html"${page === 'index' ? ' aria-current="page"' : ''}>Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main">${links}</nav></details></header>
+<main id="content" tabindex="-1">${crumb}<h1>${escape(title)}</h1><p class="lead">${escape(intro)}</p>
+${heading ? `<h2>${escape(heading)}</h2><p>${escape(body)}</p>` : ''}${editor}${notes[page] ?? ''}${related}</main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>\n`);
 }

@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Background · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>Language design · Vektor Flow</title>
+<meta name="description" content="Why put equations, data and plots in the same language?"><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
-<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a></nav></details></header>
-<main id="content" tabindex="-1"><h1>Background</h1><p class="lead">Vektor Flow brings mathematical notation and executable programs together.</p>
-<h2>From a formula to a result</h2><p>A single program can describe a measurement, compute a transformation and plot the result. Explore the syntax guide or try a program in Studio.</p><p><a href="syntax.html">Read the syntax guide</a> or <a href="studio.html">open Studio</a>.</p></main>
-<footer><nav aria-label="More"><a href="compiler.html">Compiler</a><a href="performance.html">Verification</a><a href="background.html" aria-current="page">Background</a></nav></footer>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html" aria-current="page">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>Language design</h1><p class="lead">Why put equations, data and plots in the same language?</p>
+<h2>Keep the model in view</h2><p>A scientist might write a formula on paper, translate it into loops and then copy the results into a plotting tool. In VKF, a formula can name a function, act on a set of measurements and supply points to a plot.</p><ul class="topics"><li><a href="notation.html">Indices instead of nested loops</a><span>Follow a small table of transfers.</span></li><li><a href="numbers.html">Numbers for rotations</a><span>Build a quaternion from four components.</span></li><li><a href="lib-linalg.html">Why modules have local names</a><span>See where a solver comes from.</span></li><li><a href="examples.html">From formulas to plots</a><span>Compare two waves in one view.</span></li><li><a href="compiler.html">A compiler written in VKF</a><span>See how the language builds its own tools.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

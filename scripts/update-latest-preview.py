@@ -32,8 +32,8 @@ def generated():
   if target=='/preview/0.9.0/':
    aliases={
     'about':'background','origins':'background','browser-architecture':'compiler','build':'compiler',
-    'editor':'studio','browser':'studio','getting-started':'studio','results':'performance',
-    'testing':'performance','reference':'stdlib','concepts':'syntax','learn':'syntax','language':'syntax','guide':'syntax',
+    'editor':'studio','browser':'studio','getting-started':'syntax','results':'performance',
+    'testing':'performance','reference':'stdlib','concepts':'background','learn':'syntax','language':'syntax','guide':'syntax',
    }
    if p.stem in aliases:dest=target+aliases[p.stem]+'.html'
   canonical='https://vektorflow.org'+dest

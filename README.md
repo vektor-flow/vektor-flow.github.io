@@ -8,12 +8,20 @@ The gallery includes all 231 inputs. Unsupported programs show diagnostics.
 The Pages artifact excludes compiler packages until the full release.
 Archived distributions remain intact in Git.
 
+The Compiler and Design overviews link to the detailed guides. Keep introductory
+copy short and add deeper topics to the relevant overview.
+
+The Standard Library index links Core and every registered namespace.
+Refresh the checked-in reference with `python3 -B scripts/library-090.py PATH_TO_COMPILER`
+from the matching compiler checkout. This inventories declarations and reviewed
+compiler names. It does not certify target support.
+
 Rebuild pages with `node scripts/preview-090.mjs public/preview/0.9.0`.
 Refresh the preview hashes, then run `python3 scripts/update-latest-preview.py`,
 `python3 scripts/update-manifest.py` and `python3 scripts/verify-current-site.py`.
 Run `node tests/preview-090.mjs` with Chrome and Playwright WebKit installed.
 Set `VKF_PLAYWRIGHT_MODULE` to the Playwright module path if needed.
-The mobile tests reject requests outside the preview and run all five
+The mobile tests reject requests outside the preview and run all eight
 default programs. Set `VKF_PREVIEW_REPORT` to a new JSONL path to run all
 231 sources in Chromium. Refresh `ran_in_chromium` from the rows without
 errors whenever the compiler, renderer or corpus changes. This records

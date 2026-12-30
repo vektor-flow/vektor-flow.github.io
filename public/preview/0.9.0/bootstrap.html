@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the compiler builds itself · Vektor Flow</title>
+<meta name="description" content="Self-hosting means the compiler can translate the VKF source that defines the compiler itself."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html" aria-current="location">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="compiler.html">Compiler</a><h1>How the compiler builds itself</h1><p class="lead">Self-hosting means the compiler can translate the VKF source that defines the compiler itself.</p>
+<h2>Start with a seed</h2><p>The first build needs an existing compiler. A C++ seed produces the first working compiler from the VKF source. That compiler can now build its successor.</p><h2>Rebuild in WebAssembly</h2><p>Run the new compiler on the same VKF source. It emits another WebAssembly module. Repeat the build and compare the modules byte for byte. Once the first module exists, these builds no longer call the seed.</p><h2>Build native tools on Linux</h2><p>A second program written in VKF translates WebAssembly into Linux x86-64 executables. Build the compiler and the translator, then use those native tools to rebuild both. These later stages run without a WebAssembly engine.</p><ul class="topics"><li><a href="performance.html">Reproducibility checks</a><span>Learn what matching bytes establish.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

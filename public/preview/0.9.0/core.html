@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core · Vektor Flow</title>
+<meta name="description" content="These operations are part of the language. You can use them without importing a module."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Core</h1><p class="lead">These operations are part of the language. You can use them without importing a module.</p>
+<h2>Values and operators</h2><p>Bind a number with a colon, combine values with arithmetic operators and print an expression with a double colon.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">x: 3
+
+:: 2x + 4x^2</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p>The result is <samp>42</samp>. Multiplication and powers are evaluated before addition.</p><h2>Control flow</h2><p>Use a match to choose a value. The final line of the match covers the remaining cases.</p><pre><code>alarms: 2
+status: alarms ??
+    0 =&gt; "clear"
+    1 =&gt; "one alarm"
+    "multiple alarms"
+
+:: status</code></pre><ul class="topics"><li><a href="syntax.html">Functions and output</a><span>Define a function and print its result.</span></li><li><a href="notation.html">Arrays and reductions</a><span>Select a diagonal and sum rows.</span></li><li><a href="numbers.html">Number construction</a><span>Name the components of a quaternion.</span></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

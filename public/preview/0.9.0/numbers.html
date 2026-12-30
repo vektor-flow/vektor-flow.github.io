@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four numbers, one rotation · Vektor Flow</title>
+<meta name="description" content="A quaternion stores a real part and three imaginary components. Unit quaternions can describe rotations in three dimensions."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html" aria-current="location">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="background.html">Design</a><h1>Four numbers, one rotation</h1><p class="lead">A quaternion stores a real part and three imaginary components. Unit quaternions can describe rotations in three dimensions.</p>
+<h2>Build a quaternion</h2><p>Here i, j and k are ordinary variable names. The four arguments to num give the real part followed by the coefficients of the three imaginary axes.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">i:1
+j:2
+k:3
+q:num(4,i,j,k)
+:: q</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p>The result is <samp>4 + i + 2j + 3k</samp>. Change the value of j to see which coefficient changes. This example constructs a general quaternion. It has not been normalized to represent a rotation.</p></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

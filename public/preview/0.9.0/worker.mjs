@@ -8,7 +8,7 @@ self.onmessage = async ({data:source}) => {
     const binary = await response.arrayBuffer();
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', binary));
     if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !==
-        '8b344bb6cffc71ca7901047153d56c306571a28330c1e7bd641280b75d93e207')
+        '889c5bd5beff570b17914cc4dff2ae860156e0e24b9975c08addc468c03c9fce')
       throw Error('Preview compiler changed. Refresh this page.');
     const compiler = await WebAssembly.compile(binary);
     const bytes = compileSource(compiler, source);

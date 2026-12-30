@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Syntax · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html">Overview</a><a href="syntax.html" aria-current="page">Syntax</a><a href="stdlib.html">Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>Syntax</h1><p class="lead">Bind a value with a colon. Use :: to print an expression.</p>
+<h2>Define a function</h2><p>A number next to a variable multiplies it. Here 2x means 2 times x. Change the argument to see how the result changes.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">f(x): 2x + 4x^2
+
+:: f(3)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script></main>
+<footer><nav aria-label="More"><a href="compiler.html">Compiler</a><a href="performance.html">Verification</a><a href="background.html">Background</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

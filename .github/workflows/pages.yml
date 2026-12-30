@@ -34,9 +34,11 @@ jobs:
               assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256'],row['path']
           print('Verified',len(manifest['files']),'reviewed public files')
           PYVERIFY
+      - name: Package the browser preview without archived distributions
+        run: python3 scripts/package-preview.py _site
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - uses: actions/upload-pages-artifact@98ef48e41587a300b82de4cf298aa98b57b2faae
         with:
-          path: public
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

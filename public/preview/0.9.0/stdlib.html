@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standard library · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html" aria-current="page">Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>Standard library</h1><p class="lead">Import a module by giving it a local name. Use that name to call a function.</p>
+<h2>Solve a linear system</h2><p>The rows of the calibration matrix describe two measurements. The solver recovers the two unknown values from the readings.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="6">la: .linalg
+
+calibration: [[1, 2], [3, 5]]
+readings: [8, 21]
+
+:: la.solve(calibration, readings)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script></main>
+<footer><nav aria-label="More"><a href="compiler.html">Compiler</a><a href="performance.html">Verification</a><a href="background.html">Background</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

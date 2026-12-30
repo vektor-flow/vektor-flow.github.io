@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Library</a><a href="examples.html">Examples</a><a href="studio.html" aria-current="page">Studio</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>Studio</h1><p class="lead">Edit a program and run it on this device. Choose a starting point or write your own.</p>
+<h2>Working copy</h2><p>Choose a program and change its parameters to explore the result.</p><section class="editor" aria-label="Run Vektor Flow">
+<label for="program">Program</label><select id="program"></select>
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="18">:.math
+v: .ui.viewport
+t: [0..200]/200
+flat: 0*t
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.816,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.937,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.750,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.563,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.376,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.470,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.657,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.844,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.910,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.723,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.536,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.349,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.497,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.684,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.871,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.882,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.696,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.509,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.338,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.525,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.711,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.898,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.855,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.668,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.481,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.365,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.552,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.739,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.925,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.828,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.641,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.454,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.392,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.579,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.766,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.953,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.801,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.614,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.427,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.419,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.606,0.330,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.793,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.960,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.330,0.773,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.587,0.970,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.400,0.970,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.970,0.447,0.330,1], w:1)
+v.add(x:t_u, y:flat_u, color:[0.330,0.970,0.634,1], w:1)
+v.add(x:t_u, y:(0.5+2*(t-0.5)*(1-abs(t-0.5)))_u, color:[0.95,0.96,1,1], w:1)
+v.add(x:flat_u, y:t_u, color:[0.55,0.61,0.69,1], w:1)
+v.push(view_name:"Progress", show_axes:true, x_lim:[-0.04,1.04], y_lim:[-0.04,1.04])
+v.show()
+</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script></main>
+<footer><nav aria-label="More"><a href="compiler.html">Compiler</a><a href="performance.html">Verification</a><a href="background.html">Background</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

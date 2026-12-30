@@ -1,4 +1,4 @@
-"""Generate root navigation for a checked release or a historical preview."""
+"""Generate root navigation for a checked release or a preview."""
 from pathlib import Path
 import json,html
 ROOT=Path(__file__).resolve().parents[1]/'public'
@@ -29,6 +29,13 @@ def generated():
     dest=target+aliases[p.name]
    elif not (preview/p.name).is_file() and (ROOT/'preview/0.7.5'/p.name).is_file():
     dest='/preview/0.7.5/'+p.name
+  if target=='/preview/0.9.0/':
+   aliases={
+    'about':'background','origins':'background','browser-architecture':'compiler','build':'compiler',
+    'editor':'studio','browser':'studio','getting-started':'studio','results':'performance',
+    'testing':'performance','reference':'stdlib','concepts':'syntax','learn':'syntax','language':'syntax','guide':'syntax',
+   }
+   if p.stem in aliases:dest=target+aliases[p.stem]+'.html'
   canonical='https://vektorflow.org'+dest
   robots='<meta name="robots" content="noindex,follow">' if p.name=='404.html' else ''
   entries[p]='''<!doctype html>

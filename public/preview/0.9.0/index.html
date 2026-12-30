@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scientific programming in Vektor Flow · Vektor Flow</title><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="index.html" aria-current="page">Overview</a><a href="syntax.html">Syntax</a><a href="stdlib.html">Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a></nav></details></header>
+<main id="content" tabindex="-1"><h1>Scientific programming in Vektor Flow</h1><p class="lead">Write equations, analyze data and plot the results in your browser. This preview runs a compiler written in Vektor Flow.</p>
+<h2>Build a quaternion</h2><p>Use num(w,x,y,z) for the real part and three imaginary components. Try changing i, j or k, then run the program.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">i:1
+j:2
+k:3
+q:num(4,i,j,k)
+:: q</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p>Expected output <samp>4 + i + 2j + 3k</samp></p></main>
+<footer><nav aria-label="More"><a href="compiler.html">Compiler</a><a href="performance.html">Verification</a><a href="background.html">Background</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

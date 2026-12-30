@@ -1,20 +1,20 @@
 # Vektor Flow public site
 
-## 0.9.0 documentation preview
+## 0.9.0 browser preview
 
-Run `node scripts/preview-090.mjs "$OUT"` with a new directory outside
-`public`. The eight HTML pages reuse the 0.8.0 assets, examples and Studio.
-The compiler page explains the self-hosted builds and their conformance
-checks. The gallery, benchmark results and downloads identify the 0.8.0
-release they use. The preview does not package a compiler.
+The main address and documentation links open `/preview/0.9.0/`. The
+preview uses one self-hosted compiler, identified by `preview-manifest.json`.
+The gallery includes all 231 inputs. Unsupported programs show diagnostics.
+The Pages artifact excludes compiler packages until the full release.
+Archived distributions remain intact in Git.
 
-Run `node tests/preview-090.mjs "$OUT" "$SELF_HOSTED"` with the candidate
-browser package’s `compiler-runtime/playground/self-hosted` directory.
-The test uses Chrome and Playwright WebKit with local request interception.
+Rebuild pages with `node scripts/preview-090.mjs public/preview/0.9.0`.
+Refresh the preview hashes, then run `python3 scripts/update-latest-preview.py`,
+`python3 scripts/update-manifest.py` and `python3 scripts/verify-current-site.py`.
+Run `node tests/preview-090.mjs` with Chrome and Playwright WebKit installed.
 Set `VKF_PLAYWRIGHT_MODULE` to the Playwright module path if needed.
-It checks mobile navigation, internal links, release labels, the overview
-quaternion and the two curves
-in `examples/stress/06.vkf`. It does not qualify the remaining gallery.
+The mobile tests reject requests outside the preview and run all five
+default programs.
 
 ## Historical release notes
 

@@ -30,6 +30,18 @@ for name,digest in {**game['sourceFiles'],**game['dependencies']}.items():
 release=json.loads((root/'legacy-0.7.2-compiler-release.json').read_text());assert release['release_version']=='0.7.2'
 expected={'compiler.mjs':'42764129b194a05c08300cf0c464cab0e1e3bb449b8d297021fe164b828dc8b4','compiler.wasm':'2455d249026f0c9d1250920c52640a421e4d99746665ddbeb176102c2a1b07b5','compiler.data':'4eb831acbca4482cfce252d5a846c6de83bd322fd1c5b9b2a7206fbbff0ca995'}
 for name,digest in expected.items():assert hashlib.sha256((root/'playground/canonical'/name).read_bytes()).hexdigest()==digest,name
+candidate=root/'preview/0.9.0'
+assert json.loads((root/'latest-preview.json').read_text())['path']=='/preview/0.9.0/'
+pin=json.loads((candidate/'preview-manifest.json').read_text())
+assert pin['preview'] is True and pin['stable'] is False and pin['version']=='0.9.0'
+assert re.fullmatch('[a-f0-9]{40}',pin['compiler_commit'])
+assert re.fullmatch('[a-f0-9]{64}',pin['source_sha256'])
+assert pin['files']=={str(p.relative_to(candidate)):hashlib.sha256(p.read_bytes()).hexdigest()
+                     for p in candidate.rglob('*') if p.is_file() and p.name!='preview-manifest.json'}
+assert pin['files']['compiler.wasm'] in (candidate/'worker.mjs').read_text()
+assert len(json.loads((candidate/'programs.json').read_text()))==231
+for p in [*candidate.glob('*.html'), *candidate.glob('*.mjs'), *root.glob('*.html')]:
+ assert not re.search(r'download|0\.[78]\.\d',p.read_text(),re.I),p
 preview=root/'preview/0.7.5'
 if preview.exists():
  manifest=json.loads((preview/'preview-manifest.json').read_text())
@@ -89,7 +101,7 @@ for p in root.rglob('*'):
  rel=str(p.relative_to(root))
  if rel.startswith(('preview/0.7.5/','0.8.0/')):continue
  assert not rel.startswith(('runtimes/','previews/0.','releases/','generated/','reference/','downloads/current/','playground/artifacts/')),rel
- if p.suffix=='.wasm':assert rel in {'playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
+ if p.suffix=='.wasm':assert rel in {'preview/0.9.0/compiler.wasm','playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
  if p.suffix=='.html':
   s=p.read_text();assert not re.search(r'(?:Version |data-release-version=")[0-9]+\.[0-9]+\.[0-9]+',s),rel
 class Links(HTMLParser):

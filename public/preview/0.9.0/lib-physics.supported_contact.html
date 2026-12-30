@@ -1,12 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supported contact · Vektor Flow</title>
-<meta name="description" content="Model how friction affects sliding and rolling on a supporting surface."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>Sliding and rolling · Vektor Flow</title>
+<meta name="description" content="Use this model when a wheel or ball stays on a surface and friction changes its speed and spin."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
-<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Supported contact</h1><p class="lead">Model how friction affects sliding and rolling on a supporting surface.</p>
-<p class="module"><code>.physics.supported_contact</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Sliding and rolling</h1><p class="lead">Use this model when a wheel or ball stays on a surface and friction changes its speed and spin.</p>
+<h2>When does sliding stop?</h2><p>A wheel of radius 1 m starts at 3 m/s with no spin. After one second the centre moves at 2 m/s and the wheel turns at 2 rad/s. The rim speed now matches the travel speed.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="9">c:.physics.supported_contact
+u:.physics.units
+v:3*u.m/u.s
+zero:0*u.rad/u.s
+r:c.advance(1*u.kg,0.5*u.kg*u.m^2,1*u.m,
+    10*u.N,0*u.N,v,zero,zero,1*u.s,
+    0.6,0.5,0,0*u.m,0,0*u.m)
+:: r.v/(u.m/u.s)
+:: r.omega/(u.rad/u.s)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><h2>Read the inputs</h2><p>The first line of <code>advance</code> gives mass, moment of inertia and radius. The next gives support force, drive force, speed, rotation, spin and duration. The final line sets static and sliding friction to 0.6 and 0.5, then disables rolling and spin resistance.</p><p class="module"><code>.physics.supported_contact</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
 <ul class="members"><li><code>advance(mass,inertia,radius,normal_load,drive,v,omega,spin,dt,mu_s,mu_d,mu_r,rolling_length,mu_n,spin_length)</code></li><li><code>supported_candidate(active:bit,value:num,index:int)</code></li><li><code>supported_contact_si(mass:num,inertia:num,radius:num,normal_load:num,drive:num,velocity:num,omega:num,spin0:num,duration:num,mu_s:num,mu_d:num,mu_r:num,rolling_length:num,mu_n:num,spin_length:num)</code></li><li><code>supported_count(active:bit)</code></li><li><code>supported_finite(x:num)</code></li><li><code>supported_max(a:num,b:num)</code></li><li><code>supported_min(a:num,b:num)</code></li><li><code>supported_sign(x:num)</code></li></ul></main>
 <footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

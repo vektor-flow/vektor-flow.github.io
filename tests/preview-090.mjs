@@ -10,6 +10,17 @@ const sections = {'bootstrap.html':'compiler.html', 'optimization.html':'compile
   'performance.html':'compiler.html', 'notation.html':'background.html', 'numbers.html':'background.html'};
 const catalog = JSON.parse(readFileSync('scripts/library-090.json'));
 assert.equal(Object.keys(catalog).length,36);
+for (const name of ['units','units.si','physics.units.si','physics.preparation','physics.convex_preparation','physics.runtime']) {
+  assert.ok(Object.hasOwn(catalog,name));
+  delete catalog[name];
+}
+const physicsOutputs = {
+  'lib-physics.html':'[[7, 0]]',
+  'lib-physics.units.html':'1.5\n150',
+  'lib-physics.optics.html':'2\n1',
+  'lib-physics.flow.html':'[3, 0]\n[5, 0]',
+  'lib-physics.supported_contact.html':'2\n2'
+};
 sections['core.html'] = 'stdlib.html';
 for (const name of Object.keys(catalog)) sections['lib-'+name+'.html'] = 'stdlib.html';
 const main = ['syntax.html','stdlib.html','examples.html','studio.html','compiler.html','background.html'];
@@ -42,8 +53,15 @@ for (const engine of [chromium, webkit]) {
       if (doc==='stdlib.html') {
         assert.equal(await page.locator('.library h2').first().textContent(),'Core');
         const ids = await page.locator('.library a').evaluateAll(nodes => nodes.map(a => a.getAttribute('href')));
-        assert.deepEqual(ids.sort(), Object.keys(sections).filter(k => sections[k]==='stdlib.html').sort());
+        assert.deepEqual(ids.sort(), Object.keys(sections).filter(k => sections[k]==='stdlib.html' && k!=='lib-physics.rigid.html').sort());
+        assert.deepEqual(await page.locator('.library a[href^="lib-physics"]').evaluateAll(nodes =>
+          nodes.map(a => a.getAttribute('href'))), Object.keys(physicsOutputs));
         assert.ok(await page.locator('.library a').evaluateAll(nodes => nodes.every(a => a.getBoundingClientRect().height >= 44)));
+      }
+      if (doc in physicsOutputs) assert.equal(await page.locator('#run').count(),1);
+      if (doc==='lib-physics.rigid.html') {
+        assert.match(await page.locator('main').innerText(),/Native host required/);
+        assert.equal(await page.locator('#run').count(),0);
       }
       if (doc.startsWith('lib-')) {
         const name = doc.slice(4,-5);
@@ -83,6 +101,12 @@ for (const engine of [chromium, webkit]) {
         await page.locator('#run').click();
         await page.waitForFunction(() => !['Ready','Running…'].includes(document.querySelector('#result').textContent));
         const text = (await page.locator('#result').textContent()).trim();
+        if (doc in physicsOutputs) assert.equal(text, physicsOutputs[doc],doc);
+        if (doc==='lib-physics.units.html') {
+          await page.locator('#source').fill('u:.physics.units\n:: u.m+u.s');
+          await page.locator('#run').click();
+          await page.waitForFunction(() => /at byte/.test(document.querySelector('#result').textContent));
+        }
         if (doc==='index.html') {
           assert.equal(text,'15');
           await page.locator('#source').fill((await page.locator('#source').inputValue()).replace('height(1)','height(2)'));
@@ -106,13 +130,16 @@ for (const engine of [chromium, webkit]) {
       }
     }
     for (const [child, parent] of Object.entries(sections)) {
-      if (parent==='stdlib.html' && !['core.html','lib-linalg.html','lib-physics.convex_preparation.html'].includes(child)) continue;
+      if (parent==='stdlib.html' && !['core.html','lib-linalg.html',...Object.keys(physicsOutputs)].includes(child)) continue;
       await page.goto(base+parent);
       await page.locator(`main a[href="${child}"]`).tap();
       await page.waitForURL(base+child);
       await page.locator('.parent').tap();
       await page.waitForURL(base+parent);
     }
+    await page.goto(base+'lib-physics.html');
+    await page.locator('main a[href="lib-physics.rigid.html"]').tap();
+    await page.waitForURL(base+'lib-physics.rigid.html');
     await page.goto(base+'examples.html');
     const events = await page.evaluate(() => new Promise((resolve,reject) => {
       const worker = new Worker('worker.mjs',{type:'module'});
@@ -162,6 +189,6 @@ for (const engine of [chromium, webkit]) {
     }
     assert.deepEqual(denied,[]);
     assert.deepEqual(errors,[]);
-    console.log(engine.name(), '49 pages, 8 default programs, line packets, edits and rejection passed');
+    console.log(engine.name(), '43 pages, 13 default programs, line packets, edits and rejection passed');
   } finally { await browser.close(); }
 }

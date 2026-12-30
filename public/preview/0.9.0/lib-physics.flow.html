@@ -1,12 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fluid flow · Vektor Flow</title>
-<meta name="description" content="Calculate the velocity and acceleration of a fluid moving around a cylinder."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>Flow around a cylinder · Vektor Flow</title>
+<meta name="description" content="Find the velocity at a point in a steady, two-dimensional flow around a circular cylinder. This model assumes an incompressible fluid with no viscosity."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
-<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Fluid flow</h1><p class="lead">Calculate the velocity and acceleration of a fluid moving around a cylinder.</p>
-<p class="module"><code>.physics.flow</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Flow around a cylinder</h1><p class="lead">Find the velocity at a point in a steady, two-dimensional flow around a circular cylinder. This model assumes an incompressible fluid with no viscosity.</p>
+<h2>Compare two points</h2><p>Water approaches at 4 m/s. The cylinder has a radius of 1 m and sits at the origin. At (2, 0) the speed is 3 m/s. At (0, 2) it is 5 m/s. Each result gives the horizontal and vertical components.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">f:.physics.flow
+:: f.cylinder_velocity([2,0],1,4)
+:: f.cylinder_velocity([0,2],1,4)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p class="module"><code>.physics.flow</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
 <ul class="members"><li><code>cylinder_eulerian_rate(point:[num:2],radius:num,speed:num,density:num)</code></li><li><code>cylinder_material_acceleration(point:[num:2],radius:num,speed:num)</code></li><li><code>cylinder_parcel(initial:[num:2],radius:num,speed:num,time:num,dt:num)</code></li><li><code>cylinder_pressure_gradient(point:[num:2],radius:num,speed:num,density:num)</code></li><li><code>cylinder_velocity(point:[num:2],radius:num,speed:num)</code></li></ul></main>
 <footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

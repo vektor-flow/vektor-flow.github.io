@@ -11,7 +11,10 @@ Archived distributions remain intact in Git.
 The Compiler and Design overviews link to the detailed guides. Keep introductory
 copy short and add deeper topics to the relevant overview.
 
-The Standard Library index links Core and every registered namespace.
+The Standard Library index links Core and the user-facing modules. Physics has
+five runnable entry points, with the native mesh guide under motion. Teach
+`.physics.units` for SI. Keep aliases, geometry preparation and runtime
+names in the compiler inventory without generating separate guide pages.
 Refresh the checked-in reference with `python3 -B scripts/library-090.py PATH_TO_COMPILER`
 from the matching compiler checkout. This inventories declarations and reviewed
 compiler names. It does not certify target support.
@@ -21,7 +24,7 @@ Refresh the preview hashes, then run `python3 scripts/update-latest-preview.py`,
 `python3 scripts/update-manifest.py` and `python3 scripts/verify-current-site.py`.
 Run `node tests/preview-090.mjs` with Chrome and Playwright WebKit installed.
 Set `VKF_PLAYWRIGHT_MODULE` to the Playwright module path if needed.
-The mobile tests reject requests outside the preview and run all eight
+The mobile tests reject requests outside the preview and run all thirteen
 default programs. Set `VKF_PREVIEW_REPORT` to a new JSONL path to run all
 231 sources in Chromium. Refresh `ran_in_chromium` from the rows without
 errors whenever the compiler, renderer or corpus changes. This records

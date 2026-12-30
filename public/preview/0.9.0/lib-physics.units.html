@@ -1,11 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Physical units · Vektor Flow</title>
-<meta name="description" content="The default physical unit catalog uses the International System of Units (SI)."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<meta name="description" content="Use one set of SI units for lengths, times, masses and forces. The compiler checks that the quantities you add have matching dimensions."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
-<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Physical units</h1><p class="lead">The default physical unit catalog uses the International System of Units (SI).</p>
-<p class="module"><code>.physics.units</code></p></main>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Physical units</h1><p class="lead">Use one set of SI units for lengths, times, masses and forces. The compiler checks that the quantities you add have matching dimensions.</p>
+<h2>Convert centimetres to metres</h2><p>Multiply by a unit to make a length. Divide by the unit you want to display. The same length prints as 1.5 metres and 150 centimetres.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">u:.physics.units
+length:150*u.cm
+:: length/u.m
+:: length/u.cm</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p class="module"><code>.physics.units</code></p></main>
 <footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

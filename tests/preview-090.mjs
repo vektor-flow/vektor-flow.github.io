@@ -160,6 +160,17 @@ for (const engine of [chromium, webkit]) {
       worker.postMessage(document.querySelector('#source').value);
     }));
     assertStress06(events);
+    await page.locator('#program').selectOption({value:'stdlib.html#stdlib-example-31'});
+    await page.locator('#run').click();
+    await page.getByLabel('Response / Input',{exact:true}).waitFor();
+    assert.deepEqual(await page.locator('canvas:visible').evaluateAll(nodes => nodes.map(n => n.getAttribute('aria-label'))),
+      ['Input / Response','Response / Input']);
+    const plots = await page.locator('canvas').evaluateAll(nodes => nodes.map(n => n.toDataURL()));
+    assert.notEqual(plots[0],plots[1]);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('#reset').click();
+    assert.equal(await page.locator('canvas').count(),1);
+    assert.equal(await page.locator('canvas').isVisible(),false);
     await page.locator('#program').selectOption({value:'syntax.html#syntax-example-3'});
     await page.locator('#run').click();
     await page.getByText('Hello World',{exact:true}).waitFor();

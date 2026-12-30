@@ -101,7 +101,7 @@ export function viewport(getMemory, emit) {
             const surface = Boolean(flags & 32768);
             const columns = (flags & 0x3fffffff) >>> 16;
             let endpoints = (flags & 32767) >>> 4;
-            if (count < 1 || count > 1024 || endpoints > 1024) throw new RangeError('Invalid layer extent');
+            if (count < 1 || count > 16384 || endpoints > 1024) throw new RangeError('Invalid layer extent');
             if (columns) {
                 if (!surface || endpoints > 3 || columns < 2 || count % columns || count < 2*columns)
                     throw new RangeError('Invalid grid extent');
@@ -157,10 +157,14 @@ export function viewport(getMemory, emit) {
             emit({kind:'add',window_id:id,layer_id,properties});
             return layer_id;
         },
-        push(id, x, y, title, name, axes = -1) {
+        push(id, x, y, title, name, axes = -1, axisType = 0, gridMode = 0, xLabel = 0, yLabel = 0) {
             if (!emit || id < 1 || id >= next) throw new RangeError('Unknown window');
             const data = new DataView(getMemory().buffer);
             const properties = {};
+            if (axisType) properties.axis_type = string(data, axisType);
+            if (gridMode) properties.grid_mode = string(data, gridMode);
+            if (xLabel) properties.x_label = string(data, xLabel);
+            if (yLabel) properties.y_label = string(data, yLabel);
             if (axes !== -1) {
                 if (axes !== 0 && axes !== 1) throw new RangeError('Invalid show_axes bit');
                 properties.show_axes = !!axes;

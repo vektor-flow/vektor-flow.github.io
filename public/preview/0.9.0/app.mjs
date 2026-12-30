@@ -16,7 +16,7 @@ function stop() {
 function reset() {
   stop();
   sound?.clear();
-  canvas.hidden = true;
+  clearPlots();
   result.textContent = 'Ready';
   editor.value = original;
 }
@@ -43,7 +43,29 @@ if (picker) {
     reset();
   };
 }
+function clearPlots() {
+  canvas.hidden = true;
+  canvas.parentElement.querySelectorAll('canvas[data-window]').forEach(node => node.remove());
+}
 function draw(events) {
+  const windows = new Map();
+  for (const event of events) {
+    if (event.kind === 'add_window') windows.set(event.window_id, []);
+    if (event.kind === 'add' || event.kind === 'push') windows.get(event.window_id).push(event);
+  }
+  const visible = [...windows.values()].filter(items => items.some(e => e.kind === 'add'));
+  if (!visible.length) throw Error('No plot data.');
+  const plots = visible.map((items, i) => {
+    const target = i ? canvas.cloneNode(false) : canvas;
+    if (i) target.dataset.window = String(i+1);
+    drawWindow(target, items);
+    return target;
+  });
+  canvas.after(...plots.slice(1));
+}
+function drawWindow(canvas, events) {
+  const view = events.find(e => e.kind === 'push')?.properties ?? {};
+  canvas.setAttribute('aria-label', [view.x_label,view.y_label].filter(Boolean).join(' / ') || view.title || 'Program plot');
   const lines = events.filter(e => e.kind === 'add').map(e => e.properties.__renderer_line_packet_v2);
   if (!lines.length || lines.some(line => !line || line[8] !== 2))
     throw Error('This preview displays 2D line plots only.');
@@ -58,7 +80,26 @@ function draw(events) {
   ctx.clearRect(0,0,960,480);
   ctx.strokeStyle = '#b7c9c4';
   ctx.lineWidth = 2;
-  ctx.strokeRect(42,42,876,396);
+  if (view.grid_mode?.toLowerCase() === 'lines') {
+    ctx.strokeStyle = '#d7e2df';
+    ctx.beginPath();
+    for (let i=1;i<6;i++) {
+      ctx.moveTo(42+146*i,42); ctx.lineTo(42+146*i,438);
+      ctx.moveTo(42,42+66*i); ctx.lineTo(918,42+66*i);
+    }
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#778c86';
+  if (view.axis_type?.toLowerCase() !== 'open') ctx.strokeRect(42,42,876,396);
+  ctx.save();
+  ctx.fillStyle = '#54766b';
+  ctx.font = '26px sans-serif';
+  ctx.textAlign = 'center';
+  if (view.x_label) ctx.fillText(view.x_label,480,470,860);
+  ctx.translate(28,240);
+  ctx.rotate(-Math.PI/2);
+  if (view.y_label) ctx.fillText(view.y_label,0,0,380);
+  ctx.restore();
   ctx.beginPath();
   if (xmin <= 0 && xmax >= 0) { ctx.moveTo(x(0),42); ctx.lineTo(x(0),438); }
   if (ymin <= 0 && ymax >= 0) { ctx.moveTo(42,y(0)); ctx.lineTo(918,y(0)); }
@@ -79,7 +120,7 @@ function draw(events) {
 run.onclick = () => {
   if (worker) { stop(); result.textContent = 'Stopped'; return; }
   sound?.clear();
-  canvas.hidden = true;
+  clearPlots();
   result.textContent = 'Running…';
   run.textContent = 'Stop';
   worker = new Worker('worker.mjs', {type:'module'});
@@ -94,7 +135,7 @@ run.onclick = () => {
     }
     if (data.viewportEvents) {
       try { draw(data.viewportEvents); }
-      catch (error) { result.textContent = error.message; }
+      catch (error) { clearPlots(); result.textContent = error.message; }
     }
   };
   worker.postMessage(editor.value);

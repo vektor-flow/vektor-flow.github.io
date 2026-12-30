@@ -6,16 +6,21 @@
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
 <main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Core</h1><p class="lead">These operations are part of the language. You can use them without importing a module.</p>
-<h2>Values and operators</h2><p>Bind a number with a colon, combine values with arithmetic operators and print an expression with a double colon.</p><section class="editor" aria-label="Run Vektor Flow">
+<h2>Select characters</h2><p>Positions start at zero. The pin occupies one position. Select both ends of a range, then swap them to read it backwards.</p><section class="editor" aria-label="Run Vektor Flow">
 
 <label for="source">VKF source</label>
-<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">x: 3
-
-:: 2x + 4x^2</textarea>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="6">label: "📍東京"
+:: label.length()
+:: label.0
+:: label.(1..2)
+:: label.(2..1)
+:: label.slice(1,3)</textarea>
 <div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
 <pre id="result" aria-live="polite">Ready</pre>
 <canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
-</section><script type="module" src="app.mjs"></script><p>The result is <samp>42</samp>. Multiplication and powers are evaluated before addition.</p><h2>Control flow</h2><p>Use a match to choose a value. The final line of the match covers the remaining cases.</p><pre><code>alarms: 2
+</section><script type="module" src="app.mjs"></script><p>Each position counts one Unicode scalar. A combining mark counts separately. A dot range includes its last position. The second argument to <code>slice</code> is the first position to leave out.</p><p>For byte offsets, use <code>str.bytes(label)</code>, <code>str.nextbyte(label,0)</code> and <code>str.byteslice(label,4,10)</code>. The label has three scalars and ten UTF-8 bytes.</p><h2>Values and operators</h2><pre><code>x: 3
+
+:: 2x + 4x^2</code></pre><p>The result is <samp>42</samp>. Multiplication and powers are evaluated before addition.</p><h2>Control flow</h2><p>Use a match to choose a value. The final line of the match covers the remaining cases.</p><pre><code>alarms: 2
 status: alarms ??
     0 =&gt; "clear"
     1 =&gt; "one alarm"

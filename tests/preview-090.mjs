@@ -9,7 +9,7 @@ const base = 'https://vkf.test/preview/0.9.0/';
 const sections = {'sound.html':'examples.html','bootstrap.html':'compiler.html', 'optimization.html':'compiler.html',
   'performance.html':'compiler.html', 'notation.html':'background.html', 'numbers.html':'background.html'};
 const catalog = JSON.parse(readFileSync('scripts/library-090.json'));
-assert.equal(Object.keys(catalog).length,39);
+assert.equal(Object.keys(catalog).length,38);
 for (const name of ['units','units.si','physics.units.si','physics.preparation','physics.convex_preparation','physics.runtime']) {
   assert.ok(Object.hasOwn(catalog,name));
   delete catalog[name];
@@ -29,8 +29,7 @@ const lessonOutputs = {
   'lib-interpolation.html':'50',
   'lib-collections.html':'12',
   'lib-stat.html':'12.5',
-  'lib-regex.html':'BK',
-  'lib-utf8.html':'10\n東京'
+  'lib-regex.html':'BK'
 };
 sections['core.html'] = 'stdlib.html';
 for (const name of Object.keys(catalog)) sections['lib-'+name+'.html'] = 'stdlib.html';
@@ -139,7 +138,7 @@ for (const engine of [chromium, webkit]) {
         if (doc==='notation.html') assert.equal(text, '[15, 23, 20]\n[12, 18, 15]');
         if (doc==='syntax.html') assert.equal(text, '42');
         if (doc==='lib-linalg.html') assert.equal(text, '[2, 3]');
-        if (doc==='core.html') assert.equal(text, '42');
+        if (doc==='core.html') assert.equal(text, '3\n📍\n東京\n京東\n東京');
         if (doc==='examples.html' || doc==='studio.html') {
           const ran = await page.locator('#program optgroup').first().locator('option').evaluateAll(nodes => nodes.map(n => n.value));
           const manifest = JSON.parse(readFileSync(root+'/preview-manifest.json'));
@@ -222,7 +221,7 @@ for (const engine of [chromium, webkit]) {
     }
     assert.deepEqual(denied,[]);
     assert.deepEqual(errors,[]);
-    assert.equal(programsRun, 22);
+    assert.equal(programsRun, 21);
     console.log(engine.name(), `${docs.length} pages, ${programsRun} default programs, line packets, edits and rejection passed`);
   } finally { await browser.close(); }
 }

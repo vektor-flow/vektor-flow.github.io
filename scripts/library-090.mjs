@@ -29,8 +29,7 @@ const groups = {
   'Text and data': {
     collections: ['Collections', 'Group named fields in a map or pass values through a queue.'],
     data: ['Data', 'The compiler reserves this namespace for data operations. Its public interface is still under review.'],
-    regex: ['Regular expressions', 'Match text against a fixed pattern and retrieve captures by name or position.'],
-    utf8: ['UTF-8 text', 'Measure byte length, find the next character boundary or extract a slice.']
+    regex: ['Regular expressions', 'Match text against a fixed pattern and retrieve captures by name or position.']
   },
   'Graphics and interaction': {
     ui: ['User interface', 'Set the display mode for a visual program. The available modes depend on the host.'],
@@ -67,11 +66,6 @@ const lessons = {
   regex: ['Read a booking prefix', 'The pattern matches two capital letters followed by digits. The group named prefix captures the letters, so the program prints BK.',
     `r:.regex
 :: r.match("BK2048","(?P<prefix>[A-Z]{2})([0-9]+)").prefix`],
-  utf8: ['Trim a location label', 'The label uses 10 bytes. The pin takes four and each character in 東京 takes three. Start at byte 4 and stop before byte 10 to print the city name.',
-    `u:.utf8
-label:"📍東京"
-:: u.size(label)
-:: u.slice(label,4,10)`],
   physics: ['Move a body', 'The body starts at (1, 0) and travels two units per second to the right. After three seconds, its position is (7, 0). Try changing the duration.',
     `p:.physics
 w:p.World()
@@ -154,8 +148,14 @@ export function addLibrary({pages, sections, notes, topics, programs, escape}) {
   if (remaining.size) throw Error('Unlinked namespaces: '+[...remaining]);
   sections.core = 'stdlib';
   pages.core = ['Core', 'These operations are part of the language. You can use them without importing a module.',
-    'Values and operators', 'Bind a number with a colon, combine values with arithmetic operators and print an expression with a double colon.', programs['syntax.html#syntax-extra-values-and-types-0']];
-  notes.core = '<p>The result is <samp>42</samp>. Multiplication and powers are evaluated before addition.</p><h2>Control flow</h2><p>Use a match to choose a value. The final line of the match covers the remaining cases.</p><pre><code>'+escape(programs['syntax.html#syntax-example-12'])+'</code></pre>';
+    'Select characters', 'Positions start at zero. The pin occupies one position. Select both ends of a range, then swap them to read it backwards.',
+    `label: "📍東京"
+:: label.length()
+:: label.0
+:: label.(1..2)
+:: label.(2..1)
+:: label.slice(1,3)`];
+  notes.core = '<p>Each position counts one Unicode scalar. A combining mark counts separately. A dot range includes its last position. The second argument to <code>slice</code> is the first position to leave out.</p><p>For byte offsets, use <code>str.bytes(label)</code>, <code>str.nextbyte(label,0)</code> and <code>str.byteslice(label,4,10)</code>. The label has three scalars and ten UTF-8 bytes.</p><h2>Values and operators</h2><pre><code>'+escape(programs['syntax.html#syntax-extra-values-and-types-0'])+'</code></pre><p>The result is <samp>42</samp>. Multiplication and powers are evaluated before addition.</p><h2>Control flow</h2><p>Use a match to choose a value. The final line of the match covers the remaining cases.</p><pre><code>'+escape(programs['syntax.html#syntax-example-12'])+'</code></pre>';
   topics.core = [['syntax','Functions and output','Define a function and print its result.'],['notation','Arrays and reductions','Select a diagonal and sum rows.'],['numbers','Number construction','Name the components of a quaternion.']];
   pages.stdlib = ['Standard Library', 'Start with Core for built-in features, or choose a library by subject. Some operations require a native host.'];
   notes.stdlib = '<section class="library"><h2>Core</h2><ul><li><a href="core.html">Built-in language features</a></li></ul></section>'+links.join('');

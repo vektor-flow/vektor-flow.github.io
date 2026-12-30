@@ -55,6 +55,17 @@ const implementation = ['physics.preparation','physics.convex_preparation','phys
 const unitVariants = ['physics.units.si','units','units.si'];
 
 const lessons = {
+  stat: ['Average wait time', 'Two customers waited 10 and 15 minutes. Their mean wait was 12.5 minutes. Add a third time and run the example again.',
+    `s:.stat
+:: s.mean([10,15])`],
+  regex: ['Read a booking prefix', 'The pattern matches two capital letters followed by digits. The group named prefix captures the letters, so the program prints BK.',
+    `r:.regex
+:: r.match("BK2048","(?P<prefix>[A-Z]{2})([0-9]+)").prefix`],
+  utf8: ['Trim a location label', 'The label uses 10 bytes. The pin takes four and each character in 東京 takes three. Start at byte 4 and stop before byte 10 to print the city name.',
+    `u:.utf8
+label:"📍東京"
+:: u.size(label)
+:: u.slice(label,4,10)`],
   physics: ['Move a body', 'The body starts at (1, 0) and travels two units per second to the right. After three seconds, its position is (7, 0). Try changing the duration.',
     `p:.physics
 w:p.World()

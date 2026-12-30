@@ -6,7 +6,15 @@
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
 <main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Statistics</h1><p class="lead">Summarize a sample with a median, a percentile or a measure of spread.</p>
-<p class="module"><code>.stat</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<h2>Average wait time</h2><p>Two customers waited 10 and 15 minutes. Their mean wait was 12.5 minutes. Add a third time and run the example again.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">s:.stat
+:: s.mean([10,15])</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p class="module"><code>.stat</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
 <ul class="members"><li><code>clamp(value:num,lower:num,upper:num)</code></li><li><code>correlation(x:[num:n],y:[num:m])</code></li><li><code>count</code></li><li><code>covariance(x:[num:n],y:[num:m],ddof:num=0)</code></li><li><code>interp(values:[num:n],targets:[num:m])</code></li><li><code>interp(values:[num:n],coordinates:[num:l],targets:[num:m])</code></li><li><code>iqr(values:[num:n])</code></li><li><code>max(values:[num:n])</code></li><li><code>mean</code></li><li><code>median(values:[num:n])</code></li><li><code>min(values:[num:n])</code></li><li><code>mode(values:[num:n])</code></li><li><code>normalize(values:[num:n])</code></li><li><code>percentile(values:[num:n],p:num)</code></li><li><code>ptp(values:[num:n])</code></li><li><code>sign(value:num)</code></li><li><code>std</code></li><li><code>sum</code></li><li><code>sum_i</code></li><li><code>var</code></li><li><code>zscore(values:[num:n])</code></li></ul></main>
 <footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

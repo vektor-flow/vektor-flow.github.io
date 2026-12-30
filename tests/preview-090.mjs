@@ -24,6 +24,12 @@ const physicsOutputs = {
   'lib-physics.vibration.html':'2',
   'lib-physics.supported_contact.html':'2\n2'
 };
+const lessonOutputs = {
+  ...physicsOutputs,
+  'lib-stat.html':'12.5',
+  'lib-regex.html':'BK',
+  'lib-utf8.html':'10\n東京'
+};
 sections['core.html'] = 'stdlib.html';
 for (const name of Object.keys(catalog)) sections['lib-'+name+'.html'] = 'stdlib.html';
 const main = ['syntax.html','stdlib.html','examples.html','studio.html','compiler.html','background.html'];
@@ -46,6 +52,7 @@ for (const engine of [chromium, webkit]) {
       }
       return route.fulfill({path:file, ...(file.endsWith('.mjs') ? {contentType:'text/javascript'} : {})});
     });
+    let programsRun = 0;
     for (const doc of docs) {
       await page.goto(base+doc);
       const menu = page.locator('.site-menu summary');
@@ -61,7 +68,7 @@ for (const engine of [chromium, webkit]) {
           nodes.map(a => a.getAttribute('href'))), Object.keys(physicsOutputs));
         assert.ok(await page.locator('.library a').evaluateAll(nodes => nodes.every(a => a.getBoundingClientRect().height >= 44)));
       }
-      if (doc in physicsOutputs) assert.equal(await page.locator('#run').count(),1);
+      if (doc in lessonOutputs) assert.equal(await page.locator('#run').count(),1);
       if (doc==='lib-physics.rigid.html') {
         assert.match(await page.locator('main').innerText(),/Native host required/);
         assert.equal(await page.locator('#run').count(),0);
@@ -101,6 +108,7 @@ for (const engine of [chromium, webkit]) {
       await nav.waitFor({state:'hidden'}).catch(error => { throw Error(doc+' outside tap: '+error); });
       if (doc==='compiler.html') assert.match(await page.locator('main').innerText(),/compile its own source/);
       if (await page.locator('#run').count()) {
+        programsRun++;
         await page.locator('#run').click();
         await page.waitForFunction(() => !['Ready','Running…'].includes(document.querySelector('#result').textContent));
         const text = (await page.locator('#result').textContent()).trim();
@@ -113,7 +121,7 @@ for (const engine of [chromium, webkit]) {
           await page.locator('#reset').click();
           assert.equal(await player.isVisible(),false);
         }
-        if (doc in physicsOutputs) assert.equal(text, physicsOutputs[doc],doc);
+        if (doc in lessonOutputs) assert.equal(text, lessonOutputs[doc],doc);
         if (doc==='lib-physics.units.html') {
           await page.locator('#source').fill('u:.physics.units\n:: u.m+u.s');
           await page.locator('#run').click();
@@ -142,7 +150,7 @@ for (const engine of [chromium, webkit]) {
       }
     }
     for (const [child, parent] of Object.entries(sections)) {
-      if (parent==='stdlib.html' && !['core.html','lib-linalg.html',...Object.keys(physicsOutputs)].includes(child)) continue;
+      if (parent==='stdlib.html' && !['core.html','lib-linalg.html',...Object.keys(lessonOutputs)].includes(child)) continue;
       await page.goto(base+parent);
       await page.locator(`main a[href="${child}"]`).tap();
       await page.waitForURL(base+child);
@@ -212,6 +220,7 @@ for (const engine of [chromium, webkit]) {
     }
     assert.deepEqual(denied,[]);
     assert.deepEqual(errors,[]);
-    console.log(engine.name(), '47 pages, 17 default programs, line packets, edits and rejection passed');
+    assert.equal(programsRun, 20);
+    console.log(engine.name(), `${docs.length} pages, ${programsRun} default programs, line packets, edits and rejection passed`);
   } finally { await browser.close(); }
 }

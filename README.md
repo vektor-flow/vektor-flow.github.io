@@ -14,7 +14,10 @@ Refresh the preview hashes, then run `python3 scripts/update-latest-preview.py`,
 Run `node tests/preview-090.mjs` with Chrome and Playwright WebKit installed.
 Set `VKF_PLAYWRIGHT_MODULE` to the Playwright module path if needed.
 The mobile tests reject requests outside the preview and run all five
-default programs.
+default programs. Set `VKF_PREVIEW_REPORT` to a new JSONL path to run all
+231 sources in Chromium. Refresh `ran_in_chromium` from the rows without
+errors whenever the compiler, renderer or corpus changes. This records
+execution only. It does not check numerical or visual correctness.
 
 ## Historical release notes
 

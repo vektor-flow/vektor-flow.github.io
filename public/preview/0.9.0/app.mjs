@@ -19,13 +19,22 @@ function reset() {
 }
 document.querySelector('#reset').onclick = reset;
 if (picker) {
-  const programs = await fetch('programs.json').then(response => response.json());
+  const [programs, manifest] = await Promise.all(['programs.json','preview-manifest.json'].map(
+    path => fetch(path).then(response => response.json())));
+  const ran = new Set(manifest.ran_in_chromium);
+  const ready = document.createElement('optgroup');
+  const pending = document.createElement('optgroup');
+  ready.label = 'Runs in this preview';
+  pending.label = 'In development';
   const studio = location.pathname.endsWith('/studio.html');
   for (const [id, source] of Object.entries(programs)) {
     if (studio !== id.startsWith('studio/')) continue;
     const label = id.replace(/^(examples|studio)\//, '').replace('.vkf','').replace('.html#', ' / ');
-    picker.add(new Option(label, id, false, source.trim() === original.trim()));
+    const tested = ran.has(id);
+    const option = new Option(tested ? label : label+' (in development)', id, false, source.trim() === original.trim());
+    (tested ? ready : pending).append(option);
   }
+  picker.append(ready, pending);
   picker.onchange = () => {
     original = programs[picker.value];
     reset();

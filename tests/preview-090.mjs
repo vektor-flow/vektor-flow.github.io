@@ -61,6 +61,10 @@ for (const engine of [chromium, webkit]) {
         if (doc==='syntax.html') assert.equal(text, '42');
         if (doc==='stdlib.html') assert.equal(text, '[2, 3]');
         if (doc==='examples.html' || doc==='studio.html') {
+          const ran = await page.locator('#program optgroup').first().locator('option').evaluateAll(nodes => nodes.map(n => n.value));
+          const manifest = JSON.parse(readFileSync(root+'/preview-manifest.json'));
+          assert.deepEqual(ran, manifest.ran_in_chromium.filter(id => id.startsWith('studio/') === (doc === 'studio.html')));
+          assert.equal(await page.locator('#program').inputValue(), doc === 'studio.html' ? 'studio/curves.vkf' : 'examples/stress/06.vkf');
           assert.equal(text, 'Done');
           assert.ok(await page.locator('canvas').isVisible());
           assert.ok(await page.evaluate(() => document.querySelector('canvas').getContext('2d').getImageData(0,0,960,480).data.some((n,i)=>i%4===3 && n>0)));
@@ -106,7 +110,7 @@ for (const engine of [chromium, webkit]) {
                 plots:plots.length, stdout:data.stdout?.slice(0,200)});
             };
             worker.postMessage(document.querySelector('#source').value);
-          }), undefined);
+          }));
           appendFileSync(process.env.VKF_PREVIEW_REPORT, JSON.stringify({id,...result})+'\n');
         }
       }

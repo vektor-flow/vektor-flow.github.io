@@ -3,6 +3,8 @@ const run = document.querySelector('#run');
 const result = document.querySelector('#result');
 const canvas = document.querySelector('canvas');
 const picker = document.querySelector('#program');
+const player = document.querySelector('#play-sound');
+const sound = player ? (await import('./sound.mjs')).soundPlayer(player,result) : null;
 let original = editor.value;
 let worker, timer;
 function stop() {
@@ -13,6 +15,7 @@ function stop() {
 }
 function reset() {
   stop();
+  sound?.clear();
   canvas.hidden = true;
   result.textContent = 'Ready';
   editor.value = original;
@@ -75,6 +78,7 @@ function draw(events) {
 }
 run.onclick = () => {
   if (worker) { stop(); result.textContent = 'Stopped'; return; }
+  sound?.clear();
   canvas.hidden = true;
   result.textContent = 'Running…';
   run.textContent = 'Stop';
@@ -84,6 +88,10 @@ run.onclick = () => {
   worker.onmessage = ({data}) => {
     stop();
     result.textContent = data.error || data.stdout || 'Done';
+    if (player && !data.error) {
+      try { result.textContent = sound.prepare(data.stdout); }
+      catch (error) { result.textContent = error.message; }
+    }
     if (data.viewportEvents) {
       try { draw(data.viewportEvents); }
       catch (error) { result.textContent = error.message; }

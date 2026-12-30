@@ -9,8 +9,22 @@ mkdirSync(output, {recursive:true});
 const programs = JSON.parse(readFileSync(new URL('../public/preview/0.9.0/programs.json', import.meta.url)));
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const primary = {syntax:'Learn', stdlib:'Standard Library', examples:'Examples', studio:'Studio', compiler:'Compiler', background:'Design'};
-const sections = {bootstrap:'compiler', optimization:'compiler', performance:'compiler', notation:'background', numbers:'background'};
+const sections = {sound:'examples',bootstrap:'compiler', optimization:'compiler', performance:'compiler', notation:'background', numbers:'background'};
 const pages = {
+  sound: ['Sound embedding', 'Turn a series of numbers into audio. The player reads 24,000 samples per second and adjusts the volume for listening.',
+    'Listen to a vibrating steel bar', 'Press Run, then Play. Change the length in the last line from 2 metres to 4 and run again. The pitch drops by an octave. The simulation prints velocity and the player converts it to sound.',
+    `v:.physics.vibration
+simulate(length:num):
+    bar:v.bar(7850,200000000000.0,length,0.0001,0.001,1)
+    matrix:v.transition(bar,1/24000)
+    motion:[0.0,1.0]
+    i:0
+    i<24000?>
+        :: motion.1
+        .motion:v.step(matrix,motion,0)
+        .i+:1
+    0
+simulate(2)`],
   index: ['Vektor Flow', 'A scientific programming language for equations, data and plots. Try a calculation in your browser.',
     'How high does the ball go?', 'A ball leaves the ground at 20 metres per second. With gravity rounded to 10 metres per second squared, this program gives its height after one second. Change 1 to 2 and run it again.',
     'height(t): 20t - 5t^2\n:: height(1)'],
@@ -54,6 +68,8 @@ const topics = {
   notation: [['examples','Plot a formula','See indexed values become a curve.']]
 };
 const notes = {
+  examples: '<p><a href="sound.html">Listen to a simulation</a></p>',
+  sound: '<p>See <a href="lib-physics.vibration.html">Vibration</a> for the mechanical model. Playback uses a velocity pickup and does not model sound propagation through the air.</p>',
   index: '<p>The initial result is <samp>15</samp> metres. At two seconds the ball reaches its peak of <samp>20</samp> metres.</p>',
   syntax: '<p>For <code>f(3)</code>, the two terms are 6 and 36. You should see <samp>42</samp>. Try <code>f(2)</code> for <samp>20</samp>.</p><h2>Name a value</h2><p>Replace the last line with the two lines below. A single colon binds the name. A double colon prints the result.</p><pre><code>input: 3\n:: f(input)</code></pre>',
   'lib-linalg': '<p>The solution is <samp>[2, 3]</samp>. Check the first row by adding 2 and twice 3 to get 8. The prefix in <code>la.solve</code> tells you which module provides the solver.</p>',
@@ -77,7 +93,7 @@ ${picker ? '<label for="program">Program</label><select id="program"></select>' 
 <label for="source">VKF source</label>
 <textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="${Math.min(18,Math.max(5,source.split('\n').length))}">${escape(source)}</textarea>
 <div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
-<pre id="result" aria-live="polite">Ready</pre>
+<pre id="result" aria-live="polite">Ready</pre>${page === 'sound' ? '<button hidden id="play-sound">Play</button>' : ''}
 <canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
 </section><script type="module" src="app.mjs"></script>` : '';
   writeFileSync(join(output, page+'.html'), `<!doctype html>

@@ -1,21 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flow around a cylinder · Vektor Flow</title>
-<meta name="description" content="Find the velocity at a point in a steady, two-dimensional flow around a circular cylinder. This model assumes an incompressible fluid with no viscosity."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<title>Flow and heat transfer · Vektor Flow</title>
+<meta name="description" content="Follow the motion and temperature of gases and liquids as they move between cells and exchange heat with solid surfaces."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
-<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Flow around a cylinder</h1><p class="lead">Find the velocity at a point in a steady, two-dimensional flow around a circular cylinder. This model assumes an incompressible fluid with no viscosity.</p>
-<h2>Compare two points</h2><p>Water approaches at 4 m/s. The cylinder has a radius of 1 m and sits at the origin. At (2, 0) the speed is 3 m/s. At (0, 2) it is 5 m/s. Each result gives the horizontal and vertical components.</p><section class="editor" aria-label="Run Vektor Flow">
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Flow and heat transfer</h1><p class="lead">Follow the motion and temperature of gases and liquids as they move between cells and exchange heat with solid surfaces.</p>
+<h2>Warm a fluid with a solid</h2><p>A wall at 310 K heats a stationary fluid at 300 K. Over a quarter second, 5 joules move from the wall into the fluid. Their different heat capacities give different temperature changes. These are illustrative SI values.</p><section class="editor" aria-label="Run Vektor Flow">
 
 <label for="source">VKF source</label>
-<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">f:.physics.flow
-:: f.cylinder_velocity([2,0],1,4)
-:: f.cylinder_velocity([0,2],1,4)</textarea>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="9">f:.physics.flow
+gas:f.material(2,0,2,2,0)
+cell:f.state(gas,2,[0,0],300)
+h:f.conductance(gas.3,0.5,2,0.5)
+hot:f.wall_flux(gas,cell,[1,0],310,h,0)
+back:f.wall_flux(gas,cell,[-1,0],300,0,0)
+next:f.advance(gas,cell,hot+back,0.25,1)
+:: f.temperature(gas,next)
+:: f.solid_temperature(310,2,hot.4,0.25)</textarea>
 <div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
 <pre id="result" aria-live="polite">Ready</pre>
 <canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
-</section><script type="module" src="app.mjs"></script><p class="module"><code>.physics.flow</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
-<ul class="members"><li><code>cylinder_eulerian_rate(point:[num:2],radius:num,speed:num,density:num)</code></li><li><code>cylinder_material_acceleration(point:[num:2],radius:num,speed:num)</code></li><li><code>cylinder_parcel(initial:[num:2],radius:num,speed:num,time:num,dt:num)</code></li><li><code>cylinder_pressure_gradient(point:[num:2],radius:num,speed:num,density:num)</code></li><li><code>cylinder_velocity(point:[num:2],radius:num,speed:num)</code></li></ul></main>
+</section><script type="module" src="app.mjs"></script><h2>Moving fluid</h2><p>Supply a face direction with two or three components. Use <code>flux</code> to compute what leaves one cell and enters the next. Multiply by face area, sum outward contributions and call <code>advance</code>. The caller supplies the mesh and stable time step. The current wall model handles stationary surfaces.</p><p class="module"><code>.physics.flow</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<ul class="members"><li><code>advance(mat:[num:5],q:[num:5],outflow:[num:5],dt:num,volume:num)</code></li><li><code>conductance(k1:num,d1:num,k2:num,d2:num)</code></li><li><code>cylinder_eulerian_rate(point:[num:2],radius:num,speed:num,density:num)</code></li><li><code>cylinder_material_acceleration(point:[num:2],radius:num,speed:num)</code></li><li><code>cylinder_parcel(initial:[num:2],radius:num,speed:num,time:num,dt:num)</code></li><li><code>cylinder_pressure_gradient(point:[num:2],radius:num,speed:num,density:num)</code></li><li><code>cylinder_velocity(point:[num:2],radius:num,speed:num)</code></li><li><code>flux(mat:[num:5],left:[num:5],right:[num:5],normal:[num:n],distance:num)</code></li><li><code>material(gamma:num,offset:num,cv:num,conductivity:num,viscosity:num)</code></li><li><code>pressure(mat:[num:5],q:[num:5])</code></li><li><code>solid_temperature(temp:num,capacity:num,power:num,dt:num)</code></li><li><code>state(mat:[num:5],density:num,velocity:[num:n],temp:num)</code></li><li><code>temperature(mat:[num:5],q:[num:5])</code></li><li><code>velocity(q:[num:5])</code></li><li><code>wall_flux(mat:[num:5],q:[num:5],normal:[num:n],wall_temp:num,conductance:num,friction:num)</code></li><li><code>with_velocity(mat:[num:5],q:[num:5],velocity:[num:n])</code></li></ul></main>
 <footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
 <script type="module" src="menu.mjs"></script></body></html>

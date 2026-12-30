@@ -19,7 +19,10 @@ const groups = {
     physics: ['Motion and collisions', 'Start with a world. Add a body, give it a velocity and advance the clock to find its new position.'],
     'physics.units': ['Physical units', 'Use one set of SI units for lengths, times, masses and forces. The compiler checks that the quantities you add have matching dimensions.'],
     'physics.optics': ['Light and polarization', 'Predict how much light reaches a detector after it passes through a filter.'],
-    'physics.flow': ['Flow around a cylinder', 'Find the velocity at a point in a steady, two-dimensional flow around a circular cylinder. This model assumes an incompressible fluid with no viscosity.'],
+    'physics.flow': ['Flow and heat transfer', 'Follow the motion and temperature of gases and liquids as they move between cells and exchange heat with solid surfaces.'],
+    'physics.gravity': ['Gravity', 'Find the acceleration towards a mass. Add the contributions of several masses to build a field.'],
+    'physics.electromagnetism': ['Electromagnetism', 'Calculate electric and magnetic fields and follow the motion of a charged particle.'],
+    'physics.vibration': ['Vibration', 'Explore how mass, stiffness and damping change the motion of a solid.'],
     'physics.supported_contact': ['Sliding and rolling', 'Use this model when a wheel or ball stays on a surface and friction changes its speed and spin.'],
     'physics.rigid': ['3D mesh collisions', 'Use this native interface when the shape of a solid matters, for example when a die tumbles onto a table.']
   },
@@ -69,10 +72,29 @@ m:.math
 beam:o.linear(2,0)
 :: o.detector(o.polarizer(beam,0))
 :: o.detector(o.polarizer(beam,m.pi/4))`],
-  'physics.flow': ['Compare two points', 'Water approaches at 4 m/s. The cylinder has a radius of 1 m and sits at the origin. At (2, 0) the speed is 3 m/s. At (0, 2) it is 5 m/s. Each result gives the horizontal and vertical components.',
+  'physics.flow': ['Warm a fluid with a solid', 'A wall at 310 K heats a stationary fluid at 300 K. Over a quarter second, 5 joules move from the wall into the fluid. Their different heat capacities give different temperature changes. These are illustrative SI values.',
     `f:.physics.flow
-:: f.cylinder_velocity([2,0],1,4)
-:: f.cylinder_velocity([0,2],1,4)`],
+gas:f.material(2,0,2,2,0)
+cell:f.state(gas,2,[0,0],300)
+h:f.conductance(gas.3,0.5,2,0.5)
+hot:f.wall_flux(gas,cell,[1,0],310,h,0)
+back:f.wall_flux(gas,cell,[-1,0],300,0,0)
+next:f.advance(gas,cell,hot+back,0.25,1)
+:: f.temperature(gas,next)
+:: f.solid_temperature(310,2,hot.4,0.25)`],
+  'physics.gravity': ['Double the distance', 'The vector points towards a mass of one billion kilograms. Doubling the distance reduces the acceleration to one quarter. The last argument sets the softening length to zero.',
+    `g:.physics.gravity
+a:g.acceleration([1,0],1000000000,0)
+b:g.acceleration([2,0],1000000000,0)
+:: a.0/b.0`],
+  'physics.electromagnetism': ['Turn a charged particle', 'A magnetic field points along the z axis. A single time step rotates the velocity without changing its magnitude. Reverse the sign of the charge per mass to reverse the turn.',
+    `e:.physics.electromagnetism
+:: e.velocity_step([1,0,0],1,[0,0,0],[0,0,2],1)`],
+  'physics.vibration': ['Change the bar length', 'Compare the first longitudinal resonance of two steel bars. Doubling the length halves the frequency. The output is the ratio of the two frequencies.',
+    `v:.physics.vibration
+short:v.bar(7850,200000000000.0,1,0.0001,0.001,1)
+long:v.bar(7850,200000000000.0,2,0.0001,0.001,1)
+:: v.frequency(short)/v.frequency(long)`],
   'physics.supported_contact': ['When does sliding stop?', 'A wheel of radius 1 m starts at 3 m/s with no spin. After one second the centre moves at 2 m/s and the wheel turns at 2 rad/s. The rim speed now matches the travel speed.',
     `c:.physics.supported_contact
 u:.physics.units
@@ -90,6 +112,8 @@ export function addLibrary({pages, sections, notes, topics, programs, escape}) {
   for (const name of [...implementation,...unitVariants]) {
     if (!remaining.delete(name)) throw Error('Review library classification: '+name);
   }
+  notes['lib-physics.vibration'] = '<p><a href="sound.html">Listen to the vibration</a> using a separate sound player.</p>';
+  notes['lib-physics.flow'] = '<h2>Moving fluid</h2><p>Supply a face direction with two or three components. Use <code>flux</code> to compute what leaves one cell and enters the next. Multiply by face area, sum outward contributions and call <code>advance</code>. The caller supplies the mesh and stable time step. The current wall model handles stationary surfaces.</p>';
   notes['lib-physics'] = '<p>For collisions between balls, enable <code>p.rigid_collisions</code> in the world. For a solid described by vertices and faces, see <a href="lib-physics.rigid.html">3D mesh collisions on a native host</a>.</p>';
   notes['lib-physics.rigid'] = '<h2>Native host required</h2><p>The browser preview cannot run mesh simulations. For simple motion or collisions between balls, use <a href="lib-physics.html">a physics world</a>.</p><h2>Model a die and a table</h2><ol><li>Describe the moving die with <code>body</code>, using its vertices, triangular faces, mass and initial motion.</li><li>Describe the stationary table with <code>environment</code>.</li><li>Call <code>prepare</code> with the die, the table and gravity. It checks the geometry and creates the simulation state.</li><li>Pass the state and a duration to <code>step</code>. Read the new position and orientation, then use the returned state for the next step.</li></ol>';
   notes['lib-physics.supported_contact'] = '<h2>Read the inputs</h2><p>The first line of <code>advance</code> gives mass, moment of inertia and radius. The next gives support force, drive force, speed, rotation, spin and duration. The final line sets static and sliding friction to 0.6 and 0.5, then disables rolling and spin resistance.</p>';

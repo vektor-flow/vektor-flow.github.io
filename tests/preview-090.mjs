@@ -6,10 +6,10 @@ const {chromium, webkit} = await import(process.env.VKF_PLAYWRIGHT_MODULE ?? 'pl
 const root = resolve('public/preview/0.9.0');
 const docs = readdirSync(root).filter(f => f.endsWith('.html'));
 const base = 'https://vkf.test/preview/0.9.0/';
-const sections = {'bootstrap.html':'compiler.html', 'optimization.html':'compiler.html',
+const sections = {'sound.html':'examples.html','bootstrap.html':'compiler.html', 'optimization.html':'compiler.html',
   'performance.html':'compiler.html', 'notation.html':'background.html', 'numbers.html':'background.html'};
 const catalog = JSON.parse(readFileSync('scripts/library-090.json'));
-assert.equal(Object.keys(catalog).length,36);
+assert.equal(Object.keys(catalog).length,39);
 for (const name of ['units','units.si','physics.units.si','physics.preparation','physics.convex_preparation','physics.runtime']) {
   assert.ok(Object.hasOwn(catalog,name));
   delete catalog[name];
@@ -18,7 +18,10 @@ const physicsOutputs = {
   'lib-physics.html':'[[7, 0]]',
   'lib-physics.units.html':'1.5\n150',
   'lib-physics.optics.html':'2\n1',
-  'lib-physics.flow.html':'[3, 0]\n[5, 0]',
+  'lib-physics.flow.html':'301.25\n307.5',
+  'lib-physics.gravity.html':'4',
+  'lib-physics.electromagnetism.html':'[0, -1, 0]',
+  'lib-physics.vibration.html':'2',
   'lib-physics.supported_contact.html':'2\n2'
 };
 sections['core.html'] = 'stdlib.html';
@@ -101,6 +104,15 @@ for (const engine of [chromium, webkit]) {
         await page.locator('#run').click();
         await page.waitForFunction(() => !['Ready','Running…'].includes(document.querySelector('#result').textContent));
         const text = (await page.locator('#result').textContent()).trim();
+        if (doc==='sound.html') {
+          assert.equal(text, '24000 samples at 24000 Hz');
+          const player = page.locator('#play-sound');
+          await player.tap();
+          await page.getByRole('button',{name:'Stop sound'}).waitFor();
+          await page.getByRole('button',{name:'Play',exact:true}).waitFor();
+          await page.locator('#reset').click();
+          assert.equal(await player.isVisible(),false);
+        }
         if (doc in physicsOutputs) assert.equal(text, physicsOutputs[doc],doc);
         if (doc==='lib-physics.units.html') {
           await page.locator('#source').fill('u:.physics.units\n:: u.m+u.s');
@@ -189,6 +201,6 @@ for (const engine of [chromium, webkit]) {
     }
     assert.deepEqual(denied,[]);
     assert.deepEqual(errors,[]);
-    console.log(engine.name(), '43 pages, 13 default programs, line packets, edits and rejection passed');
+    console.log(engine.name(), '47 pages, 17 default programs, line packets, edits and rejection passed');
   } finally { await browser.close(); }
 }

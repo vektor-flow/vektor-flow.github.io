@@ -219,12 +219,31 @@
     "validate_vertex(points:[[num:3]:n],faces:[[int:3]:nf],i:int)",
     "vertex(points:[[num:3]:n],index:int)"
   ],
+  "physics.electromagnetism": [
+    "electric_field(displacement:[num:3],charge:num,permittivity:num)",
+    "magnetic_field(displacement:[num:3],element:[num:3],current:num,permeability:num)",
+    "velocity_step(velocity:[num:3],specific_charge:num,electric:[num:3],magnetic:[num:3],dt:num)"
+  ],
   "physics.flow": [
+    "advance(mat:[num:5],q:[num:5],outflow:[num:5],dt:num,volume:num)",
+    "conductance(k1:num,d1:num,k2:num,d2:num)",
     "cylinder_eulerian_rate(point:[num:2],radius:num,speed:num,density:num)",
     "cylinder_material_acceleration(point:[num:2],radius:num,speed:num)",
     "cylinder_parcel(initial:[num:2],radius:num,speed:num,time:num,dt:num)",
     "cylinder_pressure_gradient(point:[num:2],radius:num,speed:num,density:num)",
-    "cylinder_velocity(point:[num:2],radius:num,speed:num)"
+    "cylinder_velocity(point:[num:2],radius:num,speed:num)",
+    "flux(mat:[num:5],left:[num:5],right:[num:5],normal:[num:n],distance:num)",
+    "material(gamma:num,offset:num,cv:num,conductivity:num,viscosity:num)",
+    "pressure(mat:[num:5],q:[num:5])",
+    "solid_temperature(temp:num,capacity:num,power:num,dt:num)",
+    "state(mat:[num:5],density:num,velocity:[num:n],temp:num)",
+    "temperature(mat:[num:5],q:[num:5])",
+    "velocity(q:[num:5])",
+    "wall_flux(mat:[num:5],q:[num:5],normal:[num:n],wall_temp:num,conductance:num,friction:num)",
+    "with_velocity(mat:[num:5],q:[num:5],velocity:[num:n])"
+  ],
+  "physics.gravity": [
+    "acceleration(displacement:[num:n],mass:num,softening:num)"
   ],
   "physics.optics": [
     "ball_lens_ray(height:num,radius:num,index:num,detector_x:num)",
@@ -296,6 +315,14 @@
   ],
   "physics.units": [],
   "physics.units.si": [],
+  "physics.vibration": [
+    "bar(density:num,young:num,length:num,area:num,loss:num,index:int)",
+    "energy(mode:[num:3],motion:[num:2])",
+    "frequency(mode:[num:3])",
+    "oscillator(mass:num,stiffness:num,loss:num)",
+    "step(matrix:[num:4],motion:[num:2],equilibrium:num)",
+    "transition(mode:[num:3],dt:num)"
+  ],
   "random": [
     "clock_seed()",
     "next(seed:num)",

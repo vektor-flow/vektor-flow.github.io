@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound embedding · Vektor Flow</title>
+<meta name="description" content="Turn a series of numbers into audio. The player reads 24,000 samples per second and adjusts the volume for listening."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html">Standard Library</a><a href="examples.html" aria-current="location">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="examples.html">Examples</a><h1>Sound embedding</h1><p class="lead">Turn a series of numbers into audio. The player reads 24,000 samples per second and adjusts the volume for listening.</p>
+<h2>Listen to a vibrating steel bar</h2><p>Press Run, then Play. Change the length in the last line from 2 metres to 4 and run again. The pitch drops by an octave. The simulation prints velocity and the player converts it to sound.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="12">v:.physics.vibration
+simulate(length:num):
+    bar:v.bar(7850,200000000000.0,length,0.0001,0.001,1)
+    matrix:v.transition(bar,1/24000)
+    motion:[0.0,1.0]
+    i:0
+    i&lt;24000?&gt;
+        :: motion.1
+        .motion:v.step(matrix,motion,0)
+        .i+:1
+    0
+simulate(2)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre><button hidden id="play-sound">Play</button>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p>See <a href="lib-physics.vibration.html">Vibration</a> for the mechanical model. Playback uses a velocity pickup and does not model sound propagation through the air.</p></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

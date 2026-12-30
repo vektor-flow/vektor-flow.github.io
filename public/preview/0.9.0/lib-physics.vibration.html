@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibration · Vektor Flow</title>
+<meta name="description" content="Explore how mass, stiffness and damping change the motion of a solid."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Vibration</h1><p class="lead">Explore how mass, stiffness and damping change the motion of a solid.</p>
+<h2>Change the bar length</h2><p>Compare the first longitudinal resonance of two steel bars. Doubling the length halves the frequency. The output is the ratio of the two frequencies.</p><section class="editor" aria-label="Run Vektor Flow">
+
+<label for="source">VKF source</label>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" id="source" rows="5">v:.physics.vibration
+short:v.bar(7850,200000000000.0,1,0.0001,0.001,1)
+long:v.bar(7850,200000000000.0,2,0.0001,0.001,1)
+:: v.frequency(short)/v.frequency(long)</textarea>
+<div class="actions"><button id="run">Run</button><button id="reset">Reset</button></div>
+<pre id="result" aria-live="polite">Ready</pre>
+<canvas hidden width="960" height="480" aria-label="Program plot"></canvas>
+</section><script type="module" src="app.mjs"></script><p><a href="sound.html">Listen to the vibration</a> using a separate sound player.</p><p class="module"><code>.physics.vibration</code></p><h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
+<ul class="members"><li><code>bar(density:num,young:num,length:num,area:num,loss:num,index:int)</code></li><li><code>energy(mode:[num:3],motion:[num:2])</code></li><li><code>frequency(mode:[num:3])</code></li><li><code>oscillator(mass:num,stiffness:num,loss:num)</code></li><li><code>step(matrix:[num:4],motion:[num:2],equilibrium:num)</code></li><li><code>transition(mode:[num:3],dt:num)</code></li></ul></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

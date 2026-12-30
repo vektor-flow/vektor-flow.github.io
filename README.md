@@ -4,13 +4,16 @@
 
 Run `node scripts/preview-090.mjs "$OUT"` with a new directory outside
 `public`. The eight HTML pages reuse the 0.8.0 assets, examples and Studio.
-The preview keeps downloads labeled 0.8.0 and does not package a compiler.
+The compiler page explains the self-hosted builds and their conformance
+checks. The gallery, benchmark results and downloads identify the 0.8.0
+release they use. The preview does not package a compiler.
 
 Run `node tests/preview-090.mjs "$OUT" "$SELF_HOSTED"` with the candidate
 browser package’s `compiler-runtime/playground/self-hosted` directory.
 The test uses Chrome and Playwright WebKit with local request interception.
 Set `VKF_PLAYWRIGHT_MODULE` to the Playwright module path if needed.
-It checks mobile navigation, the overview quaternion and the two curves
+It checks mobile navigation, internal links, release labels, the overview
+quaternion and the two curves
 in `examples/stress/06.vkf`. It does not qualify the remaining gallery.
 
 ## Historical release notes

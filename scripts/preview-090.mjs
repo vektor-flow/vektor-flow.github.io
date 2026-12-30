@@ -43,6 +43,33 @@ q:num(4,i,j,k)
       .replace(/<p>For example, you can start with a measured spectrum,.*?<\/p>/,
         '<p><a href="syntax.html">Write your first program</a>, <a href="examples.html">explore the examples</a> or <a href="studio/index.html">open Studio</a> to inspect a plot.</p>');
   }
+  if (page === 'compiler.html') {
+    const start = html.indexOf('<div class="page-intro">');
+    const end = html.indexOf('</article>', start);
+    if (start < 0 || end < 0) throw Error('Missing compiler article');
+    html = html.slice(0, start).replace(/<meta content="[^"]*" name="description"\/>/,
+      '<meta content="How the VKF compiler rebuilds itself on Linux and WebAssembly." name="description"/>') + `<div class="page-intro">
+<h1>The compiler</h1>
+<p class="page-lead">The 0.9.0 preview compiler is written in Vektor Flow. It can compile its own source on Linux and WebAssembly.</p>
+</div>
+<section class="chapter" id="compiler">
+<h2>How the compiler rebuilds itself</h2>
+<p>A bootstrap starts with a working compiler, called the seed. It builds the next compiler from VKF source. That compiler then builds itself again from the same source.</p>
+<h3>WebAssembly</h3>
+<p>The first build uses a C++ seed. Once the VKF compiler is running, it emits a WebAssembly module for its own source. Running that module on the same source produces identical bytes.</p>
+<h3>Linux x86-64</h3>
+<p>The VKF compiler and a Linux code generator rebuild both tools from VKF source. The compiler emits WebAssembly as an intermediate step. The code generator turns it into native executables. Two successive native rebuilds produced byte-for-byte identical executables for both tools.</p>
+</section>
+<section class="chapter" id="verification">
+<h2>What has been checked?</h2>
+<p>Both builds passed the same 1,339 language tests, including 1,271 output checks and 68 diagnostics. The library and example gallery are still being checked separately.</p>
+<p>The <a href="install.html#downloads">downloads</a> are for version 0.8.0. The earlier compiler grew from a Python parser into a C++ implementation.</p>
+</section>` + html.slice(end);
+  }
+  if (page === 'performance.html') html = html.replace('The downloadable Linux, Windows and WebAssembly compilers',
+    'The 0.8.0 Linux, Windows and WebAssembly compilers');
+  if (page === 'examples.html') html = html.replace('VKF draws curves, surfaces and physical models from equations and data.',
+    'These examples run with the 0.8.0 browser compiler. Testing with the 0.9.0 compiler is in progress.');
   if (page === 'install.html') html = html.replace('<h2>Downloads</h2>', '<h2>Downloads for 0.8.0</h2>');
   writeFileSync(join(output, page), html, {flag: 'wx'});
 }

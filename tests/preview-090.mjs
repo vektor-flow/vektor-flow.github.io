@@ -31,8 +31,21 @@ for (const engine of [chromium, webkit]) {
       if (!file.startsWith(resolve(root) + sep) || !existsSync(file)) return route.abort();
       return route.fulfill({path:file, ...(name.endsWith('.mjs') ? {contentType:'text/javascript'} : {})});
     });
+    const anchors = new Map();
+    const linksToCheck = [];
     for (const doc of docs) {
       await page.goto(base + doc, {waitUntil:'domcontentloaded'});
+      const article = await page.locator('main').innerText();
+      if (doc === 'compiler.html') {
+        assert.match(article, /compile its own source/);
+        assert.match(article, /1,339 language tests/);
+        assert.doesNotMatch(article, /future bootstrap|Bootstrapping plan/);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+      if (doc === 'examples.html' || doc === 'performance.html' || doc === 'install.html')
+        assert.ok(article.slice(0, 500).includes('0.8.0'), doc);
+      anchors.set(doc, await page.locator('[id]').evaluateAll(nodes => nodes.map(n => n.id)));
+      linksToCheck.push(...await page.locator('a[href]').evaluateAll(nodes => nodes.map(n => n.href)));
       const menu = page.locator('.site-menu summary');
       const nav = page.locator('.site-menu nav');
       assert.equal(await page.locator('.release-version').textContent(), '0.9.0 preview');
@@ -56,6 +69,16 @@ for (const engine of [chromium, webkit]) {
       await nav.waitFor();
       await page.locator('main').click({position:{x:5, y:5}});
       await nav.waitFor({state:'hidden'});
+    }
+    for (const href of new Set(linksToCheck)) {
+      const url = new URL(href);
+      if (url.origin !== 'https://vkf.test') continue;
+      const name = url.pathname.slice('/0.9.0/'.length);
+      if (url.pathname.startsWith('/0.9.0/') && anchors.has(name)) {
+        if (url.hash) assert.ok(anchors.get(name).includes(decodeURIComponent(url.hash.slice(1))), href);
+      } else {
+        assert.ok(existsSync('public' + url.pathname.replace(/^\/0\.9\.0\//, '/0.8.0/')), href);
+      }
     }
     await page.goto(base + 'index.html');
     const source = await page.locator('#quaternions pre code').textContent();

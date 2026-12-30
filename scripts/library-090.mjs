@@ -24,7 +24,7 @@ const groups = {
     'physics.electromagnetism': ['Electromagnetism', 'Calculate electric and magnetic fields and follow the motion of a charged particle.'],
     'physics.vibration': ['Vibration', 'Explore how mass, stiffness and damping change the motion of a solid.'],
     'physics.supported_contact': ['Sliding and rolling', 'Use this model when a wheel or ball stays on a surface and friction changes its speed and spin.'],
-    'physics.rigid': ['3D mesh collisions', 'Use this native interface when the shape of a solid matters, for example when a die tumbles onto a table.']
+    'physics.rigid': ['3D mesh collisions', 'Simulate a moving convex solid and a fixed obstacle in the browser. Each mesh consists of vertices and triangular faces.']
   },
   'Text and data': {
     collections: ['Collections', 'Group named fields in a map or pass values through a queue.'],
@@ -49,11 +49,27 @@ const groups = {
 };
 
 // Keep the full compiler inventory, but teach one default units path. The
-// native rigid-body wrapper handles mesh preparation and runtime state.
+// rigid-body solver handles mesh preparation and runtime state.
 const implementation = ['physics.preparation','physics.convex_preparation','physics.runtime'];
 const unitVariants = ['physics.units.si','units','units.si'];
 
 const lessons = {
+  'physics.rigid': ['Track a tetrahedron', 'The tetrahedron moves at constant velocity with gravity off. Run two steps of 0.25 and 0.5 seconds and compare the center positions in metres.',
+    `r:.physics.rigid
+u:.units
+v:[[0,0,0],[1,0,0],[0,1,0],[0,0,1]]
+f:[[0,2,1],[0,1,3],[0,3,2],[1,2,3]]
+p:[0.25,0.25,0.25]*u.m
+q:[0,0,0,1]
+z:[0,0,0]
+a:r.body(v*u.m,f,1*u.kg,0.6,0.6,0.2,p,q,[2,-1,0.5]*u.m/u.s,z/u.s)
+b:r.environment(v*u.m,f,1,1,1,[0,0,-10]*u.m,q)
+s:r.prepare(a,b,z*u.m/u.s^2)
+x:r.step(s,0.25*u.s)
+:: x.position/u.m
+y:r.step(x,0.5*u.s)
+:: y.position/u.m
+status:r.close(y)`],
   interpolation: ['Fade a light', 'Find the brightness halfway from 20 to 80. Change 0.5 to 0.25 to see the brightness a quarter of the way through the fade.',
     `i:.interpolation
 :: i.lerp(20,80,0.5)`],
@@ -125,8 +141,8 @@ export function addLibrary({pages, sections, notes, topics, programs, escape}) {
   }
   notes['lib-physics.vibration'] = '<p><a href="sound.html">Listen to the vibration</a> using a separate sound player.</p>';
   notes['lib-physics.flow'] = '<h2>Moving fluid</h2><p>Supply a face direction with two or three components. Use <code>flux</code> to compute what leaves one cell and enters the next. Multiply by face area, sum outward contributions and call <code>advance</code>. The caller supplies the mesh and stable time step. The current wall model handles stationary surfaces.</p>';
-  notes['lib-physics'] = '<p>For collisions between balls, enable <code>p.rigid_collisions</code> in the world. For a solid described by vertices and faces, see <a href="lib-physics.rigid.html">3D mesh collisions on a native host</a>.</p>';
-  notes['lib-physics.rigid'] = '<h2>Native host required</h2><p>The browser preview cannot run mesh simulations. For simple motion or collisions between balls, use <a href="lib-physics.html">a physics world</a>.</p><h2>Model a die and a table</h2><ol><li>Describe the moving die with <code>body</code>, using its vertices, triangular faces, mass and initial motion.</li><li>Describe the stationary table with <code>environment</code>.</li><li>Call <code>prepare</code> with the die, the table and gravity. It checks the geometry and creates the simulation state.</li><li>Pass the state and a duration to <code>step</code>. Read the new position and orientation, then use the returned state for the next step.</li></ol>';
+  notes['lib-physics'] = '<p>For collisions between balls, enable <code>p.rigid_collisions</code> in the world. For a solid described by vertices and faces, see <a href="lib-physics.rigid.html">3D mesh collisions</a>.</p>';
+  notes['lib-physics.rigid'] = '<h2>Follow the motion</h2><p>The vertices in <code>v</code> and the face indices in <code>f</code> define both shapes. The fixed obstacle sits ten metres below the origin. Change the velocity in <code>body</code> to see how far the tetrahedron moves.</p><p>Pass the most recent state to <code>step</code>. Each step advances the same world, so an earlier state cannot restart it. Call <code>close</code> on the final state.</p>';
   notes['lib-physics.supported_contact'] = '<h2>Read the inputs</h2><p>The first line of <code>advance</code> gives mass, moment of inertia and radius. The next gives support force, drive force, speed, rotation, spin and duration. The final line sets static and sliding friction to 0.6 and 0.5, then disables rolling and spin resistance.</p>';
   const links = Object.entries(groups).map(([group, entries]) => {
     const items = Object.entries(entries).map(([name, [title, description]]) => {
@@ -140,7 +156,6 @@ export function addLibrary({pages, sections, notes, topics, programs, escape}) {
         notes[id] += `<h2>Reference</h2><p>Entries without parameters show the name only. Support varies by target.</p>
 <ul class="members">${members.map(sig => `<li><code>${escape(sig)}</code></li>`).join('')}</ul>`;
       }
-      if (name === 'physics.rigid') return '';
       return `<li><a href="${id}.html"><span>${title}</span><code>.${name}</code></a></li>`;
     });
     return `<section class="library"><h2>${group}</h2><ul>${items.join('')}</ul></section>`;

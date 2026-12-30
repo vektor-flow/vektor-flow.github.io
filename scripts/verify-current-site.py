@@ -39,6 +39,7 @@ assert re.fullmatch('[a-f0-9]{64}',pin['source_sha256'])
 assert pin['files']=={str(p.relative_to(candidate)):hashlib.sha256(p.read_bytes()).hexdigest()
                      for p in candidate.rglob('*') if p.is_file() and p.name!='preview-manifest.json'}
 assert pin['files']['compiler.wasm'] in (candidate/'worker.mjs').read_text()
+assert pin['files']['physics-replay-base.wasm'] in (candidate/'rigid.mjs').read_text()
 assert len(json.loads((candidate/'programs.json').read_text()))==231
 for p in [*candidate.glob('*.html'), *candidate.glob('*.mjs'), *root.glob('*.html')]:
  assert not re.search(r'download|0\.[78]\.\d',p.read_text(),re.I),p
@@ -101,7 +102,7 @@ for p in root.rglob('*'):
  rel=str(p.relative_to(root))
  if rel.startswith(('preview/0.7.5/','0.8.0/')):continue
  assert not rel.startswith(('runtimes/','previews/0.','releases/','generated/','reference/','downloads/current/','playground/artifacts/')),rel
- if p.suffix=='.wasm':assert rel in {'preview/0.9.0/compiler.wasm','playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
+ if p.suffix=='.wasm':assert rel in {'preview/0.9.0/compiler.wasm','preview/0.9.0/physics-replay-base.wasm','playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
  if p.suffix=='.html':
   s=p.read_text();assert not re.search(r'(?:Version |data-release-version=")[0-9]+\.[0-9]+\.[0-9]+',s),rel
 class Links(HTMLParser):

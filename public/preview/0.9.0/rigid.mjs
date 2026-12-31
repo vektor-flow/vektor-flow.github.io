@@ -51,11 +51,32 @@ export function meshProperties(vertices, faces, mass) {
   return {mass,volume,center_of_mass,inertia_tensor,geometry:{vertices,faces}};
 }
 
-export function bindRigidMesh(world, packNormalSessionInput, memory) {
+// Keep a shared prefix per branch, never a full copy of every prior history.
+// Solver storage is private to this guest and may grow during the call.
+function replayState(module, description, history) {
+  const count = history?.count ?? 0;
+  if (count > 1000000) throw new RangeError('Rigid replay history too long');
+  const bytes = 8*(description.length+count+15);
+  const base = module._malloc(bytes);
+  if (!base || base%8 || base+bytes > module.HEAPU8.length)
+    throw new RangeError('Rigid replay allocation failed');
+  try {
+    const durations = base/8+description.length, output = durations+count;
+    module.HEAPF64.set(description,base/8);
+    for (let node=history;node;node=node.parent)
+      module.HEAPF64[durations+node.count-1] = node.dt;
+    module.ccall('vkf_normal_physics_replay_si',null,Array(5).fill('number'),
+      [base,description.length,durations*8,count,output*8]);
+    return module.HEAPF64.slice(output,output+15);
+  } finally { module._free(base); }
+}
+
+export function bindRigidMesh(world, packNormalSessionInput, memory, packReplay, replay) {
   const handles = new Map(), views = [[20,0,32],[40,3,3],[44,6,4],[48,10,3],[52,13,3],[56,16,16]];
+  const replayViews = [[20,2,3],[24,5,4],[28,9,3],[32,12,3]];
   let sequence = 0;
   return function mesh(op, frame, argc, reserved) {
-    const required = [0,10,7,3,2,1][op];
+    const required = [0,10,7,3,2,1,10,2][op];
     if (!required || reserved || argc < required || argc > required+(op<3?2:0))
       throw new TypeError('Invalid rigid mesh request');
     const data = new DataView(memory().buffer);
@@ -77,14 +98,18 @@ export function bindRigidMesh(world, packNormalSessionInput, memory) {
       const p = ptr(slot+8);
       if (width === -3) return p;
       if (width < 1 || width > 4095) throw new RangeError('Invalid mesh width');
-      if (op < 3 && i < 2) {
+      if ((op < 3 || op === 6) && i < 2) {
         if (width%3) throw new RangeError('Expected mesh triples');
         return Array.from({length:width/3},(_,k) =>
           [real(p+48*k),real(p+48*k+16),real(p+48*k+32)]);
       }
       return Array.from({length:width},(_,k) => real(p+k*16));
     });
-    if (op < 3) {
+    let description;
+    if (op < 3 || op === 6) {
+      // Replay has one friction coefficient for both static and dynamic contact.
+      const gravity = op === 6 ? args.pop() : null;
+      if (op === 6) args.splice(4,0,args[3]);
       if (op === 2) {
         args.splice(2,0,1);
         args.splice(8,0,[0,0,0],[0,0,0]);
@@ -96,17 +121,40 @@ export function bindRigidMesh(world, packNormalSessionInput, memory) {
         throw new RangeError('Invalid rigid contact material');
       const geometry = {...meshProperties(points,faces,mass),material:{mu_s,mu_d,restitution}};
       const initial = {position,orientation,velocity,omega};
-      handles.set(++sequence,{op,value:{geometry,initial,rolling_friction,spinning_friction}});
-      put(frame,sequence);
-      return frame;
+      if (op < 3) {
+        handles.set(++sequence,{op,value:{geometry,initial,rolling_friction,spinning_friction}});
+        put(frame,sequence);
+        return frame;
+      }
+      description = packReplay({geometry,initial,gravity},[]).description;
     }
     const lookup = (address,kind) => {
       const entry = handles.get(ptr(address));
       if (entry?.op !== kind) throw new TypeError('Invalid or closed rigid resource');
       return entry.value;
     };
-    let id,state;
-    if (op === 3) {
+    const edited = (p,state,fields) => fields.some(([offset,start,n]) => {
+      const base = ptr(p+offset);
+      for (let k=0;k<n;k++) if (real(base+k*16) !== state[start+k]) return true;
+      return false;
+    });
+    let id,state,history = null;
+    if (op >= 6) {
+      if (op === 7) {
+        const [p,dt] = args, previous = lookup(p,6);
+        if (real(p+4) !== previous.state[1] || edited(p,previous.state,replayViews))
+          throw new RangeError('Edited rigid replay snapshot');
+        if (dt < 0) throw new RangeError('Expected nonnegative rigid duration');
+        description = previous.description;
+        history = previous.history;
+        if (dt > 0) history = {dt,parent:history,count:(history?.count ?? 0)+1};
+      }
+      state = replay(description,history);
+      if (state.length !== 15 || state[0] || !state.every(Number.isFinite))
+        throw new RangeError('Invalid rigid replay result');
+      id = ++sequence;
+      handles.set(id,{op:6,value:{description,history,state}});
+    } else if (op === 3) {
       const request = {body:lookup(args[0],1),environment:lookup(args[1],2),gravity:args[2]};
       const {status,resource} = world.open(packNormalSessionInput(request));
       if (status) throw new RangeError('Invalid or unsupported rigid mesh pair');
@@ -118,11 +166,7 @@ export function bindRigidMesh(world, packNormalSessionInput, memory) {
       id = ptr(p);
       const current = world.snapshot(resource);
       if (current[0] || real(p+4) !== current[1] || real(p+24) !== current[2] ||
-          views.some(([offset,start,n]) => {
-            const base = ptr(p+offset);
-            for (let k=0;k<n;k++) if (real(base+k*16) !== current[start+k]) return true;
-            return false;
-          })) throw new RangeError('Invalid or stale rigid state');
+          edited(p,current,views)) throw new RangeError('Invalid or stale rigid state');
       if (op === 5) {
         handles.delete(id);
         return world.closeSession(resource);
@@ -132,8 +176,8 @@ export function bindRigidMesh(world, packNormalSessionInput, memory) {
     if (state[0] || !state.every(Number.isFinite)) throw new RangeError('Rigid solver failed');
     put(frame,id);
     number(frame+4,state[1]);
-    number(frame+24,state[2]);
-    for (const [offset,start] of views) put(frame+offset,frame+64+start*16);
+    if (op < 6) number(frame+24,state[2]);
+    for (const [offset,start] of op >= 6 ? replayViews : views) put(frame+offset,frame+64+start*16);
     state.forEach((value,i) => number(frame+64+i*16,value));
     return frame;
   };
@@ -159,7 +203,7 @@ export async function openRigidMesh(root, memory, signal) {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
   if (Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('') !== wasmHash)
     throw new Error('Rigid solver identity mismatch');
-  const [{default:create},{createNormalWorldTransport},{packNormalSessionInput}] = await Promise.all([
+  const [{default:create},{createNormalWorldTransport},{packNormalSessionInput,packNormalReplayInput}] = await Promise.all([
     import(new URL('physics-replay-base.mjs?sha256=b1ad2ececf397549e846cb5afce9183b2c0b9a722140543bf170472316696767',root)),
     import(new URL('normal-world-owner.mjs?sha256=030e0412b4ccc68dc2735dca2ad0cf15d2d7c2d9f8a91194b1199e2820de5e31',root)),
     import(new URL('normal-physics-input.mjs?sha256=8a956386e769b7b2e00e0c068a311db6d8bbaaa3b56d00a6c3071b2a2ebce78c',root))
@@ -170,5 +214,15 @@ export async function openRigidMesh(root, memory, signal) {
     try { module.ccall('vkf_normal_physics_world_dispose',null,[],[]); }
     finally { invalidate(); }
   },{signal});
-  return {mesh:bindRigidMesh(world,packNormalSessionInput,memory),close:()=>world.close()};
+  let closed = false;
+  const mesh = bindRigidMesh(world,packNormalSessionInput,memory,packNormalReplayInput,
+    (description,history)=>replayState(module,description,history));
+  return {
+    mesh(...args) {
+      if (closed) throw new TypeError('Rigid solver closed');
+      signal?.throwIfAborted();
+      return mesh(...args);
+    },
+    close() { closed = true; world.close(); }
+  };
 }

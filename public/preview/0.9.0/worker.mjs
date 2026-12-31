@@ -8,7 +8,7 @@ self.onmessage = async ({data:source}) => {
     const binary = await response.arrayBuffer();
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', binary));
     if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !==
-        '55ecf87ccdd592ca12a2bbc416ee0b4a0589144c2a4dc6e187ff6e6c58e5c829')
+        '7134de1dd6c139fd183afdefd31ee81c6612d40a6dc93a7155b181c798411360')
       throw Error('Preview compiler changed. Refresh this page.');
     const compiler = await WebAssembly.compile(binary);
     const bytes = compileSource(compiler, source);
@@ -38,7 +38,7 @@ async function run(bytes) {
   });
   let memory;
   const usesMesh = WebAssembly.Module.imports(guest).some(i => i.module === 'vkf.physics');
-  const rigid = usesMesh ? await (await import('./rigid.mjs?sha256=2d088680e52dc1abae3c29de58bdeb55a433ce2fde58f9df44137f5c17f26f57'))
+  const rigid = usesMesh ? await (await import('./rigid.mjs?sha256=29b714e46f4f00c51f396aa5c396f599cb3a27740684c4c78074922cbd6f4df0'))
     .openRigidMesh(new URL('./', import.meta.url), () => memory) : undefined;
   try {
     const instance = new WebAssembly.Instance(guest, {

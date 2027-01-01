@@ -1,0 +1,99 @@
+\documentclass{article}
+\usepackage{amsmath,tikz}
+\title{How a pendulum swings}
+\author{Vektor Flow}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The model}\label{model}
+
+A small weight hangs from a light rod of length $\ell$ and swings without
+friction. Let $\theta$ be the angle from the vertical in
+Figure~\ref{rod}. Huygens~\cite{huygens} already knew that small swings
+all take the same time. Change a word here and watch the page follow.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\fill[gray!30] (-2,0) rectangle (2,0.2);
+\draw[thick] (-2,0) -- (2,0);
+\draw[dashed] (0,0) -- (0,-3.2);
+\draw[thick] (0,0) -- (1.5,-2.6);
+\fill[blue!60] (1.5,-2.6) circle (0.2);
+\draw[->,red,thick] (1.5,-2.8) -- (1.5,-3.7) node[right] {$mg$};
+\draw (0,-1) arc (-90:-60:1);
+\node at (0.32,-1.25) {$\theta$};
+\node at (1.05,-1.2) {$\ell$};
+\begin{scope}[xshift=4cm,yshift=-1.7cm]
+\draw[->] (0,0) -- (5,0) node[right] {$t$};
+\draw[->] (0,-1.4) -- (0,1.5) node[above] {$\theta$};
+\draw[blue,thick] plot[smooth,domain=0:4.7,samples=40]
+  (\x,{1.1*cos(2.7*\x r)});
+\draw[red,dashed] plot[smooth,domain=0:4.7,samples=40]
+  (\x,{1.1*exp(-0.35*\x)*cos(2.7*\x r)});
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the rod and the weight. Right: the angle over time, without
+friction in blue and with friction in red.}\label{rod}
+\end{figure}
+
+Newton's second law along the arc gives the equation of motion
+\begin{equation}\label{motion}
+\frac{d^2\theta}{dt^2} + \frac{g}{\ell}\sin\theta = 0 .
+\end{equation}
+
+\section{Small swings}
+
+For small angles $\sin\theta\approx\theta$, and \eqref{motion} has the
+solution $\theta(t)=\theta_0\cos(\omega t)$ with
+\begin{align}
+\omega &= \sqrt{\frac{g}{\ell}}, &
+T_0 &= \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{\ell}{g}} .
+\end{align}
+The period $T_0$ does not depend on the starting angle $\theta_0$.
+
+\section{Large swings}
+
+Energy is conserved, so the speed follows from the height alone:
+\begin{equation}
+\frac12\left(\frac{d\theta}{dt}\right)^{2}
+  = \frac{g}{\ell}\left(\cos\theta-\cos\theta_0\right).
+\end{equation}
+Separate the variables and integrate over a quarter of a swing. With
+$k=\sin(\theta_0/2)$ the exact period is an elliptic integral,
+\begin{equation}\label{exact}
+T = 4\sqrt{\frac{\ell}{g}}\int_0^{\pi/2}
+    \frac{d\varphi}{\sqrt{1-k^2\sin^2\varphi}}
+  = T_0\sum_{n=0}^{\infty}
+    \left(\frac{(2n)!}{2^{2n}(n!)^2}\right)^{2}k^{2n}.
+\end{equation}
+
+The first terms of \eqref{exact} show how slowly the period grows:
+\begin{equation}
+T \approx T_0\left(1+\frac{\theta_0^2}{16}
+  +\frac{11\,\theta_0^4}{3072}\right).
+\end{equation}
+
+\begin{center}
+\begin{tabular}{rrr}
+\hline
+$\theta_0$ & $T/T_0$ & longer by \\
+\hline
+$10^\circ$ & 1.0019 & 0.2\% \\
+$30^\circ$ & 1.0174 & 1.7\% \\
+$60^\circ$ & 1.0732 & 7.3\% \\
+$90^\circ$ & 1.1803 & 18.0\% \\
+\hline
+\end{tabular}
+\end{center}
+
+The sum is easy to evaluate, and the textbook by Landau and
+Lifshitz~\cite{landau} derives it in a few lines.
+
+\begin{thebibliography}{9}
+\bibitem{huygens} C. Huygens, \emph{Horologium Oscillatorium}, Paris, 1673.
+\bibitem{landau} L. D. Landau and E. M. Lifshitz, \emph{Mechanics}, 3rd ed.,
+Butterworth-Heinemann, 1976.
+\end{thebibliography}
+\end{document}

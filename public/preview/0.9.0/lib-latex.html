@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live LaTeX · Vektor Flow</title>
+<meta name="description" content="Type in the code and the page follows almost at once. The TeX engine is written in VKF and runs in your browser."><link rel="stylesheet" href="preview.css"><link rel="icon" href="data:,"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header><a class="brand" href="index.html">Vektor Flow <span class="release-version">0.9.0 preview</span></a>
+<details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
+<main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Live LaTeX</h1><p class="lead">Type in the code and the page follows almost at once. The TeX engine is written in VKF and runs in your browser.</p>
+<link rel="stylesheet" href="latex/page.css"><section class="live-tex" aria-label="Live LaTeX">
+<div class="bar"><label>Paper <select><option value="pendulum.tex">Short, with a drawing</option><option value="long">Long, 150 sections</option></select></label><span class="count"></span><span class="time"></span></div>
+<div class="split"><div class="code"><pre aria-hidden="true"></pre><textarea aria-label="LaTeX code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div><div class="pages"><canvas aria-label="Typeset pages"></canvas><p class="note" hidden></p></div></div>
+</section>
+<h2>Read along</h2><p>Drag the pages and the code follows to the same place. A quick flick keeps the pages moving, and a touch stops them. Pinch to zoom and turn. On a computer, scroll to move and hold Ctrl to zoom.</p>
+<h2>The time shown</h2><p>The clock starts when your browser reports the change and stops when the graphics card has drawn it. Changes inside a drawing take longer, because the whole drawing is typeset again.</p>
+<h2>What works today</h2><p>The pages show text, mathematics, tables and TikZ line drawings. Images and colour gradients are not shown yet. You can load common packages such as <code>booktabs</code>, <code>geometry</code>, <code>hyperref</code> and <code>pgfplots</code>. The pages need a browser with WebGPU.</p>
+<p><a href="latex/NOTICE.txt">Licences of the included TeX files and fonts</a></p>
+<script>window.Prism={manual:true}</script><script src="latex/prism-core.js"></script><script type="module" src="latex/page.mjs"></script></main>
+<footer><nav aria-label="More"><a href="index.html">Overview</a><a href="performance.html">Verification</a></nav></footer>
+<script type="module" src="menu.mjs"></script></body></html>

@@ -34,6 +34,7 @@ const lessonOutputs = {
 };
 sections['core.html'] = 'stdlib.html';
 for (const name of Object.keys(catalog)) sections['lib-'+name+'.html'] = 'stdlib.html';
+sections['lib-latex.html'] = 'stdlib.html';
 const main = ['syntax.html','stdlib.html','examples.html','studio.html','compiler.html','background.html'];
 assert.deepEqual(docs.sort(), ['index.html', ...main, ...Object.keys(sections)].sort());
 assert.equal(Object.keys(JSON.parse(readFileSync(root+'/programs.json'))).length, 231);
@@ -78,7 +79,11 @@ for (const engine of [chromium, webkit]) {
         assert.doesNotMatch(await page.locator('main').innerText(),/Native host required/);
         assert.equal(await page.locator('#run').count(),1);
       }
-      if (doc.startsWith('lib-')) {
+      if (doc === 'lib-latex.html') {
+        // Without a graphics card the code shows and the page says what is missing.
+        await page.waitForFunction(() => document.querySelectorAll('.live-tex pre .function').length > 50);
+        await page.waitForFunction(() => /WebGPU/.test(document.querySelector('.live-tex .note').textContent));
+      } else if (doc.startsWith('lib-')) {
         const name = doc.slice(4,-5);
         assert.equal(await page.locator('.module code').textContent(), '.'+name);
         assert.deepEqual(await page.locator('.members code').allTextContents(),catalog[name]);
@@ -94,7 +99,7 @@ for (const engine of [chromium, webkit]) {
       assert.doesNotMatch(await page.content(), /download|0\.8\.0|0\.7\.5/i);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),doc);
       for (const href of await page.locator('a[href]').evaluateAll(nodes => nodes.map(n => n.href))) {
-        assert.ok(href.startsWith(base) && docs.includes(new URL(href).pathname.split('/').pop()), href);
+        assert.ok(href === base+'latex/NOTICE.txt' || href.startsWith(base) && docs.includes(new URL(href).pathname.split('/').pop()), href);
       }
       assert.equal(await nav.isVisible(), false);
       await menu.tap();

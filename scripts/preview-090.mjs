@@ -80,6 +80,20 @@ const notes = {
   performance: '<h2>Repeatable builds</h2><p>Successive rebuilds must produce identical bytes for each target. That tells us the build repeats. The language tests check whether the programs it produces behave correctly.</p><h2>Browser support</h2><p>The gallery groups programs by whether they ran in Chromium. A run alone cannot establish that every number or image is correct. The preview currently draws 2D line plots.</p>'
 };
 addLibrary({pages, sections, notes, topics, programs, escape});
+// The live LaTeX example. Its engine and files come from scripts/latex-090.mjs.
+sections['lib-latex'] = 'stdlib';
+pages['lib-latex'] = ['Live LaTeX', 'Type in the code and the page follows almost at once. The TeX engine is written in VKF and runs in your browser.'];
+notes['lib-latex'] = `<link rel="stylesheet" href="latex/page.css"><section class="live-tex" aria-label="Live LaTeX">
+<div class="bar"><label>Paper <select><option value="pendulum.tex">Short, with a drawing</option><option value="long">Long, 150 sections</option></select></label><span class="count"></span><span class="time"></span></div>
+<div class="split"><div class="code"><pre aria-hidden="true"></pre><textarea aria-label="LaTeX code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div><div class="pages"><canvas aria-label="Typeset pages"></canvas><p class="note" hidden></p></div></div>
+</section>
+<h2>Read along</h2><p>Drag the pages and the code follows to the same place. A quick flick keeps the pages moving, and a touch stops them. Pinch to zoom and turn. On a computer, scroll to move and hold Ctrl to zoom.</p>
+<h2>The time shown</h2><p>The clock starts when your browser reports the change and stops when the graphics card has drawn it. Changes inside a drawing take longer, because the whole drawing is typeset again.</p>
+<h2>What works today</h2><p>The pages show text, mathematics, tables and TikZ line drawings. Images and colour gradients are not shown yet. You can load common packages such as <code>booktabs</code>, <code>geometry</code>, <code>hyperref</code> and <code>pgfplots</code>. The pages need a browser with WebGPU.</p>
+<p><a href="latex/NOTICE.txt">Licences of the included TeX files and fonts</a></p>
+<script>window.Prism={manual:true}</script><script src="latex/prism-core.js"></script><script type="module" src="latex/page.mjs"></script>`;
+notes.stdlib = notes.stdlib.replace('<h2>Graphics and interaction</h2><ul>', '$&<li><a href="lib-latex.html"><span>Live LaTeX</span><code>LaTeX</code></a></li>');
+if (!notes.stdlib.includes('lib-latex.html')) throw Error('Live LaTeX is not linked');
 for (const [page, [title, intro, heading, body, source]] of Object.entries(pages)) {
   const links = Object.entries(primary).map(([id,label]) =>
     `<a href="${id}.html"${id === page ? ' aria-current="page"' : id === sections[page] ? ' aria-current="location"' : ''}>${label}</a>`).join('');

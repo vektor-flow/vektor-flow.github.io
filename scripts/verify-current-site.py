@@ -102,7 +102,7 @@ for p in root.rglob('*'):
  rel=str(p.relative_to(root))
  if rel.startswith(('preview/0.7.5/','0.8.0/')):continue
  assert not rel.startswith(('runtimes/','previews/0.','releases/','generated/','reference/','downloads/current/','playground/artifacts/')),rel
- if p.suffix=='.wasm':assert rel in {'preview/0.9.0/compiler.wasm','preview/0.9.0/physics-replay-base.wasm','playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
+ if p.suffix=='.wasm':assert rel in {'preview/0.9.0/compiler.wasm','preview/0.9.0/latex/live.wasm','preview/0.9.0/physics-replay-base.wasm','playground/canonical/compiler.wasm','vf-ui/artifacts/vkf-symbolic-kernel.wasm'},rel
  if p.suffix=='.html':
   s=p.read_text();assert not re.search(r'(?:Version |data-release-version=")[0-9]+\.[0-9]+\.[0-9]+',s),rel
 class Links(HTMLParser):

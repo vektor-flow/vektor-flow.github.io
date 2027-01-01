@@ -3,6 +3,8 @@
 // added for the engine only.
 // Messages out: {page, w, h, data, shapes, at}, {spot}, {pages}, {line}, {error}.
 import {Live} from './live.mjs';import {Fonts} from './fonts.mjs';import {Shapes} from './shapes.mjs';import {Pictures} from './picture.mjs';import {closers} from './closers.mjs';
+import {host,toHex} from './host.mjs';
+let capture;
 const SLICE=4,port=globalThis;
 let live,pictures,shapes,sent=[],below=null,next=null,timer=false,edit=null;
 // A worker may wait for a file. The engine reads files while it runs.
@@ -18,7 +20,32 @@ async function start({base,inputs,pack}){
   const [module,packed]=await Promise.all([WebAssembly.compileStreaming(fetch(base+'live.wasm')),pack?unpack(base+pack):new Map()]),get=u=>packed.get(u.slice(base.length))??load(u);
   const files=lazy(n=>get(base+'assets/'+encodeURIComponent(n))),trees=lazy(p=>get(base+'tree/'+p)),found=lazy(n=>get(base+'find/'+n));
   const tree=p=>{const d=trees.get(p);if(!d)throw new Error('missing '+p);return d};
-  live=new Live(module,{files,tree,env:{VKF_TEX_INDEX:'texmf.idx',VKF_TEX_INPUTS:inputs.join('\n'),VKF_TEX_INPUT_BYTES:'5000000'},log(t){message=t},onPage:show});
+  const env={VKF_TEX_INDEX:'texmf.idx',VKF_TEX_INPUTS:inputs.join('\n'),VKF_TEX_INPUT_BYTES:'5000000'};
+  live=new Live(module,{files,tree,env,log(t){message=t},onPage:show});
+  // Run the same module through PDF shipout in a fresh instance. The editor
+  // stops before this point and retains its own incremental state.
+  capture=text=>{
+    const source=new TextEncoder().encode(text),dec=new TextDecoder();
+    const inputs={get(name){
+      if(name==='paper.tex')return source;
+      if(/\.(pfb|enc)\.hex$/.test(name)){
+        const font=found.get(name.slice(0,-4));if(font)return toHex(font);
+      }
+      return files.get(name);
+    }};
+    const asset=path=>(/\.(pfb|map|enc)$/.test(path)&&found.get(path.split('/').pop()))||tree(path);
+    const h=host({files:inputs,tree:asset,env:{...env,VKF_TEX_FILE:'paper.tex'},hooks:{write:name=>name.startsWith('@')}});
+    h.imports['vkf.io'].file_i32=(ptr,len,cell,path)=>{
+      // No replacement tail at a live save point.
+      if(dec.decode(h.str(path))==='@mark')h.view().setInt32(ptr+4*(Number(cell)+1),-1,true);
+      return 1;
+    };
+    const x=new WebAssembly.Instance(module,h.imports);h.bind(x);
+    x.exports.allocate(x.exports.reserve.value);x.exports._start();
+    const parts=h.out.get('paper.pdf');
+    if(!parts?.length)throw Error('No pages produced');
+    return new Blob(parts,{type:'application/pdf'});
+  };
   live.budget=SLICE;shapes=new Shapes();pictures=new Pictures(live,new Fonts(n=>found.get(n)),shapes);
 }
 let message='',fix=null,now=null;
@@ -117,12 +144,20 @@ const channel=new MessageChannel();channel.port1.onmessage=step;
 const wake=()=>{if(!timer){timer=true;channel.port2.postMessage(0)}};
 port.onmessage=async({data})=>{
   if(data.base){await start(data);port.postMessage({ready:true})}
+  if(data.capture!==undefined){
+    try{
+      const text=now?.text===data.capture&&fix?fix.text:data.capture;
+      port.postMessage({pdf:capture(text)});
+    }
+    catch(e){port.postMessage({pdfError:String(e.message||e)})}
+    return;
+  }
   if(data.text!==undefined){next=data;wake()}
   if(data.find&&live.pages[data.find[0]]){
     // Source offset of the letter nearest to a point on a page.
     const [n,x,y]=data.find;let best=Infinity,node=0;
     for(const g of live.glyphs(live.pages[n])[2])if(g[0]>0){const d=Math.hypot(g[1]/65781.76-x,4*(g[2]/65781.76-y));if(d<best){best=d;node=g[4]}}
     let line=new TextDecoder().decode(live.text.subarray(0,live.source(node))).length;if(fix&&line>fix.at)line=Math.max(fix.at,line-fix.added);
-    port.postMessage({line,find:data.find});
+    port.postMessage({line,find:data.find,ticket:data.ticket});
   }
 };

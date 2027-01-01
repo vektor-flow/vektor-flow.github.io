@@ -38,30 +38,66 @@ export function gestures(element,view,{panning_friction=.2,onpan}={}){
     return Math.hypot(view.x-x,view.y-y)*view.zoom<.5;
   };
   const spot=e=>{const r=element.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  const turn=([ax,ay],[bx,by],zoom,angle)=>{
-    // Keep the page point that was at a under b.
-    let c=Math.cos(view.angle)/view.zoom,s=Math.sin(view.angle)/view.zoom;const px=view.x+ax*c+ay*s,py=view.y-ax*s+ay*c;
-    view.zoom=Math.min(50,Math.max(.05,view.zoom*zoom));view.angle+=angle;c=Math.cos(view.angle)/view.zoom;s=Math.sin(view.angle)/view.zoom;
-    view.x=px-bx*c-by*s;view.y=py+bx*s-by*c;view.limit?.();onpan?.();draw();
+  // Measure from a fixed pair. Clamping or snapping one frame must not
+  // change the scale, pivot or unsnapped angle used by the next frame.
+  const pair=()=>{
+    const [[x,y],[u,v]]=[...down.values()];
+    return {x:(x+u)/2,y:(y+v)/2,length:Math.hypot(u-x,v-y),angle:Math.atan2(v-y,u-x)};
+  };
+  const anchor=({x,y})=>{
+    const c=Math.cos(view.angle)/view.zoom,s=Math.sin(view.angle)/view.zoom;
+    return {px:view.x+x*c+y*s,py:view.y-x*s+y*c};
+  };
+  const turn=({px,py},{x,y},zoom,angle)=>{
+    view.zoom=Math.min(50,Math.max(.05,zoom));view.angle=angle;
+    const c=Math.cos(angle)/view.zoom,s=Math.sin(angle)/view.zoom;
+    view.x=px-x*c-y*s;view.y=py+x*s-y*c;view.limit?.();onpan?.();draw();
   };
   const halt=()=>{cancelAnimationFrame(frame);frame=0;glide.stop()};
+  let start;
+  const reset=()=>{halt();start=null;down.clear()};
   const run=t=>{const d=glide.step(Math.min(50,t-last));last=t;frame=0;if(d&&pan(...d))frame=requestAnimationFrame(run);else glide.stop()};
   const on={
-    pointerdown(e){if(e.button)return;halt();down.set(e.pointerId,spot(e));try{element.setPointerCapture(e.pointerId)}catch{}},
-    pointermove(e){
-      const a=down.get(e.pointerId);if(!a)return;const b=spot(e);
-      if(down.size===1){pan(b[0]-a[0],b[1]-a[1]);glide.move(b[0]-a[0],b[1]-a[1],e.timeStamp)}
-      else if(down.size===2){
-        const o=[...down].find(([id])=>id!==e.pointerId)[1],m=p=>[(p[0]+o[0])/2,(p[1]+o[1])/2],u=[a[0]-o[0],a[1]-o[1]],v=[b[0]-o[0],b[1]-o[1]],l=Math.hypot(...u);
-        if(l>1)turn(m(a),m(b),Math.hypot(...v)/l,Math.atan2(u[0]*v[1]-u[1]*v[0],u[0]*v[0]+u[1]*v[1]));
+    pointerdown(e){
+      if(e.button||down.size>=2)return;
+      if(e.isPrimary&&e.pointerType==='touch')reset();
+      halt();down.set(e.pointerId,spot(e));
+      try{element.setPointerCapture(e.pointerId)}catch{}
+      if(down.size===2){
+        const p=pair();
+        start={...anchor(p),length:Math.max(p.length,1),angle:p.angle,rotation:view.angle,zoom:view.zoom};
       }
-      down.set(e.pointerId,b);
     },
-    pointerup(e){if(!down.delete(e.pointerId))return;if(down.size)glide.stop();else if(glide.release(e.timeStamp)){last=performance.now();frame=requestAnimationFrame(run)}},
-    pointercancel(e){down.delete(e.pointerId);glide.stop()},
-    wheel(e){e.preventDefault();halt();const k=e.deltaMode===1?16:1;if(e.ctrlKey){const p=spot(e);turn(p,p,Math.exp(-e.deltaY*k/200),0)}else pan(-e.deltaX*k,-e.deltaY*k)},
+    pointermove(e){
+      const a=down.get(e.pointerId);if(!a)return;
+      const b=spot(e);down.set(e.pointerId,b);
+      if(!start){
+        const dx=b[0]-a[0],dy=b[1]-a[1];
+        pan(dx,dy);glide.move(dx,dy,e.timeStamp);return;
+      }
+      const p=pair();if(p.length<2)return;
+      const raw=start.rotation+p.angle-start.angle,quarter=Math.PI/2;
+      const snap=Math.round(raw/quarter)*quarter;
+      const angle=Math.abs(raw-snap)<Math.PI/30?snap:raw;
+      turn(start,p,start.zoom*p.length/start.length,Math.atan2(Math.sin(angle),Math.cos(angle)));
+    },
+    pointerup(e){
+      if(!down.delete(e.pointerId))return;
+      start=null;
+      if(down.size)glide.stop();
+      else if(glide.release(e.timeStamp)){last=performance.now();frame=requestAnimationFrame(run)}
+    },
+    pointercancel:reset,
+    lostpointercapture(e){if(down.has(e.pointerId))reset()},
+    wheel(e){
+      e.preventDefault();halt();const k=e.deltaMode===1?16:1;
+      if(e.ctrlKey){const [x,y]=spot(e),p={x,y};turn(anchor(p),p,view.zoom*Math.exp(-e.deltaY*k/200),view.angle)}
+      else pan(-e.deltaX*k,-e.deltaY*k);
+    },
   };
+  const events=[[window,'blur'],[window,'pagehide'],[document,'visibilitychange']];
+  for(const [target,key] of events)target.addEventListener(key,reset);
   for(const k in on)element.addEventListener(k,on[k],{passive:false});
-  return {glide,get moving(){return frame!==0},stop:halt,set panning_friction(f){glide.friction=f},get panning_friction(){return glide.friction},
-    remove(){halt();for(const k in on)element.removeEventListener(k,on[k])}};
+  return {glide,get moving(){return frame!==0},stop:reset,set panning_friction(f){glide.friction=f},get panning_friction(){return glide.friction},
+    remove(){reset();for(const k in on)element.removeEventListener(k,on[k]);for(const [target,key] of events)target.removeEventListener(key,reset)}};
 }

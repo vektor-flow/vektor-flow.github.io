@@ -7,10 +7,19 @@
 <details class="site-menu"><summary>Menu</summary><nav aria-label="Main"><a href="syntax.html">Learn</a><a href="stdlib.html" aria-current="location">Standard Library</a><a href="examples.html">Examples</a><a href="studio.html">Studio</a><a href="compiler.html">Compiler</a><a href="background.html">Design</a></nav></details></header>
 <main id="content" tabindex="-1"><a class="parent" href="stdlib.html">Standard Library</a><h1>Live LaTeX</h1><p class="lead">Type in the code and the page follows almost at once. The TeX engine is written in VKF and runs in your browser.</p>
 <link rel="stylesheet" href="latex/page.css"><section class="live-tex" aria-label="Live LaTeX">
-<div class="bar"><label>Paper <select><option value="pendulum.tex">Short, with a drawing</option><option value="long">Long, 150 sections</option></select></label><span class="count"></span><span class="time"></span></div>
-<div class="split"><div class="code"><pre aria-hidden="true"></pre><textarea aria-label="LaTeX code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div><div class="pages"><canvas aria-label="Typeset pages"></canvas><p class="note" hidden></p></div></div>
+<div class="bar"><label>Paper <select><option value="sample2e.tex">Lamport · LaTeX example</option><option value="pendulum.tex">TikZ drawing test</option><option value="long">Speed test · 150 sections</option></select></label><span class="count"></span><span class="time"></span></div>
+<div class="split"><div class="code"><pre aria-hidden="true"></pre><textarea aria-label="LaTeX code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div><div class="pages"><div class="tools" role="group" aria-label="PDF viewer">
+<button class="prev" title="Previous page" aria-label="Previous page" disabled>‹</button>
+<label class="number"><input aria-label="Page number" inputmode="numeric" value="1" disabled><span>/</span><span class="total">–</span></label>
+<button class="next" title="Next page" aria-label="Next page" disabled>›</button>
+<button class="minus" title="Zoom out" aria-label="Zoom out" disabled>−</button>
+<button class="plus" title="Zoom in" aria-label="Zoom in" disabled>+</button>
+<button class="fit" title="Reset rotation and fit width" aria-label="Reset rotation and fit width" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4v16M21 4v16M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></svg></button>
+<button class="pdf" title="Save full PDF" aria-label="Save full PDF" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>PDF</button>
+</div>
+<canvas aria-label="Typeset pages"></canvas><p class="note" hidden></p></div></div>
 </section>
-<h2>Read along</h2><p>Drag the pages and the code follows to the same place. A quick flick keeps the pages moving, and a touch stops them. Pinch to zoom and turn. On a computer, scroll to move and hold Ctrl to zoom.</p>
+<h2>Read along</h2><p>Start with Leslie Lamport’s <a href="latex/sample2e.tex">standard LaTeX example</a>. Tap the code to edit it. Drag with one finger to move the paper. Pinch to zoom or twist to rotate. The view snaps at each quarter turn. Enter a page number to jump there, or choose PDF to save the whole document.</p>
 <h2>The time shown</h2><p>The clock starts when your browser reports the change and stops when the graphics card has drawn it. Changes inside a drawing take longer, because the whole drawing is typeset again.</p>
 <h2>What works today</h2><p>The pages show text, mathematics, tables and TikZ line drawings. Images and colour gradients are not shown yet. You can load common packages such as <code>booktabs</code>, <code>geometry</code>, <code>hyperref</code> and <code>pgfplots</code>. The pages need a browser with WebGPU.</p>
 <p><a href="latex/NOTICE.txt">Licences of the included TeX files and fonts</a></p>

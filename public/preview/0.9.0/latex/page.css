@@ -26,3 +26,20 @@ main>h1{font-size:clamp(2rem,4vw,2.8rem)}
 @media(max-width:800px){
  .live-tex .split{grid-template-columns:1fr;grid-template-rows:2fr 3fr;height:84svh}
 }
+.live-tex .pages{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;overflow:hidden}
+.live-tex canvas{min-height:0;touch-action:none;overscroll-behavior:contain}
+.live-tex .tools{display:flex;align-items:center;justify-content:center;gap:3px;padding:3px;background:#fff;border-bottom:1px solid #c8d8d1;touch-action:manipulation}
+.live-tex .tools button{justify-content:center;flex:0 1 44px;min-width:28px;padding:0;border:0;font:500 24px/1 system-ui}
+.live-tex .tools button:disabled{opacity:.42;cursor:default}
+.live-tex .tools button:enabled:is(:hover,:active){background:#e5f3ed}
+.live-tex .tools .pdf{flex-basis:68px;min-width:52px;gap:3px;background:var(--accent);color:white;font:bold 14px system-ui}
+.live-tex .tools .pdf:enabled:is(:hover,:active){background:#094e41}
+.live-tex .number{display:flex;align-items:center;gap:4px;margin:0;font:14px system-ui;font-variant-numeric:tabular-nums}
+.live-tex .number input{width:3.6ch;padding:5px 0;font:16px system-ui;text-align:center;border:1px solid #bfd2cd;border-radius:6px;color:inherit;background:white}
+.live-tex .code,.live-tex textarea,.live-tex pre{min-height:0;text-size-adjust:none;-webkit-text-size-adjust:none;font-variant-ligatures:none}
+.live-tex textarea{appearance:none;-webkit-appearance:none;-webkit-text-fill-color:transparent;overflow-anchor:none}
+.live-tex pre{overflow-anchor:none}
+.live-tex .bar select{max-width:100%;min-width:0}
+.live-tex .pdf[aria-busy=true] svg{visibility:hidden}
+.live-tex .pdf[aria-busy=true]{cursor:progress;opacity:.7}
+.live-tex .pdf[aria-busy=true]::before{content:'…';position:absolute;transform:translateX(-1.1rem)}
